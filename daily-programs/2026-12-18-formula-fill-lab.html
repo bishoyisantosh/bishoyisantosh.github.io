@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practice spreadsheet cell references with an interactive formula copy lab by Santosh Bishoyi.">
+<title>Formula Fill Lab | Santosh Bishoyi</title>
+<style>
+:root{color-scheme:dark;--bg:#08111d;--panel:#111f30;--line:#29445a;--text:#e8f3fc;--muted:#a9bfd1;--mint:#35efbf;--blue:#63b9ff;--bad:#ffac9c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#123b43,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;min-height:100vh}
+main{max-width:850px;margin:auto;padding:clamp(16px,4vw,36px)}a{color:var(--mint)}header{margin:22px 0} .tag{color:var(--mint);font-size:.78rem;letter-spacing:.15em;font-weight:750}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:.3em 0}p{margin:.6em 0}.muted,footer{color:var(--muted)}section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,28px);margin:16px 0;box-shadow:0 12px 30px #0003}
+progress{width:100%;height:10px;accent-color:var(--mint)}.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0;font-size:clamp(.8rem,3vw,1rem)}.cell{padding:12px 4px;text-align:center;border:1px solid var(--line);overflow-wrap:anywhere}.label{color:var(--muted);background:#172a3d}.source{background:#173d39;color:var(--mint)}.target{border:2px dashed var(--blue);color:var(--blue)}code{color:var(--mint);overflow-wrap:anywhere;font-size:1.05em}
+fieldset{border:0;padding:0;margin:16px 0}legend{font-weight:700;margin-bottom:8px}.option{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}.option:focus-within,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}input{accent-color:var(--mint);width:20px;height:20px;flex:none}.actions{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:11px 18px;cursor:pointer;background:#1a3045;color:var(--text)}button.primary{background:var(--mint);color:#05251e;border-color:var(--mint)}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}#feedback{padding:12px;border-left:3px solid var(--blue);background:#142c40;margin:12px 0}#feedback.good{border-color:var(--mint)}#feedback.bad{border-color:var(--bad)}footer{font-size:.9rem;margin:24px 0}details{margin-top:12px}summary{cursor:pointer;color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style></head><body><main>
+<a href="./index.html">← Daily Programs</a>
+<header><div class="tag">SANTOSHBISHOYI · COMPUTER PRACTICE</div><h1>Formula Fill Lab</h1><p class="muted">Learn how spreadsheet formulas change when copied to another cell.</p></header>
+<section><strong>How to play</strong><p>Read the source formula and the copy direction. Choose the formula that would appear in the target cell, then check your answer.</p>
+<details><summary>ગુજરાતીમાં સમજણ</summary><p>ફોર્મ્યુલા કઈ સેલમાંથી કઈ સેલમાં નકલ થાય છે તે જુઓ. $ ચિહ્ન જે કૉલમ કે પંક્તિ પહેલાં હોય તે બદલાતી નથી. સાચો જવાબ પસંદ કરીને તપાસો.</p></details></section>
+<section aria-label="Practice lab"><div class="tag" id="meter"></div><progress id="progress" max="5" value="0" aria-label="Completed rounds"></progress>
+<div id="exercise"><h2 id="question"></h2><p id="direction"></p><div id="sheet" class="sheet" aria-label="Spreadsheet preview"></div><p>Source formula <code id="formula"></code></p>
+<form id="answer"><fieldset><legend>Formula in target cell</legend><div id="options"></div></fieldset><button class="primary" id="check" type="submit">Check answer</button></form>
+<div id="feedback" role="status" hidden></div><button class="primary" id="next" hidden>Next round →</button></div>
+<div id="result" hidden><h2>Practice complete</h2><p id="score"></p><p class="muted">Review the rules below, then restart to practise again.</p></div>
+<div class="actions" style="margin-top:16px"><button id="reset" type="button">↻ Restart practice</button></div></section>
+<section><strong>Quick reference</strong><p><code>A1</code> changes with both row and column. <code>$A$1</code> stays fixed. <code>$A1</code> fixes the column. <code>A$1</code> fixes the row.</p></section>
+<footer>Prepared by Santosh Bishoyi · Surat, Gujarat · Free browser practice</footer>
+<script>
+const rounds=[
+{title:"Copy down",from:"C2",to:"C3",formula:"=A2+B2",choices:["=A3+B3","=A2+B2","=B2+C2"],correct:0,why:"Moving down one row increases each relative row number by 1."},
+{title:"Copy right",from:"C2",to:"D2",formula:"=A2+B2",choices:["=A3+B3","=B2+C2","=A2+B2"],correct:1,why:"Moving right one column shifts A to B and B to C."},
+{title:"Keep a tax rate fixed",from:"C2",to:"C4",formula:"=B2*$A$1",choices:["=B4*$A$3","=B2*$A$1","=B4*$A$1"],correct:2,why:"B2 moves down two rows. The dollar signs keep A1 fixed."},
+{title:"Lock the column",from:"C2",to:"D3",formula:"=$A2+B2",choices:["=$B3+C3","=$A3+C3","=$A2+B2"],correct:1,why:"The locked A column stays A. Both relative row numbers increase by 1, and B moves to C."},
+{title:"Lock the row",from:"C2",to:"D4",formula:"=A$1+B2",choices:["=B$1+C4","=B$3+C4","=A$1+B2"],correct:0,why:"A shifts to B while row 1 stays fixed. B2 shifts one column and two rows to C4."}
+];
+const el=id=>document.getElementById(id);
+let index=0,points=0,checked=false;
+function render(){
+ const r=rounds[index];checked=false;
+ el("meter").textContent="ROUND "+(index+1)+" / "+rounds.length;
+ el("progress").value=index;el("question").textContent=r.title;
+ el("direction").textContent="Copy from "+r.from+" to "+r.to+".";
+ el("formula").textContent=r.formula;
+ const sheet=el("sheet");sheet.replaceChildren();
+ sheet.style.gridTemplateColumns="repeat(5,minmax(0,1fr))";
+ for(const label of ["Row","A","B","C","D"]){const d=document.createElement("div");d.className="cell label";d.textContent=label;sheet.append(d);}
+ for(let n=1;n<=4;n++){const h=document.createElement("div");h.className="cell label";h.textContent=String(n);sheet.append(h);
+ for(const col of ["A","B","C","D"]){const address=col+n,d=document.createElement("div");d.className="cell";d.textContent="·";if(address===r.from){d.className+=" source";d.textContent=address;}if(address===r.to){d.className+=" target";d.textContent=address;}sheet.append(d);}}
+ const options=el("options");options.replaceChildren();
+ r.choices.forEach((choice,i)=>{const label=document.createElement("label");label.className="option";const input=document.createElement("input");input.type="radio";input.name="formula";input.value=String(i);input.required=true;const code=document.createElement("code");code.textContent=choice;label.append(input,code);options.append(label);});
+ el("feedback").hidden=true;el("next").hidden=true;el("check").disabled=false;
+}
+el("answer").addEventListener("submit",e=>{e.preventDefault();if(checked)return;const selected=new FormData(e.currentTarget).get("formula");if(selected===null)return;checked=true;const r=rounds[index],ok=Number(selected)===r.correct;if(ok)points++;
+ const f=el("feedback");f.className=ok?"good":"bad";f.textContent=(ok?"Correct! ":"Correct answer: "+r.choices[r.correct]+". ")+r.why;f.hidden=false;
+ el("check").disabled=true;el("options").querySelectorAll("input").forEach(i=>i.disabled=true);el("progress").value=index+1;el("next").textContent=index===rounds.length-1?"See result →":"Next round →";el("next").hidden=false;el("next").focus();
+});
+el("next").addEventListener("click",()=>{if(!checked)return;index++;if(index===rounds.length){el("exercise").hidden=true;el("result").hidden=false;el("meter").textContent="COMPLETE";el("score").textContent="First-try score: "+points+" / "+rounds.length+".";el("reset").focus();}else{render();el("options").querySelector("input").focus();}});
+el("reset").addEventListener("click",()=>{index=0;points=0;el("exercise").hidden=false;el("result").hidden=true;render();el("options").querySelector("input").focus();});
+render();
+</script></main></body></html>
