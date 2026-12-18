@@ -1,0 +1,3594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaun Banega Computer Champion</title>
+    <style>
+        /* Modern CSS Reset & Variable Design Tokens */
+        :root {
+            --primary: #4f46e5;
+            --primary-glow: rgba(79, 70, 229, 0.4);
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.4);
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.4);
+            --warning: #f59e0b;
+            --warning-glow: rgba(245, 158, 11, 0.4);
+            --bg-dark: #0f172a;
+            --glass-bg: rgba(30, 41, 59, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            
+            /* Theme color modifications */
+            --theme-color: #3b82f6;
+            --theme-glow: rgba(59, 130, 246, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s ease;
+        }
+
+        /* Full Screen Landscape Container */
+        #game-container {
+            width: 100%;
+            height: 100%;
+            max-width: 1920px;
+            max-height: 1080px;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #030712 100%);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* Canvas for Dynamic Ambient Effects */
+        #theme-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Overlay grids / lines */
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* UI Screens */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2.2rem;
+            background: transparent;
+        }
+
+        .screen.active {
+            display: flex;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* Glassmorphism panels */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(245, 158, 11, 0.2);
+            margin-bottom: 0.5rem;
+            animation: titlePulse 2s infinite alternate;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        /* Buttons & Click targets (Smart Board optimized) */
+        .btn {
+            cursor: pointer;
+            outline: none;
+            border: 1px solid var(--glass-border);
+            border-radius: 0.75rem;
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.05);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #4338ca 100%);
+            box-shadow: 0 0 15px var(--primary-glow);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            box-shadow: 0 0 25px var(--primary-glow);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #065f46 100%);
+            box-shadow: 0 0 15px var(--success-glow);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 0 25px var(--success-glow);
+        }
+
+        /* HOME SCREEN SPECIFICS */
+        #home-screen {
+            justify-content: flex-start;
+            overflow-y: auto;
+            padding-bottom: 2rem;
+        }
+
+        #home-screen::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        .home-header {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .stats-badge {
+            font-size: 1rem;
+            background: rgba(79, 70, 229, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 2rem;
+            padding: 0.5rem 1.5rem;
+            color: #a5b4fc;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Chapter grid layout */
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            width: 100%;
+            padding: 0 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .chapter-card {
+            cursor: pointer;
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--theme-color);
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            border-color: #fbbf24;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 0 15px var(--theme-glow);
+        }
+
+        .chapter-number {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .chapter-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1.3;
+            margin: 0.5rem 0;
+            text-transform: none;
+        }
+
+        .chapter-theme-label {
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 0.25rem;
+            padding: 0.15rem 0.4rem;
+            color: #fbbf24;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+
+        /* STUDENT REGISTER SCREEN */
+        .modal-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .register-box {
+            width: 500px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .name-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* GAME MODES LAYOUT SYSTEM */
+        #quiz-screen {
+            display: none;
+            padding: 1.25rem;
+            grid-template-areas:
+                "hud hud hud"
+                "lifelines viewport ladder"
+                "question question question"
+                "options options options";
+            grid-template-rows: auto 1fr auto auto;
+            grid-template-columns: 240px 1fr 240px;
+            gap: 1rem;
+            height: 100%;
+            width: 100%;
+            box-sizing: border-box;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        #quiz-screen.active {
+            display: grid !important;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        #quiz-hud {
+            grid-area: hud;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 70px;
+            z-index: 10;
+        }
+
+        .hud-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .hud-value {
+            font-size: 1.4rem;
+            color: #fbbf24;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+        }
+
+        .theme-indicator {
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, var(--theme-color) 0%, rgba(255, 255, 255, 0.05) 100%);
+            padding: 0.5rem 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-shadow: 0 0 8px var(--theme-glow);
+        }
+
+        #quiz-lifelines {
+            grid-area: lifelines;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            justify-content: center;
+        }
+
+        .lifeline-btn {
+            height: 65px;
+            width: 100%;
+            border-radius: 3.25rem;
+            font-size: 1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #3b82f6;
+            color: #60a5fa;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .lifeline-btn:hover:not(.used) {
+            border-color: #fbbf24;
+            color: #fbbf24;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+            transform: scale(1.03);
+        }
+
+        .lifeline-btn.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+            border-color: #475569;
+            color: #475569;
+            text-decoration: line-through;
+            transform: none !important;
+        }
+
+        #game-viewport {
+            grid-area: viewport;
+            position: relative;
+            padding: 0;
+            overflow: hidden;
+            border: 2px solid var(--theme-color);
+            box-shadow: inset 0 0 25px var(--theme-glow);
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 1.25rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #mini-game-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .timer-mini-overlay {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.85);
+            border: 2px solid var(--theme-color);
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            z-index: 20;
+        }
+
+        .timer-ring-back {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 6;
+        }
+
+        .timer-ring-front {
+            fill: none;
+            stroke: var(--theme-color);
+            stroke-width: 6;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.1s linear, stroke 0.3s ease;
+        }
+
+        .timer-text-mini {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text-light);
+            font-family: monospace;
+        }
+
+        .timer-urgent {
+            stroke: var(--danger) !important;
+            animation: timerBlink 0.5s infinite alternate;
+        }
+
+        #quiz-ladder {
+            grid-area: ladder;
+            display: flex;
+            flex-direction: column-reverse;
+            justify-content: space-between;
+            padding: 0.85rem;
+        }
+
+        .ladder-step {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0.4rem 0.75rem;
+            border-radius: 0.35rem;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .ladder-step.active {
+            background: linear-gradient(90deg, #fbbf24 0%, rgba(251, 191, 36, 0.1) 100%);
+            color: #0f172a;
+            font-weight: 900;
+            border-color: #f59e0b;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+            transform: scale(1.05);
+        }
+
+        .ladder-step.completed {
+            color: #10b981;
+        }
+
+        #question-text {
+            grid-area: question;
+            width: 100%;
+            min-height: 90px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.4;
+            padding: 1.25rem 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+            box-sizing: border-box;
+        }
+
+        #quiz-options {
+            grid-area: options;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .option-btn {
+            height: 68px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: left;
+            padding: 0 2rem;
+            position: relative;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .option-prefix {
+            font-weight: 900;
+            margin-right: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .option-btn.disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .option-btn.locked {
+            animation: pulseGlow 0.5s infinite alternate;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success) !important;
+            background: rgba(16, 185, 129, 0.3) !important;
+            color: var(--text-light) !important;
+            box-shadow: 0 0 25px var(--success-glow) !important;
+            animation: correctFlash 0.3s ease infinite alternate;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger) !important;
+            background: rgba(239, 68, 68, 0.3) !important;
+            color: var(--text-light) !important;
+            box-shadow: 0 0 25px var(--danger-glow) !important;
+            animation: shake 0.4s ease;
+        }
+
+        /*****************************************************************
+         * 11 DIVERSE VISUAL CHAPTER GAMES MAPPINGS & CSS RULES
+         *****************************************************************/
+
+        /* Default Layout overrides for themes */
+        /* Chapter 1: Rocket/KBC Style (Default Classic Space) */
+        #quiz-screen.theme-rocket {
+            /* Inherits default grid layout */
+        }
+        .theme-rocket #question-text {
+            border: 2px solid #3b82f6;
+            background: rgba(15, 23, 42, 0.85);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        .theme-rocket .option-btn {
+            border-radius: 3.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: rgba(15, 23, 42, 0.75);
+        }
+        .theme-rocket .option-btn:hover:not(.disabled) {
+            border-color: #fbbf24;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+        }
+        .theme-rocket .option-prefix { color: #fbbf24; }
+        .theme-rocket .option-btn.locked { border-color: #fbbf24 !important; background: rgba(251, 191, 36, 0.15) !important; }
+
+        /* Chapter 2: Treasure Hunt (Rustic Pirate Adventure Scroll & Wood Boards) */
+        #quiz-screen.theme-treasure {
+            grid-template-areas:
+                "hud hud"
+                "ladder ladder"
+                "viewport question"
+                "lifelines options";
+            grid-template-rows: auto auto 1fr auto;
+            grid-template-columns: 1.1fr 1.3fr;
+            gap: 1rem;
+        }
+        .theme-treasure #quiz-ladder {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            height: 60px;
+            padding: 0.5rem;
+            background: #713f12;
+            border: 3px solid #451a03;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .theme-treasure #quiz-ladder .ladder-step {
+            flex: 1;
+            justify-content: center;
+            font-size: 0.85rem;
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+            margin: 0 0.2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .theme-treasure #quiz-ladder .ladder-step.active {
+            transform: scale(1.03);
+            background: #fbbf24;
+            color: #451a03;
+        }
+        .theme-treasure #quiz-lifelines {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .theme-treasure #quiz-lifelines .lifeline-btn {
+            height: 58px;
+            margin: 0;
+            border-radius: 0.5rem;
+            border: 3px solid #451a03;
+            background: linear-gradient(180deg, #a16207 0%, #713f12 100%);
+            color: #fef3c7;
+        }
+        .theme-treasure #question-text {
+            border: 4px double #854d0e;
+            background: #fef3c7;
+            color: #451a03;
+            border-radius: 0.5rem;
+            font-family: Georgia, serif;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            min-height: 100%;
+        }
+        .theme-treasure .option-btn {
+            border-radius: 0.5rem;
+            border: 3px solid #451a03;
+            background: linear-gradient(180deg, #a16207 0%, #713f12 100%);
+            color: #fef3c7;
+            font-family: Georgia, serif;
+            box-shadow: 0 6px 0 #451a03;
+            text-shadow: 0 2px 2px rgba(0,0,0,0.6);
+            height: 60px;
+        }
+        .theme-treasure .option-btn:hover:not(.disabled) {
+            background: linear-gradient(180deg, #ca8a04 0%, #a16207 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 0 #451a03;
+        }
+        .theme-treasure .option-prefix { color: #fef3c7; }
+        .theme-treasure .option-btn.locked { border-color: #fbbf24 !important; background: #eab308 !important; color: #451a03 !important; }
+
+        /* Chapter 3: Cyber Hacker (Retro Green Matrix Terminal HUD) */
+        #quiz-screen.theme-hacker {
+            grid-template-areas:
+                "hud hud"
+                "viewport ladder"
+                "question ladder"
+                "options options"
+                "lifelines lifelines";
+            grid-template-rows: auto 1.2fr auto auto auto;
+            grid-template-columns: 1fr 240px;
+            gap: 0.75rem;
+            padding: 0.85rem;
+        }
+        .theme-hacker #quiz-lifelines {
+            flex-direction: row;
+            justify-content: space-between;
+            background: #022c22;
+            border: 1px solid #10b981;
+            padding: 0.35rem 0.75rem;
+            border-radius: 0;
+        }
+        .theme-hacker #quiz-lifelines .lifeline-btn {
+            flex: 1;
+            height: 48px;
+            border-radius: 0;
+            border: 1px solid #10b981;
+            background: transparent;
+            color: #10b981;
+            font-family: monospace;
+            box-shadow: none;
+            margin: 0 0.25rem;
+        }
+        .theme-hacker #quiz-lifelines .lifeline-btn:hover:not(.used) {
+            background: #10b981;
+            color: #022c22;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+            transform: none;
+        }
+        .theme-hacker #quiz-ladder {
+            border-radius: 0;
+            border: 2px solid #10b981;
+            background: #022c22;
+        }
+        .theme-hacker #question-text {
+            border: 2px solid #10b981;
+            background: #022c22;
+            color: #10b981;
+            font-family: monospace;
+            border-radius: 0;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+            min-height: 80px;
+        }
+        .theme-hacker .option-btn {
+            border-radius: 0;
+            border: 2px solid #10b981;
+            background: #022c22;
+            color: #10b981;
+            font-family: monospace;
+            box-shadow: inset 0 0 5px rgba(16, 185, 129, 0.2);
+            height: 55px;
+        }
+        .theme-hacker .option-btn:hover:not(.disabled) {
+            background: #10b981;
+            color: #022c22;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+            transform: scale(1.01);
+        }
+        .theme-hacker .option-prefix { color: #34d399; }
+        .theme-hacker .option-btn.locked { background: #34d399 !important; color: #022c22 !important; border-color: #10b981 !important; }
+
+        /* Chapter 4: Memory Challenge (Cyber Neon Blue Circuits & Grid) */
+        #quiz-screen.theme-memory {
+            grid-template-areas:
+                "hud hud"
+                "viewport options"
+                "question options"
+                "lifelines ladder";
+            grid-template-rows: auto 1.2fr 1fr auto;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1rem;
+        }
+        .theme-memory #quiz-options {
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+        .theme-memory #quiz-options .option-btn {
+            height: 60px;
+            width: 100%;
+            border-radius: 1.25rem;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            background: rgba(8, 47, 73, 0.6);
+        }
+        .theme-memory #quiz-options .option-btn:hover:not(.disabled) {
+            border-color: #22d3ee;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+            background: rgba(8, 47, 73, 0.95);
+        }
+        .theme-memory #quiz-lifelines {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .theme-memory #quiz-lifelines .lifeline-btn {
+            height: 55px;
+            margin: 0;
+        }
+        .theme-memory #quiz-ladder {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            height: 55px;
+            padding: 0.5rem;
+        }
+        .theme-memory #quiz-ladder .ladder-step {
+            flex: 1;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin: 0 0.15rem;
+            padding: 0.25rem 0.1rem;
+        }
+        .theme-memory #question-text {
+            border: 2px solid #06b6d4;
+            background: rgba(8, 47, 73, 0.9);
+            color: #e0f2fe;
+            border-radius: 1.5rem;
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+            min-height: 100%;
+        }
+        .theme-memory .option-prefix { color: #22d3ee; }
+        .theme-memory .option-btn.locked { border-color: #fbbf24 !important; box-shadow: 0 0 20px rgba(251, 191, 36, 0.5) !important; }
+
+        /* Chapter 5: Robot Battle (Street Fighter Combative Mech Red/Steel Layout) */
+        #quiz-screen.theme-robot {
+            grid-template-areas:
+                "hud hud"
+                "viewport viewport"
+                "question question"
+                "options options"
+                "lifelines ladder";
+            grid-template-rows: auto 1.2fr auto auto auto;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            padding: 1rem;
+        }
+        .theme-robot #quiz-options {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+        .theme-robot #quiz-options .option-btn {
+            height: 60px;
+            justify-content: center;
+            text-align: center;
+            padding: 0 0.5rem;
+            font-size: 1.1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #b91c1c;
+            background: linear-gradient(180deg, #991b1b 0%, #ef4444 100%);
+            color: #ffffff;
+            font-weight: 900;
+            box-shadow: 0 4px 0 #7f1d1d;
+        }
+        .theme-robot #quiz-options .option-btn:hover:not(.disabled) {
+            background: linear-gradient(180deg, #ef4444 0%, #f87171 100%);
+            transform: scale(1.01) translateY(-1px);
+        }
+        .theme-robot #quiz-options .option-prefix {
+            margin-right: 0.25rem;
+            font-size: 1.2rem;
+            color: #facc15;
+        }
+        .theme-robot #quiz-lifelines {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .theme-robot #quiz-lifelines .lifeline-btn {
+            height: 50px;
+            margin: 0;
+        }
+        .theme-robot #quiz-ladder {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            height: 50px;
+            padding: 0.5rem;
+            border: 2px solid #b91c1c;
+        }
+        .theme-robot #quiz-ladder .ladder-step {
+            flex: 1;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin: 0 0.15rem;
+            padding: 0.25rem 0.1rem;
+        }
+        .theme-robot #question-text {
+            border: 4px solid #b91c1c;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 0.5rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+            min-height: 70px;
+        }
+        .theme-robot .option-btn.locked { background: #facc15 !important; color: #7f1d1d !important; border-color: #eab308 !important; }
+
+        /* Chapter 6: AI Arena (Holographic Sci-Fi Purple/Hexagonal Portal) */
+        #quiz-screen.theme-ai {
+            grid-template-areas:
+                "hud hud hud"
+                "question question question"
+                "lifelines viewport ladder"
+                "options options options";
+            grid-template-rows: auto auto 1fr auto;
+            grid-template-columns: 220px 1fr 220px;
+            gap: 1rem;
+        }
+        .theme-ai #question-text {
+            border: 2px solid #7c3aed;
+            background: rgba(15, 23, 42, 0.7);
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+            min-height: 80px;
+        }
+        .theme-ai .option-btn {
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+        }
+        .theme-ai .option-btn:hover:not(.disabled) {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.15);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        }
+        .theme-ai .option-prefix { color: #a78bfa; }
+        .theme-ai .option-btn.locked { border-color: #eab308 !important; background: rgba(234, 179, 8, 0.2) !important; }
+
+        /* Chapter 7: Speed Racer (Cyberpunk Hot Neon Pink Racing Cockpit) */
+        #quiz-screen.theme-racer {
+            grid-template-areas:
+                "hud hud hud"
+                "lifelines viewport ladder"
+                "question options options";
+            grid-template-rows: auto 1.2fr auto;
+            grid-template-columns: 240px 1fr 240px;
+            gap: 1rem;
+        }
+        .theme-racer #question-text {
+            border: 3px solid #db2777;
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 0;
+            box-shadow: 0 0 20px rgba(219, 39, 119, 0.4);
+            min-height: 120px;
+        }
+        .theme-racer .option-btn {
+            border-radius: 0;
+            border: 2px solid #db2777;
+            background: linear-gradient(135deg, rgba(219, 39, 119, 0.2) 0%, rgba(15, 23, 42, 0.75) 100%);
+            height: 60px;
+        }
+        .theme-racer .option-btn:hover:not(.disabled) {
+            border-color: #f472b6;
+            background: linear-gradient(135deg, rgba(219, 39, 119, 0.4) 0%, rgba(15, 23, 42, 0.9) 100%);
+            box-shadow: 0 0 15px rgba(219, 39, 119, 0.5);
+        }
+        .theme-racer .option-prefix { color: #f472b6; }
+        .theme-racer .option-btn.locked { border-color: #f59e0b !important; background: rgba(245, 158, 11, 0.25) !important; }
+
+        /* Chapter 8: Space Defender (Vector Retro Arcade Layout) */
+        #quiz-screen.theme-defender {
+            grid-template-areas:
+                "hud hud hud"
+                "lifelines viewport ladder"
+                "question viewport options";
+            grid-template-rows: auto 1fr 1fr;
+            grid-template-columns: 1fr 380px 1fr;
+            gap: 1rem;
+        }
+        .theme-defender #game-viewport {
+            height: 100%;
+        }
+        .theme-defender #quiz-lifelines {
+            justify-content: flex-start;
+            gap: 0.75rem;
+        }
+        .theme-defender #quiz-lifelines .lifeline-btn {
+            height: 52px;
+            border-radius: 0.5rem;
+            border: 2px dashed #4f46e5;
+            background: #090d16;
+            color: #818cf8;
+        }
+        .theme-defender #quiz-lifelines .lifeline-btn:hover:not(.used) {
+            border-style: solid;
+            border-color: #818cf8;
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.5);
+        }
+        .theme-defender #question-text {
+            border: 2px solid #4f46e5;
+            background: #090d16;
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.3);
+            height: 100%;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-defender #quiz-options {
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+        .theme-defender #quiz-options .option-btn {
+            border-radius: 0.5rem;
+            border: 2px dashed #4f46e5;
+            background: #090d16;
+            height: 52px;
+            width: 100%;
+        }
+        .theme-defender #quiz-options .option-btn:hover:not(.disabled) {
+            border-style: solid;
+            border-color: #818cf8;
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.5);
+        }
+        .theme-defender .option-prefix { color: #818cf8; }
+        .theme-defender .option-btn.locked { border-color: #eab308 !important; border-style: solid !important; }
+
+        /* Chapter 9: Diamond Collector (Glittering Crystal Sky Blue Glow) */
+        #quiz-screen.theme-diamond {
+            grid-template-areas:
+                "hud hud"
+                "lifelines viewport"
+                "question viewport"
+                "options viewport"
+                "ladder ladder";
+            grid-template-rows: auto auto 1fr auto auto;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 0.85rem;
+        }
+        .theme-diamond #game-viewport {
+            height: 100%;
+        }
+        .theme-diamond #quiz-lifelines {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .theme-diamond #quiz-lifelines .lifeline-btn {
+            height: 55px;
+            margin: 0;
+            border-radius: 1.5rem;
+            border: 2px solid #0891b2;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(15, 23, 42, 0.75) 100%);
+            color: #22d3ee;
+        }
+        .theme-diamond #quiz-ladder {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            height: 55px;
+            padding: 0.5rem;
+        }
+        .theme-diamond #quiz-ladder .ladder-step {
+            flex: 1;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin: 0 0.15rem;
+            padding: 0.25rem 0.1rem;
+        }
+        .theme-diamond #question-text {
+            border: 2px solid #0891b2;
+            background: rgba(8, 47, 73, 0.85);
+            box-shadow: inset 0 0 15px rgba(6, 182, 212, 0.2), 0 0 20px rgba(6, 182, 212, 0.3);
+            min-height: 80px;
+        }
+        .theme-diamond .option-btn {
+            border-radius: 1.5rem;
+            border: 2px solid #0891b2;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(15, 23, 42, 0.75) 100%);
+            height: 60px;
+        }
+        .theme-diamond .option-btn:hover:not(.disabled) {
+            border-color: #22d3ee;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.25) 0%, rgba(15, 23, 42, 0.9) 100%);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+        .theme-diamond .option-prefix { color: #22d3ee; }
+        .theme-diamond .option-btn.locked { border-color: #fbbf24 !important; }
+
+        /* Chapter 10: Code Breaker (Deep Navy Vault Door) */
+        #quiz-screen.theme-code {
+            grid-template-areas:
+                "hud hud hud"
+                "question viewport options"
+                "lifelines lifelines ladder";
+            grid-template-rows: auto 1fr auto;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 1.25rem;
+        }
+        .theme-code #question-text {
+            border: 3px solid #d97706;
+            background: #0f172a;
+            box-shadow: 0 0 20px rgba(217, 119, 6, 0.3);
+            height: 100%;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-code #quiz-options {
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        .theme-code #quiz-options .option-btn {
+            border-radius: 0.5rem;
+            border: 2px solid #d97706;
+            background: #1e293b;
+            height: 55px;
+            width: 100%;
+        }
+        .theme-code #quiz-options .option-btn:hover:not(.disabled) {
+            border-color: #fbbf24;
+            background: #334155;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+        }
+        .theme-code #quiz-lifelines {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .theme-code #quiz-lifelines .lifeline-btn {
+            height: 55px;
+            margin: 0;
+        }
+        .theme-code #quiz-ladder {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            height: 55px;
+            padding: 0.5rem;
+            background: #1e293b;
+            border: 2px solid #d97706;
+        }
+        .theme-code #quiz-ladder .ladder-step {
+            flex: 1;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin: 0 0.15rem;
+            padding: 0.25rem 0.1rem;
+        }
+        .theme-code .option-prefix { color: #fbbf24; }
+        .theme-code .option-btn.locked { border-color: #f59e0b !important; background: rgba(245, 158, 11, 0.15) !important; }
+
+        /* Chapter 11: Ultimate Champion (Triumphant Epic Golden Confetti Arena) */
+        #quiz-screen.theme-champion {
+            grid-template-areas:
+                "hud hud hud"
+                "question question question"
+                "lifelines viewport ladder"
+                "options options options";
+            grid-template-rows: auto auto 1fr auto;
+            grid-template-columns: 240px 1fr 240px;
+            gap: 1rem;
+        }
+        .theme-champion #question-text {
+            border: 3px solid #ca8a04;
+            background: linear-gradient(135deg, #422006 0%, #0f172a 100%);
+            box-shadow: 0 0 35px rgba(250, 204, 21, 0.4);
+            min-height: 80px;
+        }
+        .theme-champion #quiz-options {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+        .theme-champion #quiz-options .option-btn {
+            height: 60px;
+            justify-content: center;
+            text-align: center;
+            padding: 0 0.5rem;
+            font-size: 1.1rem;
+            border-radius: 1rem;
+            border: 2px solid #eab308;
+            background: linear-gradient(180deg, #fef08a 0%, #ca8a04 100%);
+            color: #422006;
+            font-weight: 900;
+            box-shadow: 0 4px 10px rgba(234, 179, 8, 0.2);
+            text-shadow: none;
+        }
+        .theme-champion #quiz-options .option-btn:hover:not(.disabled) {
+            background: linear-gradient(180deg, #fef9c3 0%, #eab308 100%);
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.5);
+        }
+        .theme-champion .option-prefix { color: #713f12; }
+        .theme-champion .option-btn.locked { border-color: #713f12 !important; background: #fef08a !important; color: #422006 !important; }
+
+
+
+        /* OVERLAY MODALS FOR LIFELINES */
+        .overlay-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 50;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .overlay-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .modal-card {
+            width: 550px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            border-color: var(--theme-color);
+            box-shadow: 0 10px 40px var(--theme-glow);
+        }
+
+        .modal-card h3 {
+            font-size: 1.8rem;
+            color: #fbbf24;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body {
+            font-size: 1.25rem;
+            line-height: 1.5;
+            color: var(--text-light);
+        }
+
+        .close-modal-btn {
+            padding: 0.85rem 2rem;
+            font-size: 1.1rem;
+            align-self: center;
+            width: 200px;
+        }
+
+        /* Audience Poll Bar Chart */
+        .poll-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 200px;
+            margin: 1.5rem 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .poll-bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            width: 70px;
+        }
+
+        .poll-bar-container {
+            width: 36px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.25rem;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .poll-bar-fill {
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(to top, var(--theme-color), #60a5fa);
+            border-radius: 0.15rem;
+            transition: height 1s ease-out;
+            box-shadow: 0 0 10px var(--theme-glow);
+        }
+
+        .poll-value {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fbbf24;
+        }
+
+        .poll-label {
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        /* CHAPTER COMPLETION SCREEN */
+        .completion-panel {
+            width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            margin: auto;
+            text-align: center;
+            border-color: #fbbf24;
+            box-shadow: 0 15px 50px rgba(251, 191, 36, 0.15);
+        }
+
+        .badge-container {
+            position: relative;
+            margin: 1rem 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .badge-svg {
+            width: 150px;
+            height: 150px;
+        }
+
+        .completion-stars {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: -1rem;
+        }
+
+        .star-svg {
+            width: 40px;
+            height: 40px;
+            fill: #475569;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .star-svg.earned {
+            fill: #fbbf24;
+            filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.5));
+            transform: scale(1.15);
+        }
+
+        .grade-text {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #fbbf24;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .completion-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        .c-stat-box {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .c-stat-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .c-stat-val {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        .completion-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .completion-actions .btn {
+            height: 60px;
+            font-size: 1rem;
+        }
+
+        /* LEADERBOARD SCREEN */
+        .leaderboard-panel {
+            width: 1000px;
+            height: 80%;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .leaderboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .leaderboard-table-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            border-radius: 0.75rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .leaderboard-table-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .leaderboard-table-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 1.1rem;
+        }
+
+        th, td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            background: rgba(30, 41, 59, 0.9);
+            color: #a5b4fc;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tr:nth-child(even) td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tr.top-rank td {
+            background: rgba(251, 191, 36, 0.05);
+        }
+
+        tr.top-rank td:first-child {
+            color: #fbbf24;
+            font-weight: 950;
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 900;
+        }
+
+        .rank-1 { background: #fbbf24; color: #0f172a; }
+        .rank-2 { background: #cbd5e1; color: #0f172a; }
+        .rank-3 { background: #b45309; color: #f8fafc; }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes titlePulse {
+            from { filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.2)); }
+            to { filter: drop-shadow(0 4px 30px rgba(245, 158, 11, 0.5)); transform: scale(1.01); }
+        }
+
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 10px rgba(245, 158, 11, 0.2); }
+            to { box-shadow: 0 0 25px rgba(245, 158, 11, 0.6); }
+        }
+
+        @keyframes timerBlink {
+            from { opacity: 1; }
+            to { opacity: 0.4; }
+        }
+
+        @keyframes correctFlash {
+            from { background: rgba(16, 185, 129, 0.2); }
+            to { background: rgba(16, 185, 129, 0.5); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <!-- Ambient Visual Background -->
+        <canvas id="theme-canvas"></canvas>
+        <div class="scanlines"></div>
+
+        <!-- 1. HOME SCREEN -->
+        <div id="home-screen" class="screen active">
+            <div class="home-header">
+                <div style="font-size: 1.4rem; font-weight: 900; color: #fbbf24; letter-spacing: 0.3em; margin-bottom: 0.75rem; text-transform: uppercase; text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);">GAJERA SCHOOL</div>
+                <h1 class="main-title">KAUN BANEGA COMPUTER CHAMPION</h1>
+                <div class="subtitle" style="margin-bottom: 0.5rem;">Computer Subject Quiz Arena</div>
+                <div style="font-size: 1.1rem; color: #94a3b8; font-weight: 700; margin-bottom: 1.5rem; letter-spacing: 0.1em; text-transform: uppercase;">BY: <span style="color: #f8fafc; text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">SANTOSH BISHOYI</span></div>
+                <div class="stats-badge"><span id="chapters-count-lbl">11</span> Chapters Available • Fully Offline</div>
+            </div>
+
+            <div class="chapter-grid" id="chapter-list">
+                <!-- Chapter cards generated dynamically -->
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:2rem; width:100%; padding: 0 1rem; z-index:10;">
+                <button class="btn btn-primary" style="height:60px; padding:0 2rem; font-size:1.1rem;" onclick="app.showLeaderboard()">
+                    🏆 View Session Leaderboard
+                </button>
+                <div class="stats-badge" style="margin: 0; font-weight:800; display:flex; align-items:center;">
+                    🎯 Pick a chapter to start your mini-game!
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. STUDENT REGISTER SCREEN -->
+        <div id="register-screen" class="screen">
+            <div class="modal-container">
+                <div class="glass-card register-box">
+                    <h2 id="register-title" style="color: #fbbf24;">Chapter Selected</h2>
+                    <p style="color: var(--text-muted); font-size:1.1rem; margin-top:-0.5rem;" id="register-theme-desc">Mini-game loading...</p>
+                    
+                    <div class="input-group">
+                        <label for="student-name">Enter Student Name to Play:</label>
+                        <input type="text" id="student-name" class="name-input" placeholder="Type name here..." maxlength="20" autocomplete="off">
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="btn" style="flex:1; height:60px; font-size:1.2rem;" onclick="app.showHome()">Cancel</button>
+                        <button class="btn btn-primary" style="flex:2; height:60px; font-size:1.2rem;" onclick="app.registerStudent()">Start Quiz 🚀</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. GAME SCREEN -->
+        <div id="quiz-screen" class="screen">
+            <!-- HUD -->
+            <div class="hud-bar glass-card" id="quiz-hud">
+                <div class="hud-item">
+                    <span>STUDENT:</span>
+                    <span class="hud-value" id="hud-name">Rohan</span>
+                </div>
+                <div class="theme-indicator" id="hud-theme-badge">
+                    ROCKET QUIZ MISSION
+                </div>
+                <div style="display:flex; gap:1.5rem;">
+                    <div class="hud-item">
+                        <span>SCORE:</span>
+                        <span class="hud-value" id="hud-score">0</span>
+                    </div>
+                    <div class="hud-item">
+                        <span>COINS:</span>
+                        <span class="hud-value" id="hud-coins">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lifelines Panel -->
+            <div class="lifelines-panel" id="quiz-lifelines">
+                <button class="lifeline-btn" id="lifeline-5050" onclick="app.use5050()">50-50</button>
+                <button class="lifeline-btn" id="lifeline-poll" onclick="app.useAudiencePoll()">Audience Poll</button>
+                <button class="lifeline-btn" id="lifeline-expert" onclick="app.useExpertAdvice()">Expert Advice</button>
+                <button class="lifeline-btn" id="lifeline-skip" onclick="app.useSkip()">Skip Question</button>
+            </div>
+
+            <!-- Mini-Game Viewport -->
+            <div class="game-viewport" id="game-viewport">
+                <canvas id="mini-game-canvas"></canvas>
+                
+                <!-- Small Timer overlay -->
+                <div class="timer-mini-overlay">
+                    <svg width="80" height="80">
+                        <circle class="timer-ring-back" cx="40" cy="40" r="32"></circle>
+                        <circle class="timer-ring-front" id="timer-ring" cx="40" cy="40" r="32" stroke-dasharray="201.1" stroke-dashoffset="0"></circle>
+                    </svg>
+                    <div class="timer-text-mini" id="timer-number">30</div>
+                </div>
+            </div>
+
+            <!-- Prize / Progress Ladder -->
+            <div class="glass-card ladder-panel" id="quiz-ladder">
+                <div class="ladder-step" id="step-5"><span class="ladder-step-q">Q5</span> <span class="ladder-step-label">500 pts</span></div>
+                <div class="ladder-step" id="step-4"><span class="ladder-step-q">Q4</span> <span class="ladder-step-label">400 pts</span></div>
+                <div class="ladder-step" id="step-3"><span class="ladder-step-q">Q3</span> <span class="ladder-step-label">300 pts</span></div>
+                <div class="ladder-step" id="step-2"><span class="ladder-step-q">Q2</span> <span class="ladder-step-label">200 pts</span></div>
+                <div class="ladder-step" id="step-1"><span class="ladder-step-q">Q1</span> <span class="ladder-step-label">100 pts</span></div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="glass-card question-box" id="question-text">
+                Loading Question...
+            </div>
+
+            <!-- Options Grid -->
+            <div class="options-grid" id="quiz-options">
+                <button class="option-btn" id="opt-0" onclick="app.selectOption(0)"><span class="option-prefix" id="prefix-0">A</span> <span class="opt-text">Option Text</span></button>
+                <button class="option-btn" id="opt-1" onclick="app.selectOption(1)"><span class="option-prefix" id="prefix-1">B</span> <span class="opt-text">Option Text</span></button>
+                <button class="option-btn" id="opt-2" onclick="app.selectOption(2)"><span class="option-prefix" id="prefix-2">C</span> <span class="opt-text">Option Text</span></button>
+                <button class="option-btn" id="opt-3" onclick="app.selectOption(3)"><span class="option-prefix" id="prefix-3">D</span> <span class="opt-text">Option Text</span></button>
+            </div>
+        </div>
+
+        <!-- 4. CHAPTER COMPLETION SCREEN -->
+        <div id="completion-screen" class="screen">
+            <div class="modal-container">
+                <div class="glass-card completion-panel">
+                    <h1 style="color: #fbbf24; font-size: 2.5rem; letter-spacing:0.05em;">CHAPTER COMPLETED!</h1>
+                    <p style="color:var(--text-muted); font-size:1.2rem; margin-top:-0.5rem;" id="complete-subtitle">Rohan is a Computer Champion!</p>
+
+                    <div class="badge-container">
+                        <svg class="badge-svg" viewBox="0 0 100 100" id="badge-graphic">
+                            <!-- SVG generated dynamically -->
+                        </svg>
+                    </div>
+
+                    <div class="completion-stars" id="complete-stars-box">
+                        <!-- Earned stars -->
+                    </div>
+
+                    <div class="grade-text" id="complete-grade">GRADE A+</div>
+
+                    <div class="completion-stats">
+                        <div class="c-stat-box">
+                            <span class="c-stat-lbl">Final Score</span>
+                            <span class="c-stat-val" id="comp-score">500</span>
+                        </div>
+                        <div class="c-stat-box">
+                            <span class="c-stat-lbl">Coins Earned</span>
+                            <span class="c-stat-val" style="color: #fbbf24;" id="comp-coins">50</span>
+                        </div>
+                        <div class="c-stat-box">
+                            <span class="c-stat-lbl">Accuracy</span>
+                            <span class="c-stat-val" style="color: #10b981;" id="comp-accuracy">100%</span>
+                        </div>
+                        <div class="c-stat-box">
+                            <span class="c-stat-lbl">Time Taken</span>
+                            <span class="c-stat-val" id="comp-time">45s</span>
+                        </div>
+                    </div>
+
+                    <div class="completion-actions">
+                        <button class="btn btn-primary" onclick="app.replayChapter()">Play Again 🔄</button>
+                        <button class="btn" onclick="app.showHome()">All Chapters 📚</button>
+                        <button class="btn btn-success" onclick="app.nextStudent()">Next Student 👤</button>
+                    </div>
+                    <button class="btn" style="width: 100%; height:50px; background: rgba(99, 102, 241, 0.15);" onclick="app.showLeaderboard()">
+                        🏆 Session Leaderboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. LEADERBOARD SCREEN -->
+        <div id="leaderboard-screen" class="screen">
+            <div class="glass-card leaderboard-panel">
+                <div class="leaderboard-header">
+                    <h1 style="color: #fbbf24; font-size: 2.2rem; display:flex; align-items:center; gap:0.75rem;">
+                        🏆 SESSION CHAMPIONS LEADERBOARD
+                    </h1>
+                    <button class="btn" style="padding: 0.75rem 2rem; height:50px;" onclick="app.showHome()">
+                        Back to Arena 🏠
+                    </button>
+                </div>
+
+                <div class="leaderboard-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">Rank</th>
+                                <th>Student Name</th>
+                                <th>Chapter</th>
+                                <th>Score</th>
+                                <th>Coins</th>
+                                <th>Accuracy</th>
+                                <th>Time Taken</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay Modals for Lifelines -->
+        <div id="audience-poll-modal" class="overlay-modal">
+            <div class="glass-card modal-card">
+                <h3>AUDIENCE POLL LIFELINE</h3>
+                <p style="color: var(--text-muted); margin-top:-0.5rem;">The studio audience has voted!</p>
+                
+                <div class="poll-chart">
+                    <div class="poll-bar-wrapper">
+                        <span class="poll-value" id="poll-val-A">0%</span>
+                        <div class="poll-bar-container">
+                            <div class="poll-bar-fill" id="poll-bar-A"></div>
+                        </div>
+                        <span class="poll-label">A</span>
+                    </div>
+                    <div class="poll-bar-wrapper">
+                        <span class="poll-value" id="poll-val-B">0%</span>
+                        <div class="poll-bar-container">
+                            <div class="poll-bar-fill" id="poll-bar-B"></div>
+                        </div>
+                        <span class="poll-label">B</span>
+                    </div>
+                    <div class="poll-bar-wrapper">
+                        <span class="poll-value" id="poll-val-C">0%</span>
+                        <div class="poll-bar-container">
+                            <div class="poll-bar-fill" id="poll-bar-C"></div>
+                        </div>
+                        <span class="poll-label">C</span>
+                    </div>
+                    <div class="poll-bar-wrapper">
+                        <span class="poll-value" id="poll-val-D">0%</span>
+                        <div class="poll-bar-container">
+                            <div class="poll-bar-fill" id="poll-bar-D"></div>
+                        </div>
+                        <span class="poll-label">D</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary close-modal-btn" onclick="app.closeModal('audience-poll-modal')">Resume Quiz</button>
+            </div>
+        </div>
+
+        <div id="expert-advice-modal" class="overlay-modal">
+            <div class="glass-card modal-card">
+                <h3>EXPERT ADVICE</h3>
+                <div class="modal-body" style="display:flex; flex-direction:column; align-items:center; gap:1.25rem;">
+                    <!-- Expert SVG avatar -->
+                    <svg viewBox="0 0 100 100" style="width: 80px; height:80px; fill:var(--theme-color);">
+                        <circle cx="50" cy="40" r="20"></circle>
+                        <path d="M50 65c-15 0-30 8-30 18v5h60v-5c0-10-15-18-30-18z"></path>
+                        <path d="M30 40h-5v5h5z M70 40h5v5h5z" fill="#fbbf24"></path>
+                    </svg>
+                    <div class="glass-card" style="background: rgba(15, 23, 42, 0.6); padding: 1.25rem; font-style: italic; border-left: 4px solid #fbbf24;" id="expert-message">
+                        "I am 95% confident that the answer is..."
+                    </div>
+                </div>
+                <button class="btn btn-primary close-modal-btn" onclick="app.closeModal('expert-advice-modal')">Resume Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /*****************************************************************
+         * QUESTION DATABASE (ALL 11 CHAPTERS INTEGRATED - 220 MCQs)
+         *****************************************************************/
+        const chapters = [
+            {
+                id: 1,
+                name: "Introduction to Database Management System",
+                theme: "rocket",
+                themeTitle: "Rocket Quiz Mission",
+                questions: [
+                    // Textbook MCQs
+                    { question: "Which of the following is the full form of DBMS?", options: ["Data Block Management System", "Database Management System", "Data Byte Management System", "Data Bit Management System"], answer: 1 },
+                    { question: "Which of the following terms refers to processed data?", options: ["Information", "Raw", "Facts", "Field"], answer: 0 },
+                    { question: "Which of the following is not a data model?", options: ["Flat", "Relational", "Rotational", "Both (A) and (B)"], answer: 2 },
+                    { question: "Which of the following best describes a StudentName in Database?", options: ["Relationship", "Attribute", "Entity", "Data"], answer: 1 },
+                    { question: "Which of the following is not a database?", options: ["MySQL", "LibreOffice Base", "LibreOffice Impress", "SQL Server"], answer: 2 },
+                    { question: "Which of the following is not a general component of the database?", options: ["Chart", "Table", "Queries", "Form"], answer: 0 },
+                    { question: "Which of the following data types is used to store an image in a Base database?", options: ["Text", "Binary", "Boolean", "Byte"], answer: 1 },
+                    { question: "In which of the following forms, can a data not be represented?", options: ["Text", "Numeric", "Alphanumeric", "Picture"], answer: 3 },
+                    { question: "Which of the following is a feature that allows us to enter data in a table in an easy and user friendly manner.", options: ["Report", "Query", "Form", "Field"], answer: 2 },
+                    { question: "Which of the following cannot be used to store numbers?", options: ["TINYINT", "DOUBLE", "DATE", "CHAR"], answer: 2 },
+                    // Additional MCQs
+                    { question: "Unorganized facts, figures, and details are known as:", options: ["Information", "Data", "Database", "Schema"], answer: 1 },
+                    { question: "Which database model is represented as a single, two-dimensional table with no defined connections?", options: ["Relational Data Model", "Network Data Model", "Hierarchical Data Model", "Flat Data Model"], answer: 3 },
+                    { question: "The repetition of the same data multiple times in a flat database is known as:", options: ["Data Integrity", "Data Consistency", "Data Redundancy", "Data Modularity"], answer: 2 },
+                    { question: "In a relational database, a column is formally referred to as a:", options: ["Record", "Field", "Tuple", "File"], answer: 1 },
+                    { question: "Which of the following keys uniquely identifies a row in a table?", options: ["Foreign Key", "Alternate Key", "Primary Key", "Candidate Key"], answer: 2 },
+                    { question: "Which data type in LibreOffice Base is a variable-length text field that is case-insensitive during a search?", options: ["VARCHAR", "VARCHAR_IGNORECASE", "CHAR", "LONGVARCHAR"], answer: 1 },
+                    { question: "How many bytes of memory does the SMALLINT data type occupy?", options: ["1 Byte", "2 Bytes", "4 Bytes", "8 Bytes"], answer: 1 },
+                    { question: "Which data type allows storing information like digitized images, videos, and sounds?", options: ["Boolean", "Memo", "Binary", "Date/Time"], answer: 2 },
+                    { question: "Which of the following is used to present retrieved information in an attractive and organized format for printing?", options: ["Table", "Query", "Form", "Report"], answer: 3 },
+                    { question: "All field values that are eligible to be the primary key are known as:", options: ["Foreign Keys", "Composite Keys", "Candidate Keys", "Secondary Keys"], answer: 2 }
+                ]
+            },
+            {
+                id: 2,
+                name: "Introduction to LibreOffice Base",
+                theme: "treasure",
+                themeTitle: "Treasure Hunt",
+                questions: [
+                    // Textbook MCQs
+                    { question: "LibreOffice Base allows us to create databases in how many of the following ways?", options: ["1", "2", "3", "4"], answer: 2 },
+                    { question: "Which of the following objects is not visible when we open the LibreOffice Base database window?", options: ["Table", "Queries", "Forms", "Views"], answer: 3 },
+                    { question: "Which of the following operations can be performed on the records in the database to arrange them in the proper way?", options: ["Insert", "Delete", "Update", "Sort"], answer: 3 },
+                    { question: "Which of the following best describes data redundancy in a database?", options: ["Decomposition of tables", "Relating tables", "Repetition of data", "Deletion of data"], answer: 2 },
+                    { question: "Which of the following statements is not correct?", options: ["Names of Primary key and Foreign key should be the same.", "Every table must have a primary key.", "A primary key can consist of multiple fields.", "The data type of primary key and foreign key should be the same."], answer: 0 },
+                    { question: "Which of the following labels would be visible on the relationship line if we relate the StudentID field of Student and Grade table?", options: ["n...n", "n...1", "1...n", "No labels"], answer: 2 },
+                    { question: "While setting referential integrity between tables, which of the following will not allow the user to either delete or update the record if its related record exists in some other table?", options: ["Set default", "Set NULL", "No action", "Delete cascade"], answer: 2 },
+                    { question: "Which of the following field properties can be considered as equivalent to Not NULL?", options: ["Default", "Format", "Length", "Required"], answer: 3 },
+                    { question: "In which of the following, the data that is used as a single source of truth for common information about entities is stored?", options: ["Transaction Table", "Master Table", "Big Table", "Accounts Table"], answer: 1 },
+                    { question: "Which of the following is the benefit of using foreign keys?", options: ["Data consistency", "Faster data retrieval", "Improved data redundancy", "Reduced storage space"], answer: 0 },
+                    // Additional MCQs
+                    { question: "By default, what file extension does LibreOffice Base assign to a database?", options: [".db", ".sql", ".odb", ".mdb"], answer: 2 },
+                    { question: "The Table Wizard in LibreOffice Base provides templates under which two categories?", options: ["Home and Office", "Business and Personal", "Private and Public", "Standard and Custom"], answer: 1 },
+                    { question: "Which property automatically assigns sequential numeric values to new records?", options: ["Default Value", "AutoValue", "Entry Required", "Format Example"], answer: 1 },
+                    { question: "How many maximum fields can be combined for sorting data using the advanced Sort option in Base?", options: ["One", "Two", "Three", "Four"], answer: 2 },
+                    { question: "The process of splitting data into related tables to remove redundancy is called:", options: ["Data Sorting", "Database Normalization", "Referential Integrity", "Data Formatting"], answer: 1 },
+                    { question: "In table relationships, a transaction table holds data that is:", options: ["Always unique and independent", "Repeated and related to the master table", "Only numeric in nature", "Never modified"], answer: 1 },
+                    { question: "Which view provides full control to manually define field names and data types from scratch?", options: ["Table Data View", "Datasheet View", "Table Wizard View", "Design View"], answer: 3 },
+                    { question: "Which Referential Integrity option assigns an updated value to all related fields if the master record is updated?", options: ["Set NULL", "Set default", "Update cascade", "No action"], answer: 2 },
+                    { question: "The relationship between a Primary Key and a Foreign Key is typically denoted by which labels?", options: ["1 and 1", "n and m", "1 and n", "0 and 1"], answer: 2 },
+                    { question: "Which option allows users to add a descriptive hint about how to fill a specific field?", options: ["AutoValue", "Description", "Length", "Entry Required"], answer: 1 }
+                ]
+            },
+            {
+                id: 3,
+                name: "Data Retrieval using Queries",
+                theme: "hacker",
+                themeTitle: "Cyber Hacker",
+                questions: [
+                    // Textbook MCQs
+                    { question: "Which object in LibreOffice Base is used to retrieve specific information from a database?", options: ["Table", "Form", "Query", "Report"], answer: 2 },
+                    { question: "What does the * symbol in a SQL query represent?", options: ["All rows", "All columns", "All tables", "Primary key"], answer: 1 },
+                    { question: "Which of the following views in LibreOffice Base allows graphical creation of queries?", options: ["SQL View", "Form View", "Design View", "Table View"], answer: 2 },
+                    { question: "In a parameter query, what is used to prompt the user for input?", options: ["Curly braces {}", "Parentheses ()", "Square brackets []", "Quotes \"\""], answer: 2 },
+                    { question: "Which of the following is used for data retrieval in LibreOffice Base?", options: ["Form", "Query", "Relation", "Table Design"], answer: 1 },
+                    { question: "Which wildcard character matches any sequence of characters in Libreoffice Base?", options: ["-", "#", "*", "?"], answer: 2 },
+                    { question: "Which SQL command is used to retrieve data from a database?", options: ["UPDATE", "INSERT", "DELETE", "SELECT"], answer: 3 },
+                    { question: "To retrieve names starting with the letter 'A', which of the following queries would be used?", options: ["LIKE 'A_'", "LIKE '_A%'", "LIKE 'A*'", "LIKE '%A'"], answer: 2 },
+                    { question: "What will SELECT \"City\" FROM \"Customers\" WHERE \"Country\" = 'India' return?", options: ["Cities from all countries", "Cities of customers in India", "Countries of all customers", "Names of customers in India"], answer: 1 },
+                    { question: "If a query does not return any rows, what does LibreOffice Base display?", options: ["An error message", "NULL", "A blank result grid", "0"], answer: 2 },
+                    // Additional MCQs
+                    { question: "Which SQL command is used to add new records to a table?", options: ["INSERT", "SELECT", "UPDATE", "DELETE"], answer: 0 },
+                    { question: "In LibreOffice Base Query Wizard, which step is compulsory?", options: ["Sorting order", "Field selection", "Search conditions", "Aliases"], answer: 1 },
+                    { question: "How many maximum search conditions can be defined in one query using the Query Wizard?", options: ["Two", "Three", "Four", "Unlimited"], answer: 1 },
+                    { question: "What is the purpose of assigning an \"Alias\" in a query?", options: ["To secure the database", "To display a more human-readable column name", "To sort the data alphabetically", "To join two tables"], answer: 1 },
+                    { question: "In the Query Design View, which row determines if a field should be displayed in the final output?", options: ["Criterion", "Alias", "Visible", "Function"], answer: 2 },
+                    { question: "Which character must enclose text criteria (e.g., 'F' for Female) in LibreOffice Base queries?", options: ["Double quotes (\" \")", "Single quotes (' ')", "Hash symbols (# #)", "Square brackets ([ ])"], answer: 1 },
+                    { question: "Which character must enclose date criteria (e.g., 01/01/2000) in LibreOffice Base queries?", options: ["Double quotes (\" \")", "Single quotes (' ')", "Hash symbols (# #)", "Square brackets ([ ])"], answer: 2 },
+                    { question: "Which operator is used to specify a range of values in a query criterion?", options: ["LIKE", "IN", "BETWEEN", "AND"], answer: 2 },
+                    { question: "Which wildcard is used to match a single character in a query?", options: ["*", "?", "%", "#"], answer: 1 },
+                    { question: "Parameter queries accept values from the user at:", options: ["Design time", "Compile time", "Run time", "Save time"], answer: 2 }
+                ]
+            },
+            {
+                id: 4,
+                name: "Working with Forms and Reports",
+                theme: "memory",
+                themeTitle: "Memory Challenge",
+                questions: [
+                    // Textbook MCQs
+                    { question: "Which element enables interaction with data stored in a table?", options: ["Design view", "Relationship", "Form", "Report"], answer: 2 },
+                    { question: "Which database object can be used to create a form?", options: ["Table", "Query", "Report", "Table or Query"], answer: 3 },
+                    { question: "How many steps are involved in the Form Wizard?", options: ["6", "7", "8", "10"], answer: 2 },
+                    { question: "In which step of the Form Wizard do we choose the underlying table or query?", options: ["First", "Third", "Forth", "Eighth"], answer: 0 },
+                    { question: "Which button is used to add all available fields of a table to a form?", options: [">", ">>", "<", "<<"], answer: 1 },
+                    { question: "Which key should be held down while selecting a control to choose either the label or textbox?", options: ["Shift", "Control", "Alter", "Space"], answer: 1 },
+                    { question: "Which property in Form Design view is used to add a tooltip to a control?", options: ["Tooltip", "Add text", "Help text", "There is no such property"], answer: 2 },
+                    { question: "Which button in the Report Wizard is used to remove a selected field from the report?", options: [">", ">>", "<", "<<"], answer: 2 },
+                    { question: "In which step of the Report Wizard do we choose the page layout orientation?", options: ["Third", "Forth", "Fifth", "Sixth"], answer: 2 },
+                    { question: "Which kind of report does not change even if the underlying tables are updated?", options: ["Static", "Dynamic", "Programmatic", "Automatic"], answer: 0 },
+                    // Additional MCQs
+                    { question: "What are the two primary ways to create a form in LibreOffice Base?", options: ["Table Wizard and Query Wizard", "Form Wizard and Design View", "Macro Wizard and Report View", "Basic View and Advanced View"], answer: 1 },
+                    { question: "Which form layout arranges fields in a row, much like a spreadsheet?", options: ["Columnar", "Tabular", "Datasheet", "Justified"], answer: 1 },
+                    { question: "The Set Data Entry step in the Form Wizard provides an option where existing data is not displayed. What is it called?", options: ["The form is to display all data", "Do not allow modification", "The form is to be used for entering new data only", "Do not allow deletion"], answer: 2 },
+                    { question: "In Form Design view, a control is typically composed of which two parts?", options: ["Label and Textbox", "Heading and Input", "Text and Button", "Title and Data"], answer: 0 },
+                    { question: "How can you insert a calendar dropdown for a Date field in a form?", options: ["Change the 'Label' property to Date", "Change the 'Dropdown' property to Yes", "Set 'AutoValue' to Yes", "Use the 'Help text' property"], answer: 1 },
+                    { question: "Which bar at the bottom of the Form View allows users to move through records easily?", options: ["Status Bar", "Menu Bar", "Navigation Bar", "Tool Bar"], answer: 2 },
+                    { question: "How many steps are involved in creating a report using the Report Wizard?", options: ["4", "5", "6", "8"], answer: 2 },
+                    { question: "Which step in the Report Wizard allows you to change database field names into more descriptive, human-readable terms?", options: ["Field selection", "Labeling fields", "Grouping", "Sort options"], answer: 1 },
+                    { question: "What does the \"Grouping\" feature do in the Report Wizard?", options: ["Deletes identical records", "Collects rows of data with the same value and presents them together", "Hides specific fields", "Changes the font color of matched records"], answer: 1 },
+                    { question: "A report designed to reflect the current data in the database every time it is opened is called a:", options: ["Static report", "Permanent report", "Dynamic report", "Master report"], answer: 2 }
+                ]
+            },
+            {
+                id: 5,
+                name: "Problem Solving: Flowchart and Algorithm",
+                theme: "robot",
+                themeTitle: "Robot Battle",
+                questions: [
+                    // Textbook MCQs
+                    { question: "Which of the following symbol is used for Start and End of a flowchart?", options: ["Rectangle", "Diamond", "Oval", "Circle"], answer: 2 },
+                    { question: "Which of the following provides visual representation of problem solution?", options: ["Algorithm", "Flowchart", "Program", "Process"], answer: 1 },
+                    { question: "Which of the following symbol is used to denote the process in flowchart?", options: ["Rectangle", "Diamond", "Oval", "Circle"], answer: 0 },
+                    { question: "Which of the following is used to distinguish connector pairs?", options: ["Direction of arrows", "Letter in circle", "Size of the circle", "Colour of the circle"], answer: 1 },
+                    { question: "Comparison is used in which of the following?", options: ["Process", "Decision-making", "Input", "Output"], answer: 1 },
+                    { question: "Which of the following is best for identifying different paths within solution?", options: ["Flowchart", "Algorithm", "Flowchart and Algorithm both", "We can not see the path"], answer: 0 },
+                    { question: "Which of the following uses pseudo codes to represent steps of solution?", options: ["Program", "Flowchart", "Algorithm", "Process"], answer: 2 },
+                    { question: "Which of the following is normally used to perform computations?", options: ["Process box", "Decision box", "Input box", "Output box"], answer: 0 },
+                    { question: "Which of the following is used when flowchart is split into more than one pages?", options: ["Letter with arrows", "Connectors", "Arrows", "Special symbols"], answer: 1 },
+                    { question: "When we need to compute two values, we can", options: ["Put them in one process box one by one", "Put them in two separate process box one after another", "Both A and B", "Must be in two separate box one after another"], answer: 2 },
+                    // Additional MCQs
+                    { question: "A step-wise solution of a problem is known as:", options: ["Program execution", "Problem solving", "Flowcharting", "Compiling"], answer: 1 },
+                    { question: "Which fundamental element of problem-solving executes steps one by one?", options: ["Decision making", "Repetition", "Sequence", "Looping"], answer: 2 },
+                    { question: "The repetition of steps again and again in a flowchart is called:", options: ["Sequence", "Looping", "Decision making", "Processing"], answer: 1 },
+                    { question: "Which symbol is used in a flowchart to receive values from the user?", options: ["Oval", "Rectangle", "Diamond", "Parallelogram"], answer: 3 },
+                    { question: "Arrows in a flowchart are used to:", options: ["Represent start and end points", "Connect two symbols with direction", "Perform calculations", "Take user input"], answer: 1 },
+                    { question: "An algorithm is written using descriptive phrases or:", options: ["Binary codes", "Machine codes", "Pseudo codes", "Assembly codes"], answer: 2 },
+                    { question: "Every algorithm must always start with which numbered step?", options: ["0. START", "1. START", "1. BEGIN", "1. INPUT"], answer: 1 },
+                    { question: "Which statement is generally used in an algorithm to skip steps or create a loop?", options: ["jump to", "pass", "goto", "proceed"], answer: 2 },
+                    { question: "What is a key drawback of using an algorithm compared to a flowchart?", options: ["It takes too much space", "Paths are hidden and require reading to understand", "It cannot perform calculations", "It does not allow looping"], answer: 1 },
+                    { question: "A decision box in a flowchart typically has how many exit paths?", options: ["One", "Two (True/False)", "Three", "None"], answer: 1 }
+                ]
+            },
+            {
+                id: 6,
+                name: "Introduction to C Programming",
+                theme: "ai",
+                themeTitle: "AI Arena",
+                questions: [
+                    // Textbook MCQs
+                    { question: "Which symbol is used to include a header file in C?", options: ["$", "@", "#", "%"], answer: 2 },
+                    { question: "What is the output of printf(\"Hello \\t World!\");?", options: ["Hello World?", "Hello World", "Hello World!", "Error"], answer: 2 },
+                    { question: "Which keyword is used to declare an integer variable?", options: ["int", "float", "char", "include"], answer: 0 },
+                    { question: "Which of the following is not a valid identifier in C?", options: ["totalMarks", "1value", "_value", "value1"], answer: 1 },
+                    { question: "What is the purpose of return 0; in C?", options: ["Start the program", "End the main function", "Include header", "Print output"], answer: 1 },
+                    { question: "Which of the following is a valid variable name?", options: ["123abc", "_count", "float", "-value"], answer: 1 },
+                    { question: "Which is used to declare real number?", options: ["int", "float", "char", "None"], answer: 1 },
+                    { question: "Which escape sequence is used for a new line?", options: ["\\t", "\\n", "\\r", "\\b"], answer: 1 },
+                    { question: "Which of the following is used to define code blocks?", options: ["()", "[]", "{}", "<>"], answer: 2 },
+                    { question: "Which of the following is a keyword in C?", options: ["loop", "int", "print", "name"], answer: 1 },
+                    // Additional MCQs
+                    { question: "Who developed the C programming language?", options: ["James Gosling", "Dennis Ritchie", "Bjarne Stroustrup", "Guido van Rossum"], answer: 1 },
+                    { question: "In which year was the C language developed at Bell Labs?", options: ["1970", "1972", "1980", "1990"], answer: 1 },
+                    { question: "Which function marks the starting point of execution in a C program?", options: ["start()", "begin()", "main()", "execute()"], answer: 2 },
+                    { question: "In C programming, which symbol is used to terminate a statement?", options: ["Colon (:)", "Comma (,)", "Semicolon (;)", "Period (.)"], answer: 2 },
+                    { question: "How many reserved keywords are there in the standard C syntax?", options: ["16", "32", "64", "128"], answer: 1 },
+                    { question: "Which of the following defines a fixed value that cannot be altered by the program?", options: ["Variable", "Constant", "Identifier", "Keyword"], answer: 1 },
+                    { question: "What is the command used to compile a C program in the Ubuntu Linux terminal?", options: ["compile", "run", "gcc", "c_comp"], answer: 2 },
+                    { question: "Which extension is used to save a C source code file?", options: [".txt", ".cpp", ".c", ".h"], answer: 2 },
+                    { question: "Which pre-processor directive is used to define a constant in C?", options: ["#include", "#define", "#constant", "#set"], answer: 1 },
+                    { question: "C is known as a:", options: ["Case-insensitive language", "Case-sensitive language", "Scripting language", "Markup language"], answer: 1 }
+                ]
+            },
+            {
+                id: 7,
+                name: "Data Types in C Language",
+                theme: "racer",
+                themeTitle: "Speed Racer",
+                questions: [
+                    // Textbook MCQs
+                    { question: "Which data type is used to store decimal numbers?", options: ["int", "char", "float", "void"], answer: 2 },
+                    { question: "Which of the following is a user-defined data type?", options: ["int", "float", "union", "char"], answer: 2 },
+                    { question: "Which keyword defines a variable with local scope?", options: ["auto", "register", "static", "global"], answer: 0 },
+                    { question: "Which format specifier is used for signed int?", options: ["%u", "%f", "%d", "%c"], answer: 2 },
+                    { question: "Which data type represents no value?", options: ["void", "int", "char", "float"], answer: 0 },
+                    { question: "Which data type is used to store single character?", options: ["float", "char", "int", "double"], answer: 1 },
+                    { question: "Which derived data type stores memory address?", options: ["Array", "Pointer", "Struct", "Union"], answer: 1 },
+                    { question: "What is the size of float data type in C?", options: ["2 bytes", "4 bytes", "8 bytes", "10 bytes"], answer: 1 },
+                    { question: "Which storage class is used for fast access in CPU?", options: ["static", "register", "global", "auto"], answer: 1 },
+                    { question: "Which user-defined type allows multiple variables of different types?", options: ["enum", "struct", "int", "float"], answer: 1 },
+                    // Additional MCQs
+                    { question: "Which integer data type can only store positive numbers?", options: ["signed int", "unsigned int", "short int", "long int"], answer: 1 },
+                    { question: "How many bytes of memory does the 'double' data type occupy?", options: ["2 bytes", "4 bytes", "8 bytes", "16 bytes"], answer: 2 },
+                    { question: "A collection of elements of the same data type stored in contiguous memory is called:", options: ["Struct", "Union", "Pointer", "Array"], answer: 3 },
+                    { question: "Which user-defined data type allows storing different data types in the SAME memory location (one at a time)?", options: ["struct", "union", "array", "pointer"], answer: 1 },
+                    { question: "Which storage class retains its value between function calls?", options: ["auto", "static", "register", "global"], answer: 1 },
+                    { question: "What format specifier is used to display an unsigned integer?", options: ["%d", "%f", "%u", "%c"], answer: 2 },
+                    { question: "Character values in C must be enclosed within:", options: ["Double quotes (\" \")", "Single quotes (' ')", "Parentheses ( )", "Square brackets [ ]"], answer: 1 },
+                    { question: "Which variable has global scope and is defined outside all functions?", options: ["local", "register", "static", "global"], answer: 3 },
+                    { question: "How many bytes does the 'char' data type typically occupy?", options: ["1 byte", "2 bytes", "4 bytes", "8 bytes"], answer: 0 },
+                    { question: "The 'void' data type is often used for functions that:", options: ["Return an integer", "Return no value", "Return a string", "Take multiple arguments"], answer: 1 }
+                ]
+            },
+            {
+                id: 8,
+                name: "Operators and Expressions",
+                theme: "defender",
+                themeTitle: "Space Defender",
+                questions: [
+                    // Textbook MCQs
+                    { question: "Which of the following is an arithmetic operator in C?", options: ["&&", "||", "+", "!"], answer: 2 },
+                    { question: "What does the expression num1 == num2 check?", options: ["Assigns num2 to num1", "Compares num1 and num2", "Increments num1 by 1", "Multiplies num1 and num2"], answer: 1 },
+                    { question: "What is the value of variable number after execution of following code?\nint number = 5;\nnumber *= 5;", options: ["10", "15", "20", "25"], answer: 3 },
+                    { question: "Which of the following is a logical AND operator in C?", options: ["&", "&&", "|", "||"], answer: 1 },
+                    { question: "What will be the output of following C program?\nint a = 5, b = 2;\nprintf(\"%d\", a % b);", options: ["1", "2", "5", "No output"], answer: 0 },
+                    { question: "Which of the following will be evaluated first during execution of a + b * c?", options: ["a + b", "b * c", "Both at same time", "a + c"], answer: 1 },
+                    { question: "Which operator is used to decrement a variable value by 1?", options: ["--", "++", "-", "*"], answer: 0 },
+                    { question: "What will be the output of following C program?\nprintf(\"%d\", !(1));", options: ["0", "1", "One", "No output"], answer: 0 },
+                    { question: "What is the primary purpose of using Modulus (%) operator in C programming?", options: ["to calculate the remainder", "to calculate the multiplication", "to find the logical AND value", "to calculate mode"], answer: 0 },
+                    { question: "What will NUM+= 5 expression do in C program?", options: ["Assigns 5 to NUM", "Adds 5 to NUM", "Multiplies NUM by 5", "No change in NUM"], answer: 1 },
+                    // Additional MCQs
+                    { question: "An operator that requires only one operand is called a:", options: ["Binary operator", "Ternary operator", "Unary operator", "Conditional operator"], answer: 2 },
+                    { question: "Which of the following arithmetic operators CANNOT be used with floating-point types?", options: ["+", "/", "*", "%"], answer: 3 },
+                    { question: "What is the result of the integer division 10 / 3 in C?", options: ["3.33", "3", "4", "Error"], answer: 1 },
+                    { question: "The logical OR operator || returns true if:", options: ["Both operands are false", "At least one of the operands is true", "Both operands are true only", "None of the above"], answer: 1 },
+                    { question: "Which of the following operators takes three operands?", options: ["Logical AND", "Increment operator", "Ternary operator", "Relational operator"], answer: 2 },
+                    { question: "What is the associativity rule for evaluating 10 / 2 * 5 in C?", options: ["Right to left", "Left to right", "Center to left", "Random"], answer: 1 },
+                    { question: "The sizeof operator returns the size of a variable in:", options: ["Bits", "Bytes", "Kilobytes", "Megabytes"], answer: 1 },
+                    { question: "Which operator returns the exact memory address of a variable?", options: ["*", "&", "%", "!"], answer: 1 },
+                    { question: "A combination of values, variables, and operators that produces a result is known as:", options: ["A statement", "A condition", "An expression", "A loop"], answer: 2 },
+                    { question: "What will be the output of printf(\"%d\", 5 > 3 && 2 < 1);?", options: ["0", "1", "True", "False"], answer: 0 }
+                ]
+            },
+            {
+                id: 9,
+                name: "Using Input Output Operations",
+                theme: "diamond",
+                themeTitle: "Diamond Collector",
+                questions: [
+                    // Textbook MCQs
+                    { question: "Which of the following functions is used to print a single character to the output?", options: ["puts()", "fputs()", "printf()", "putchar()"], answer: 3 },
+                    { question: "What will be the output of the following C code?\nprintf(\"Welcome %d\", 2025);", options: ["Welcome", "Welcome %d", "Welcome 2025", "Welcome %d, 2025"], answer: 2 },
+                    { question: "What is the output of the following two statements of C program?\nputchar('A');\nputchar('\\n');", options: ["Nothing", "A", "'A\\n'", "A followed by a new line"], answer: 3 },
+                    { question: "Which of the following prints: Hello \"World\" in C programming?", options: ["printf(\"Hello \"World\"\");", "printf(\"Hello \\\"World\\\"\");", "printf('Hello \"World\"');", "printf(\"Hello World\");"], answer: 1 },
+                    { question: "What will be the correct format specifier to print a character variable in C?", options: ["%ch", "%c", "%s", "%char"], answer: 1 },
+                    { question: "Predict output of following C statement: printf(\"ABC\\bD\");", options: ["ABCD", "ABD", "ABC\\bD", "AB CD"], answer: 1 },
+                    { question: "What is the purpose of the escape sequence \\t in C?", options: ["Inserts a newline", "Inserts a space", "Inserts a tab space", "Deletes a character"], answer: 2 },
+                    { question: "What will be the output of following C program?\nprintf(\"C:\\Program Files\\\");", options: ["C:\\Program Files", "C:Program Files", "C://Program Files//", "Error"], answer: 0 },
+                    { question: "What will be the output of following C program?\nchar str[] = \"End\\0Start\";\nprintf(\"%s\", str);", options: ["End", "End\\0Start", "Start", "End\\0"], answer: 0 },
+                    { question: "What is the meaning of the escape sequence \\0 in C?", options: ["Prints the digit zero", "Represents the end of a string", "Inserts a space", "Outputs nothing"], answer: 1 },
+                    // Additional MCQs
+                    { question: "Which header file is essential for using standard I/O functions like printf() and scanf()?", options: ["<math.h>", "<string.h>", "<stdio.h>", "<stdlib.h>"], answer: 2 },
+                    { question: "The scanf() function requires which operator to store input into an integer variable?", options: ["*", "&", "%", "#"], answer: 1 },
+                    { question: "Which of the following functions reads a full line of string input including spaces?", options: ["scanf()", "getchar()", "gets()", "putchar()"], answer: 2 },
+                    { question: "What is the primary risk of using the gets() function?", options: ["Syntax error", "Buffer overflow", "Memory leak", "Endless loop"], answer: 1 },
+                    { question: "Which of the following is the safer alternative to gets() for reading strings?", options: ["puts()", "fgets()", "scanf()", "fputs()"], answer: 1 },
+                    { question: "Which output function automatically adds a newline character at the end of the printed string?", options: ["printf()", "putchar()", "fputs()", "puts()"], answer: 3 },
+                    { question: "What does the format specifier %05d do when printing the number 12?", options: ["Prints 12", "Prints 12000", "Prints 00012", "Prints 12"], answer: 2 },
+                    { question: "How can you limit a floating-point output to exactly two decimal places?", options: ["%2f", "%f2", "%.2f", "%0.2f"], answer: 2 },
+                    { question: "The escape sequence \\r stands for:", options: ["Return zero", "Read line", "Carriage Return", "Remove space"], answer: 2 },
+                    { question: "Which format specifier is used for outputting an unsigned integer?", options: ["%d", "%u", "%s", "%f"], answer: 1 }
+                ]
+            },
+            {
+                id: 10,
+                name: "Decision Making Control Structures",
+                theme: "code",
+                themeTitle: "Code Breaker",
+                questions: [
+                    // Textbook MCQs
+                    { question: "Which of the following C expressions would be evaluated as true?", options: ["(10 - 10)", "(0)", "(2 * 0)", "(7 % 2)"], answer: 3 },
+                    { question: "In C, if an if statement's condition is (3 - 3), what will happen?", options: ["Code block inside if will execute.", "Code block inside else will execute.", "Compile-time error will occur.", "0 will be printed."], answer: 1 },
+                    { question: "Which of the following statements is used to skip the current iteration of a loop and continue with the next one?", options: ["break", "exit", "continue", "goto"], answer: 2 },
+                    { question: "Which of the following loops in C is guaranteed to execute at least once?", options: ["for loop", "while loop", "do-while loop", "switch"], answer: 2 },
+                    { question: "What will be the output of the following C code snippet?\nfor(i = 0; i < 3; i++) { printf(\"%d \", i); }", options: ["1 2 3", "0 1 2", "0 1 2 3", "Infinite loop"], answer: 1 },
+                    { question: "Which loop is best used when the number of iterations is known beforehand?", options: ["switch", "do-while", "for", "if"], answer: 2 },
+                    { question: "What is the purpose of the break statement inside a loop?", options: ["Skip one iteration", "Stop program execution", "Exit from the current loop", "Go to the beginning of the loop"], answer: 2 },
+                    { question: "Which of the following data types can be used in a switch expression?", options: ["float", "double", "int", "string"], answer: 2 },
+                    { question: "Which of the following is an entry-controlled loop?", options: ["do-while", "goto", "while", "break"], answer: 2 },
+                    { question: "Which of the following is a valid looping control statement in C?", options: ["select", "return", "switch", "for"], answer: 3 },
+                    // Additional MCQs
+                    { question: "A program running line-by-line from top to bottom is following which control structure?", options: ["Decision-making", "Sequential", "Looping", "Jumping"], answer: 1 },
+                    { question: "Which decision-making statement allows evaluating multiple consecutive conditions one after another?", options: ["simple if", "if-else", "else-if ladder", "switch"], answer: 2 },
+                    { question: "What happens if you forget to place a break statement inside a switch case?", options: ["Syntax error", "Fall-through behavior", "Infinite loop", "Program crashes"], answer: 1 },
+                    { question: "The optional but recommended block in a switch statement that executes if no cases match is called:", options: ["else", "finally", "default", "exit"], answer: 2 },
+                    { question: "Which of the following loops evaluates its condition at the bottom of the loop?", options: ["for", "while", "do-while", "switch"], answer: 2 },
+                    { question: "The goto statement relies on what specific element to know where to jump in the code?", options: ["A condition", "A labeled part", "A variable", "An operator"], answer: 1 },
+                    { question: "What is the primary danger of using goto statements in modern programming?", options: ["It takes too much memory", "It creates unstructured, tangled code", "It cannot run on Linux", "It requires an extra header file"], answer: 1 },
+                    { question: "Which looping statement has initialization, condition, and increment/decrement all in a single line?", options: ["while", "do-while", "for", "if"], answer: 2 },
+                    { question: "In C, any non-zero value inside an if() condition is considered as:", options: ["False", "True", "Null", "Undefined"], answer: 1 },
+                    { question: "break, continue, and goto are classified under which type of control structures?", options: ["Jumping statements", "Looping statements", "Sequential statements", "Selection statements"], answer: 0 }
+                ]
+            },
+            {
+                id: 11,
+                name: "Object Oriented Concepts and Programming",
+                theme: "champion",
+                themeTitle: "Ultimate Champion",
+                questions: [
+                    // Textbook MCQs
+                    { question: "What is an object in OOP?", options: ["A blueprint for creating class", "Data type", "A real-world entity", "Task"], answer: 2 },
+                    { question: "What is a class in OOP?", options: ["Set of objects", "A template to create objects", "Special type of object", "Collection of methods"], answer: 1 },
+                    { question: "Which of the following protects data and methods from outside interference?", options: ["Inheritance", "Polymorphism", "Encapsulation", "Abstraction"], answer: 2 },
+                    { question: "Which of the following hides unnecessary details and expose only required details?", options: ["Inheritance", "Polymorphism", "Encapsulation", "Abstraction"], answer: 3 },
+                    { question: "Which of the following allows reuse of features of one class into another class?", options: ["Inheritance", "Polymorphism", "Encapsulation", "Abstraction"], answer: 0 },
+                    { question: "Which of the following is not true regarding an object?", options: ["Object consists of attributes and methods", "Object is an instance of a class", "Object is a real-world entity", "Object is a blueprint of a class"], answer: 3 },
+                    { question: "Polymorphism means", options: ["Different forms of a same function", "Different instance of a same class", "Subclass for a base class", "Aggregation of objects"], answer: 0 },
+                    { question: "Which of the following is not an object?", options: ["Rectangle", "Radius", "Circle", "Triangle"], answer: 1 },
+                    { question: "Which types of inheritance use two or more classes as base class?", options: ["Single", "Multiple", "Multilevel", "Hierarchical"], answer: 1 },
+                    { question: "Which of the following is not an object-oriented language?", options: ["C", "C++", "Java", "Python"], answer: 0 },
+                    // Additional MCQs
+                    { question: "Procedural programming focuses mainly on:", options: ["Real-world objects", "Functions/procedures and step-by-step instructions", "Classes and Inheritance", "Data hiding"], answer: 1 },
+                    { question: "Which concept of OOP refers to packing data and operations together in a single unit?", options: ["Abstraction", "Encapsulation", "Polymorphism", "Inheritance"], answer: 1 },
+                    { question: "The relationship between objects where one is a \"part-of\" the other and cannot exist independently is called:", options: ["Aggregation", "Composition", "Polymorphism", "Encapsulation"], answer: 1 },
+                    { question: "The relationship between a Computer and a Motherboard represents:", options: ["Composition", "Aggregation", "Multiple Inheritance", "Abstraction"], answer: 1 },
+                    { question: "Operator Overloading is a common example of which OOP concept?", options: ["Inheritance", "Polymorphism", "Encapsulation", "Abstraction"], answer: 1 },
+                    { question: "The \"is-a\" relationship is specifically represented by which OOP concept?", options: ["Inheritance", "Polymorphism", "Composition", "Aggregation"], answer: 0 },
+                    { question: "In OOP, independent objects communicate with each other using a mechanism called:", options: ["Inheritance loop", "Message Passing", "Data Hiding", "Method Overriding"], answer: 1 },
+                    { question: "Who developed the C++ programming language?", options: ["James Gosling", "Dennis Ritchie", "Bjarne Stroustrup", "Guido van Rossum"], answer: 2 },
+                    { question: "Which popular OOP language is widely praised for being strictly \"platform independent\" (Write once, run anywhere)?", options: ["C++", "Java", "Python", "C"], answer: 1 },
+                    { question: "Which OOP language is most commonly associated with modern AI, Machine Learning, and Data Science libraries like NumPy and Pandas?", options: ["C++", "Java", "PHP", "Python"], answer: 3 }
+                ]
+            }
+        ];
+
+        /*****************************************************************
+         * SOUND FX SYSTEM (WEB AUDIO API ONLY)
+         *****************************************************************/
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, duration, gainStart, gainEnd = 0, delay = 0) {
+                try {
+                    this.init();
+                    const osc = this.ctx.createOscillator();
+                    const gainNode = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                    gainNode.gain.setValueAtTime(gainStart, this.ctx.currentTime + delay);
+                    gainNode.gain.exponentialRampToValueAtTime(Math.max(gainEnd, 0.0001), this.ctx.currentTime + delay + duration);
+                    osc.connect(gainNode);
+                    gainNode.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + duration);
+                    return osc;
+                } catch(e) {
+                    console.warn("Audio Context failed to play sound.", e);
+                }
+            }
+
+            playWelcome() {
+                this.init();
+                this.playTone(196.00, 'triangle', 2.0, 0.3, 0.01, 0.0); // G3
+                this.playTone(293.66, 'sine', 2.0, 0.25, 0.01, 0.2); // D4
+                this.playTone(392.00, 'sine', 2.5, 0.25, 0.01, 0.4); // G4
+                this.playTone(493.88, 'triangle', 2.5, 0.2, 0.01, 0.6); // B4
+                this.playTone(587.33, 'sine', 3.0, 0.15, 0.01, 0.8); // D5
+            }
+
+            playHover() {
+                this.playTone(800, 'sine', 0.06, 0.08, 0.001);
+            }
+
+            playQuestion() {
+                this.playTone(110, 'triangle', 1.5, 0.15, 0.01);
+                this.playTone(111.5, 'sine', 1.5, 0.15, 0.01);
+            }
+
+            playLock() {
+                this.playTone(220, 'sawtooth', 0.25, 0.3, 0.01);
+                this.playTone(440, 'triangle', 0.3, 0.2, 0.01, 0.05);
+            }
+
+            playCorrect() {
+                const baseFreqs = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                baseFreqs.forEach((f, idx) => {
+                    this.playTone(f, 'sine', 0.5, 0.15, 0.001, idx * 0.08);
+                });
+            }
+
+            playWrong() {
+                this.playTone(150, 'sawtooth', 0.8, 0.3, 0.01);
+                try {
+                    this.init();
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140, this.ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(60, this.ctx.currentTime + 0.8);
+                    gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.8);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.8);
+                } catch(e) {}
+            }
+
+            playLevelUp() {
+                for (let i = 0; i < 6; i++) {
+                    const f = 1200 + Math.random() * 800;
+                    this.playTone(f, 'sine', 0.4, 0.1, 0.001, i * 0.06);
+                }
+            }
+
+            playWinner() {
+                const notes = [392.00, 523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((f, idx) => {
+                    this.playTone(f, 'sawtooth', 1.5, 0.12, 0.01, idx * 0.15);
+                    this.playTone(f*1.01, 'triangle', 1.5, 0.15, 0.01, idx * 0.15);
+                });
+            }
+
+            playChapterComplete() {
+                this.playTone(523.25, 'sine', 1.0, 0.2, 0.01); // C5
+                this.playTone(659.25, 'sine', 1.0, 0.2, 0.01, 0.2); // E5
+                this.playTone(783.99, 'sine', 1.2, 0.2, 0.01, 0.4); // G5
+                this.playTone(987.77, 'sine', 1.5, 0.25, 0.01, 0.6); // B5
+                this.playTone(1046.50, 'sine', 2.0, 0.3, 0.01, 0.9); // C6
+            }
+
+            playWarningBeep() {
+                this.playTone(660, 'sine', 0.1, 0.25, 0.001);
+            }
+        }
+
+        const sound = new SoundFX();
+
+        /*****************************************************************
+         * DYNAMIC THEMES & BACKGROUND ANIMATION ENGINE
+         *****************************************************************/
+        class AnimationEngine {
+            constructor() {
+                this.bgCanvas = document.getElementById('theme-canvas');
+                this.bgCtx = this.bgCanvas.getContext('2d');
+                
+                this.gameCanvas = document.getElementById('mini-game-canvas');
+                this.gameCtx = this.gameCanvas.getContext('2d');
+
+                this.activeTheme = 'default';
+                this.bgParticles = [];
+                this.gameParticles = [];
+                this.animationId = null;
+                this.lastTime = 0;
+                
+                // Mini-game properties
+                this.rocketY = 300;
+                this.rocketTargetY = 300;
+                this.starsSpeed = 1.5;
+                this.rocketParticles = [];
+                
+                this.chestState = 'closed';
+                this.chestCoins = [];
+                
+                this.hackerLogs = [];
+                this.hackerTimer = 0;
+                
+                this.memoryNodes = [];
+                
+                this.robots = { playerHealth: 100, enemyHealth: 100, playerLaser: 0, enemyLaser: 0, playerX: 80, enemyX: 400 };
+                
+                this.speedRoadOffset = 0;
+                this.speedSpeed = 10;
+                this.speedTargetSpeed = 10;
+                
+                this.defenderX = 240;
+                this.defenderAsteroids = [];
+                this.defenderLaser = 0;
+                this.defenderExplosions = [];
+                
+                this.diamonds = [];
+                
+                this.codeDialRot = 0;
+                this.codeLocked = true;
+                
+                this.champFireworks = [];
+                
+                window.addEventListener('resize', () => this.resize());
+                this.resize();
+            }
+
+            resize() {
+                if (this.bgCanvas && this.bgCanvas.parentElement) {
+                    this.bgCanvas.width = this.bgCanvas.parentElement.clientWidth;
+                    this.bgCanvas.height = this.bgCanvas.parentElement.clientHeight;
+                }
+                if (this.gameCanvas && this.gameCanvas.parentElement) {
+                    this.gameCanvas.width = this.gameCanvas.parentElement.clientWidth;
+                    this.gameCanvas.height = this.gameCanvas.parentElement.clientHeight;
+                }
+            }
+
+            setTheme(themeName) {
+                this.activeTheme = themeName;
+                this.bgParticles = [];
+                this.gameParticles = [];
+                
+                this.resize();
+                const gw = this.gameCanvas.width;
+                const gh = this.gameCanvas.height;
+
+                this.rocketY = gh - 60;
+                this.rocketTargetY = gh - 60;
+                this.starsSpeed = 1.5;
+                this.rocketParticles = [];
+
+                this.chestState = 'closed';
+                this.chestCoins = [];
+
+                this.hackerLogs = [
+                    ">> INITIATING SYSTEM BYPASS ENGINE...",
+                    ">> PORT 8080 SCANNING... ACCESS SECURED"
+                ];
+                this.hackerTimer = 0;
+
+                this.memoryNodes = [];
+                for (let i = 0; i < 8; i++) {
+                    this.memoryNodes.push({
+                        x: 80 + i * (gw - 160) / 7,
+                        y: gh / 2 + (Math.sin(i) * 50),
+                        pulse: 0,
+                        active: false
+                    });
+                }
+
+                this.robots = { playerHealth: 100, enemyHealth: 100, playerLaser: 0, enemyLaser: 0, playerX: 80, enemyX: gw - 120 };
+
+                this.speedRoadOffset = 0;
+                this.speedSpeed = 10;
+                this.speedTargetSpeed = 10;
+
+                this.defenderX = gw / 2;
+                this.defenderLaser = 0;
+                this.defenderAsteroids = [];
+                for(let i=0; i<3; i++) {
+                    this.spawnAsteroid();
+                }
+                this.defenderExplosions = [];
+
+                this.diamonds = [];
+                for(let i=0; i<15; i++) {
+                    this.diamonds.push({
+                        x: Math.random() * gw,
+                        y: Math.random() * gh,
+                        size: 8 + Math.random()*8,
+                        vy: 0.5 + Math.random()*1,
+                        collected: false
+                    });
+                }
+
+                this.codeDialRot = 0;
+                this.codeLocked = true;
+                this.champFireworks = [];
+
+                for(let i=0; i<40; i++) {
+                    this.bgParticles.push({
+                        x: Math.random() * this.bgCanvas.width,
+                        y: Math.random() * this.bgCanvas.height,
+                        vx: (Math.random() - 0.5) * 0.8,
+                        vy: (Math.random() - 0.5) * 0.8,
+                        size: 1 + Math.random() * 2
+                    });
+                }
+            }
+
+            spawnAsteroid() {
+                const gw = this.gameCanvas.width;
+                this.defenderAsteroids.push({
+                    x: Math.random() * (gw - 60) + 30,
+                    y: -50,
+                    speed: 1 + Math.random() * 1.5,
+                    size: 20 + Math.random() * 15,
+                    rot: Math.random() * Math.PI,
+                    rotSpeed: 0.01 + Math.random() * 0.02
+                });
+            }
+
+            triggerAction(isCorrect) {
+                const gh = this.gameCanvas.height;
+                const gw = this.gameCanvas.width;
+                if (this.activeTheme === 'rocket') {
+                    if (isCorrect) {
+                        this.rocketTargetY = Math.max(40, this.rocketY - 70);
+                        this.starsSpeed = 8;
+                        setTimeout(() => { this.starsSpeed = 1.5; }, 1200);
+                    }
+                } else if (this.activeTheme === 'treasure') {
+                    if (isCorrect) {
+                        this.chestState = 'opening';
+                        setTimeout(() => {
+                            this.chestState = 'open';
+                            for(let i=0; i<25; i++) {
+                                this.chestCoins.push({
+                                    x: gw / 2,
+                                    y: gh / 2 + 20,
+                                    vx: (Math.random() - 0.5) * 8,
+                                    vy: -5 - Math.random() * 8,
+                                    rot: Math.random() * Math.PI,
+                                    gravity: 0.4
+                                });
+                            }
+                        }, 500);
+                    }
+                } else if (this.activeTheme === 'hacker') {
+                    if (isCorrect) {
+                        this.hackerLogs.push(">> CRYPTO CORRELATION KEY CRACKED!");
+                        this.hackerLogs.push(">> DECRYPT PROTOCOL COMPLETE +10 COINS");
+                    } else {
+                        this.hackerLogs.push(">> FAILED CRACK! FIREWALL COUNTERMEASURES LAUNCHED");
+                    }
+                } else if (this.activeTheme === 'memory') {
+                    const inactiveNode = this.memoryNodes.find(n => !n.active);
+                    if (inactiveNode) {
+                        inactiveNode.active = true;
+                        inactiveNode.pulse = 1.0;
+                    }
+                } else if (this.activeTheme === 'robot') {
+                    if (isCorrect) {
+                        this.robots.playerLaser = 1.0;
+                        setTimeout(() => {
+                            this.robots.enemyHealth = Math.max(0, this.robots.enemyHealth - 20);
+                        }, 600);
+                    } else {
+                        this.robots.enemyLaser = 1.0;
+                        setTimeout(() => {
+                            this.robots.playerHealth = Math.max(0, this.robots.playerHealth - 25);
+                        }, 600);
+                    }
+                } else if (this.activeTheme === 'racer') {
+                    if (isCorrect) {
+                        this.speedTargetSpeed = Math.min(260, this.speedSpeed + 60);
+                    }
+                } else if (this.activeTheme === 'defender') {
+                    if (isCorrect) {
+                        this.defenderLaser = 1.0;
+                        if (this.defenderAsteroids.length > 0) {
+                            setTimeout(() => {
+                                const target = this.defenderAsteroids.shift();
+                                if (target) {
+                                    this.defenderExplosions.push({
+                                        x: target.x,
+                                        y: target.y,
+                                        life: 1.0
+                                    });
+                                }
+                                this.spawnAsteroid();
+                            }, 300);
+                        }
+                    }
+                } else if (this.activeTheme === 'diamond') {
+                    if (isCorrect) {
+                        const diamond = this.diamonds.find(d => !d.collected);
+                        if (diamond) diamond.collected = true;
+                    }
+                } else if (this.activeTheme === 'code') {
+                    if (isCorrect) {
+                        this.codeLocked = false;
+                        setTimeout(() => { this.codeLocked = true; }, 2000);
+                    }
+                } else if (this.activeTheme === 'champion') {
+                    for(let i=0; i<3; i++) {
+                        this.champFireworks.push({
+                            x: gw / 4 + Math.random() * gw / 2,
+                            y: gh,
+                            ty: 40 + Math.random() * 120,
+                            speed: 4 + Math.random() * 2,
+                            sparks: [],
+                            state: 'fly'
+                        });
+                    }
+                }
+            }
+
+            start() {
+                if (this.animationId) cancelAnimationFrame(this.animationId);
+                const loop = (timestamp) => {
+                    this.renderBg();
+                    this.renderGame();
+                    this.animationId = requestAnimationFrame(loop);
+                };
+                this.animationId = requestAnimationFrame(loop);
+            }
+
+            stop() {
+                if (this.animationId) cancelAnimationFrame(this.animationId);
+            }
+
+            renderBg() {
+                const w = this.bgCanvas.width;
+                const h = this.bgCanvas.height;
+                this.bgCtx.clearRect(0, 0, w, h);
+                this.bgCtx.fillStyle = 'rgba(255,255,255,0.07)';
+                this.bgParticles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = w;
+                    if (p.x > w) p.x = 0;
+                    if (p.y < 0) p.y = h;
+                    if (p.y > h) p.y = 0;
+
+                    this.bgCtx.beginPath();
+                    this.bgCtx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                    this.bgCtx.fill();
+                });
+            }
+
+            renderGame() {
+                const w = this.gameCanvas.width;
+                const h = this.gameCanvas.height;
+                this.gameCtx.clearRect(0, 0, w, h);
+                
+                const themeHex = document.documentElement.style.getPropertyValue('--theme-color') || '#3b82f6';
+
+                this.gameCtx.save();
+
+                switch(this.activeTheme) {
+                    case 'rocket':
+                        this.gameCtx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+                        if (this.gameParticles.length === 0) {
+                            for(let i=0; i<30; i++) {
+                                this.gameParticles.push({
+                                    x: Math.random() * w,
+                                    y: Math.random() * h,
+                                    speed: 0.5 + Math.random() * 1.5,
+                                    size: 1 + Math.random() * 1.5
+                                });
+                            }
+                        }
+
+                        this.gameParticles.forEach(p => {
+                            p.y += p.speed * this.starsSpeed;
+                            if (p.y > h) {
+                                p.y = 0;
+                                p.x = Math.random() * w;
+                            }
+                            this.gameCtx.beginPath();
+                            this.gameCtx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                            this.gameCtx.fill();
+                        });
+
+                        this.rocketY += (this.rocketTargetY - this.rocketY) * 0.08;
+                        if (this.rocketY < h - 120 && Math.random() > 0.8) {
+                            this.rocketTargetY += 15;
+                        }
+
+                        if (Math.random() > 0.2) {
+                            this.rocketParticles.push({
+                                x: w / 2,
+                                y: this.rocketY + 45,
+                                vx: (Math.random() - 0.5) * 2,
+                                vy: 4 + Math.random() * 4,
+                                size: 5 + Math.random() * 10,
+                                alpha: 1.0
+                            });
+                        }
+
+                        this.rocketParticles.forEach((f, idx) => {
+                            f.x += f.vx;
+                            f.y += f.vy;
+                            f.alpha -= 0.04;
+                            if (f.alpha <= 0) {
+                                this.rocketParticles.splice(idx, 1);
+                                return;
+                            }
+                            this.gameCtx.fillStyle = `rgba(245, 158, 11, ${f.alpha})`;
+                            this.gameCtx.beginPath();
+                            this.gameCtx.arc(f.x, f.y, f.size, 0, Math.PI*2);
+                            this.gameCtx.fill();
+                        });
+
+                        const rx = w / 2;
+                        const ry = this.rocketY;
+                        
+                        this.gameCtx.fillStyle = '#cbd5e1';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.moveTo(rx, ry - 30);
+                        this.gameCtx.lineTo(rx + 16, ry + 15);
+                        this.gameCtx.lineTo(rx + 16, ry + 40);
+                        this.gameCtx.lineTo(rx - 16, ry + 40);
+                        this.gameCtx.lineTo(rx - 16, ry + 15);
+                        this.gameCtx.closePath();
+                        this.gameCtx.fill();
+
+                        this.gameCtx.fillStyle = '#ef4444';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.moveTo(rx, ry - 45);
+                        this.gameCtx.lineTo(rx + 16, ry - 30);
+                        this.gameCtx.lineTo(rx - 16, ry - 30);
+                        this.gameCtx.closePath();
+                        this.gameCtx.fill();
+
+                        this.gameCtx.fillStyle = '#22d3ee';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(rx, ry - 5, 8, 0, Math.PI*2);
+                        this.gameCtx.fill();
+                        break;
+
+                    case 'treasure':
+                        const tx = w / 2;
+                        const ty = h / 2 + 10;
+                        
+                        this.gameCtx.fillStyle = 'rgba(251, 191, 36, 0.04)';
+                        this.gameCtx.fillRect(0,0,w,h);
+
+                        this.gameCtx.fillStyle = '#b45309';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.ellipse(tx, ty + 60, 160, 50, 0, 0, Math.PI*2);
+                        this.gameCtx.fill();
+
+                        this.gameCtx.lineWidth = 3;
+                        this.gameCtx.strokeStyle = '#d97706';
+                        this.gameCtx.fillStyle = '#78350f';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.rect(tx - 40, ty, 80, 50);
+                        this.gameCtx.fill();
+                        this.gameCtx.stroke();
+
+                        this.gameCtx.fillStyle = (this.chestState === 'closed') ? '#451a03' : '#b45309';
+                        this.gameCtx.beginPath();
+                        if (this.chestState === 'closed') {
+                            this.gameCtx.arc(tx, ty, 38, Math.PI, 0);
+                        } else {
+                            this.gameCtx.arc(tx, ty - 15, 38, Math.PI * 1.2, Math.PI * 1.8);
+                        }
+                        this.gameCtx.fill();
+                        this.gameCtx.stroke();
+
+                        this.gameCtx.fillStyle = '#fbbf24';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(tx, ty + 5, 6, 0, Math.PI*2);
+                        this.gameCtx.fill();
+
+                        this.chestCoins.forEach((c, idx) => {
+                            c.x += c.vx;
+                            c.y += c.vy;
+                            c.vy += c.gravity;
+                            c.rot += 0.05;
+
+                            if (c.y > h) {
+                                this.chestCoins.splice(idx, 1);
+                                return;
+                            }
+                            this.gameCtx.fillStyle = '#fbbf24';
+                            this.gameCtx.save();
+                            this.gameCtx.translate(c.x, c.y);
+                            this.gameCtx.rotate(c.rot);
+                            this.gameCtx.beginPath();
+                            this.gameCtx.arc(0, 0, 5, 0, Math.PI*2);
+                            this.gameCtx.fill();
+                            this.gameCtx.restore();
+                        });
+                        break;
+
+                    case 'hacker':
+                        this.gameCtx.fillStyle = '#022c22';
+                        this.gameCtx.fillRect(10, 10, w - 20, h - 20);
+
+                        this.gameCtx.strokeStyle = '#059669';
+                        this.gameCtx.lineWidth = 1;
+                        this.gameCtx.strokeRect(10, 10, w - 20, h - 20);
+
+                        this.gameCtx.fillStyle = '#10b981';
+                        this.gameCtx.font = '16px monospace';
+                        this.gameCtx.fillText("SYS ADMIN CONSOLE v1.0.5", 25, 35);
+                        
+                        this.gameCtx.strokeStyle = 'rgba(16, 185, 129, 0.3)';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.moveTo(25, 45);
+                        this.gameCtx.lineTo(w - 25, 45);
+                        this.gameCtx.stroke();
+
+                        this.hackerTimer++;
+                        if (this.hackerTimer % 200 === 0) {
+                            this.hackerLogs.push(">> POLLING FOR ACCESS CODE INPUT...");
+                            if (this.hackerLogs.length > 8) this.hackerLogs.shift();
+                        }
+
+                        this.hackerLogs.forEach((log, idx) => {
+                            this.gameCtx.fillText(log, 25, 80 + idx * 24);
+                        });
+                        break;
+
+                    case 'memory':
+                        this.gameCtx.lineWidth = 2;
+                        this.gameCtx.strokeStyle = 'rgba(34, 211, 238, 0.2)';
+                        
+                        this.gameCtx.beginPath();
+                        this.memoryNodes.forEach((node, idx) => {
+                            if (idx === 0) this.gameCtx.moveTo(node.x, node.y);
+                            else this.gameCtx.lineTo(node.x, node.y);
+                        });
+                        this.gameCtx.stroke();
+
+                        this.memoryNodes.forEach((node, idx) => {
+                            this.gameCtx.fillStyle = node.active ? '#22d3ee' : '#1e293b';
+                            this.gameCtx.strokeStyle = '#22d3ee';
+                            this.gameCtx.beginPath();
+                            this.gameCtx.arc(node.x, node.y, 8 + (node.pulse * 10), 0, Math.PI*2);
+                            this.gameCtx.fill();
+                            this.gameCtx.stroke();
+
+                            if (node.pulse > 0.01) node.pulse *= 0.9;
+                        });
+                        break;
+
+                    case 'robot':
+                        const rb = this.robots;
+                        
+                        this.gameCtx.fillStyle = 'rgba(255,255,255,0.08)';
+                        this.gameCtx.fillRect(20, 15, 120, 12);
+                        this.gameCtx.fillRect(w - 140, 15, 120, 12);
+
+                        this.gameCtx.fillStyle = '#3b82f6';
+                        this.gameCtx.fillRect(20, 15, 1.2 * rb.playerHealth, 12);
+                        this.gameCtx.fillStyle = '#ef4444';
+                        this.gameCtx.fillRect(w - 140, 15, 1.2 * rb.enemyHealth, 12);
+
+                        this.gameCtx.fillStyle = '#60a5fa';
+                        this.gameCtx.fillRect(rb.playerX, h - 85, 36, 50);
+                        this.gameCtx.fillStyle = '#93c5fd';
+                        this.gameCtx.fillRect(rb.playerX + 8, h - 110, 20, 25);
+                        this.gameCtx.fillStyle = '#facc15';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(rb.playerX + 22, h - 100, 3, 0, Math.PI*2);
+                        this.gameCtx.fill();
+                        
+                        this.gameCtx.fillStyle = '#3b82f6';
+                        this.gameCtx.fillRect(rb.playerX + 28, h - 75, 16, 8);
+
+                        this.gameCtx.fillStyle = '#f87171';
+                        this.gameCtx.fillRect(rb.enemyX, h - 85, 36, 50);
+                        this.gameCtx.fillStyle = '#fca5a5';
+                        this.gameCtx.fillRect(rb.enemyX + 8, h - 110, 20, 25);
+                        this.gameCtx.fillStyle = '#ffffff';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(rb.enemyX + 12, h - 100, 3, 0, Math.PI*2);
+                        this.gameCtx.fill();
+                        
+                        this.gameCtx.fillStyle = '#b91c1c';
+                        this.gameCtx.fillRect(rb.enemyX - 8, h - 75, 16, 8);
+
+                        if (rb.playerLaser > 0) {
+                            this.gameCtx.strokeStyle = '#38bdf8';
+                            this.gameCtx.lineWidth = 6;
+                            this.gameCtx.beginPath();
+                            this.gameCtx.moveTo(rb.playerX + 44, h - 71);
+                            this.gameCtx.lineTo(rb.enemyX, h - 71);
+                            this.gameCtx.stroke();
+                            rb.playerLaser -= 0.08;
+                        }
+
+                        if (rb.enemyLaser > 0) {
+                            this.gameCtx.strokeStyle = '#ef4444';
+                            this.gameCtx.lineWidth = 6;
+                            this.gameCtx.beginPath();
+                            this.gameCtx.moveTo(rb.enemyX - 8, h - 71);
+                            this.gameCtx.lineTo(rb.playerX + 36, h - 71);
+                            this.gameCtx.stroke();
+                            rb.enemyLaser -= 0.08;
+                        }
+                        break;
+
+                    case 'racer':
+                        this.gameCtx.fillStyle = '#1e293b';
+                        this.gameCtx.fillRect(0, h/2, w, h/2);
+
+                        this.gameCtx.strokeStyle = '#ec4899';
+                        this.gameCtx.lineWidth = 2;
+                        this.gameCtx.beginPath();
+                        this.gameCtx.moveTo(0, h/2);
+                        this.gameCtx.lineTo(w, h/2);
+                        this.gameCtx.stroke();
+
+                        this.speedSpeed += (this.speedTargetSpeed - this.speedSpeed) * 0.08;
+                        this.speedRoadOffset += this.speedSpeed * 0.5;
+
+                        this.gameCtx.save();
+                        this.gameCtx.setLineDash([20, 30]);
+                        this.gameCtx.strokeStyle = '#ffffff';
+                        this.gameCtx.lineDashOffset = -this.speedRoadOffset;
+                        this.gameCtx.beginPath();
+                        this.gameCtx.moveTo(w / 2, h / 2);
+                        this.gameCtx.lineTo(w / 2, h);
+                        this.gameCtx.stroke();
+                        this.gameCtx.restore();
+
+                        this.gameCtx.fillStyle = 'rgba(15,23,42,0.7)';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(50, h/2 - 20, 30, 0, Math.PI*2);
+                        this.gameCtx.fill();
+
+                        this.gameCtx.strokeStyle = '#ec4899';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(50, h/2 - 20, 26, Math.PI, 0);
+                        this.gameCtx.stroke();
+
+                        const angle = Math.PI + (this.speedSpeed / 260) * Math.PI;
+                        this.gameCtx.strokeStyle = '#ef4444';
+                        this.gameCtx.lineWidth = 3;
+                        this.gameCtx.beginPath();
+                        this.gameCtx.moveTo(50, h/2 - 20);
+                        this.gameCtx.lineTo(50 + Math.cos(angle)*22, h/2 - 20 + Math.sin(angle)*22);
+                        this.gameCtx.stroke();
+
+                        this.gameCtx.fillStyle = '#ffffff';
+                        this.gameCtx.font = '10px monospace';
+                        this.gameCtx.fillText(`${Math.round(this.speedSpeed)} KM/H`, 26, h/2 + 25);
+                        break;
+
+                    case 'defender':
+                        this.gameCtx.fillStyle = 'rgba(15,23,42,0.95)';
+                        this.gameCtx.fillRect(0,0,w,h);
+
+                        this.gameCtx.fillStyle = '#6366f1';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.moveTo(this.defenderX, h - 35);
+                        this.gameCtx.lineTo(this.defenderX + 15, h - 15);
+                        this.gameCtx.lineTo(this.defenderX - 15, h - 15);
+                        this.gameCtx.closePath();
+                        this.gameCtx.fill();
+
+                        this.defenderX += (w/2 - this.defenderX)*0.02;
+
+                        this.defenderAsteroids.forEach((ast) => {
+                            ast.y += ast.speed;
+                            ast.rot += ast.rotSpeed;
+
+                            if (ast.y > h + 30) {
+                                ast.y = -50;
+                                ast.x = Math.random() * (w - 60) + 30;
+                            }
+
+                            this.gameCtx.strokeStyle = '#94a3b8';
+                            this.gameCtx.lineWidth = 2;
+                            this.gameCtx.save();
+                            this.gameCtx.translate(ast.x, ast.y);
+                            this.gameCtx.rotate(ast.rot);
+                            this.gameCtx.strokeRect(-ast.size/2, -ast.size/2, ast.size, ast.size);
+                            this.gameCtx.restore();
+                        });
+
+                        if (this.defenderLaser > 0) {
+                            this.gameCtx.strokeStyle = '#22d3ee';
+                            this.gameCtx.lineWidth = 4;
+                            this.gameCtx.beginPath();
+                            this.gameCtx.moveTo(w/2, h - 35);
+                            this.gameCtx.lineTo(w/2, 0);
+                            this.gameCtx.stroke();
+                            this.defenderLaser -= 0.1;
+                        }
+
+                        this.defenderExplosions.forEach((exp, idx) => {
+                            exp.life -= 0.05;
+                            if (exp.life <= 0) {
+                                this.defenderExplosions.splice(idx, 1);
+                                return;
+                            }
+                            this.gameCtx.strokeStyle = `rgba(239, 68, 68, ${exp.life})`;
+                            this.gameCtx.lineWidth = 3;
+                            this.gameCtx.beginPath();
+                            this.gameCtx.arc(exp.x, exp.y, 40 * (1 - exp.life), 0, Math.PI*2);
+                            this.gameCtx.stroke();
+                        });
+                        break;
+
+                    case 'diamond':
+                        this.gameCtx.fillStyle = '#0891b2';
+                        this.gameCtx.fillStyle = '#1e293b';
+                        this.gameCtx.fillRect(w/2 - 40, h - 35, 80, 25);
+                        this.gameCtx.strokeStyle = '#06b6d4';
+                        this.gameCtx.lineWidth = 2;
+                        this.gameCtx.strokeRect(w/2 - 40, h - 35, 80, 25);
+
+                        this.diamonds.forEach((d) => {
+                            if (d.collected) {
+                                d.x += (w/2 - d.x) * 0.1;
+                                d.y += (h - 25 - d.y) * 0.1;
+                            } else {
+                                d.y += d.vy;
+                                if (d.y > h + 20) {
+                                    d.y = -20;
+                                    d.x = Math.random() * w;
+                                }
+                            }
+
+                            this.gameCtx.fillStyle = d.collected ? '#eab308' : '#06b6d4';
+                            this.gameCtx.beginPath();
+                            this.gameCtx.moveTo(d.x, d.y - d.size);
+                            this.gameCtx.lineTo(d.x + d.size*0.7, d.y);
+                            this.gameCtx.lineTo(d.x, d.y + d.size);
+                            this.gameCtx.lineTo(d.x - d.size*0.7, d.y);
+                            this.gameCtx.closePath();
+                            this.gameCtx.fill();
+                        });
+                        break;
+
+                    case 'code':
+                        const cx = w / 2;
+                        const cy = h / 2;
+                        this.codeDialRot += 0.015;
+
+                        this.gameCtx.strokeStyle = '#eab308';
+                        this.gameCtx.lineWidth = 3;
+                        
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(cx, cy, 70, this.codeDialRot, this.codeDialRot + Math.PI * 1.6);
+                        this.gameCtx.stroke();
+
+                        this.gameCtx.strokeStyle = '#22c55e';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(cx, cy, 50, -this.codeDialRot*1.5, -this.codeDialRot*1.5 + Math.PI * 1.3);
+                        this.gameCtx.stroke();
+
+                        this.gameCtx.fillStyle = '#1e293b';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(cx, cy, 32, 0, Math.PI*2);
+                        this.gameCtx.fill();
+
+                        this.gameCtx.strokeStyle = this.codeLocked ? '#ef4444' : '#22c55e';
+                        this.gameCtx.lineWidth = 4;
+                        this.gameCtx.beginPath();
+                        if (this.codeLocked) {
+                            this.gameCtx.arc(cx, cy - 8, 12, Math.PI, 0);
+                        } else {
+                            this.gameCtx.arc(cx - 6, cy - 14, 12, Math.PI * 1.2, Math.PI * 0.1);
+                        }
+                        this.gameCtx.stroke();
+
+                        this.gameCtx.fillStyle = '#475569';
+                        this.gameCtx.fillRect(cx - 14, cy - 5, 28, 20);
+                        break;
+
+                    case 'champion':
+                        const midX = w / 2;
+                        
+                        this.gameCtx.fillStyle = '#fbbf24';
+                        this.gameCtx.beginPath();
+                        this.gameCtx.moveTo(midX - 25, h - 85);
+                        this.gameCtx.lineTo(midX + 25, h - 85);
+                        this.gameCtx.lineTo(midX + 15, h - 45);
+                        this.gameCtx.lineTo(midX - 15, h - 45);
+                        this.gameCtx.closePath();
+                        this.gameCtx.fill();
+
+                        this.gameCtx.fillStyle = '#d97706';
+                        this.gameCtx.fillRect(midX - 20, h - 45, 40, 10);
+                        this.gameCtx.fillRect(midX - 30, h - 35, 60, 15);
+
+                        this.gameCtx.strokeStyle = '#fbbf24';
+                        this.gameCtx.lineWidth = 4;
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(midX - 25, h - 65, 12, Math.PI * 0.5, Math.PI * 1.5);
+                        this.gameCtx.stroke();
+
+                        this.gameCtx.beginPath();
+                        this.gameCtx.arc(midX + 25, h - 65, 12, Math.PI * 1.5, Math.PI * 0.5);
+                        this.gameCtx.stroke();
+
+                        this.champFireworks.forEach((fw, idx) => {
+                            if (fw.state === 'fly') {
+                                fw.y -= fw.speed;
+                                this.gameCtx.fillStyle = '#eab308';
+                                this.gameCtx.beginPath();
+                                this.gameCtx.arc(fw.x, fw.y, 4, 0, Math.PI*2);
+                                this.gameCtx.fill();
+
+                                if (fw.y <= fw.ty) {
+                                    fw.state = 'explode';
+                                    for(let i=0; i<30; i++) {
+                                        const angle = (i / 30) * Math.PI * 2;
+                                        const power = 2 + Math.random() * 4;
+                                        fw.sparks.push({
+                                            x: fw.x,
+                                            y: fw.y,
+                                            vx: Math.cos(angle) * power,
+                                            vy: Math.sin(angle) * power,
+                                            color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+                                            life: 1.0
+                                        });
+                                    }
+                                }
+                            } else {
+                                let activeSparks = 0;
+                                fw.sparks.forEach((sp) => {
+                                    sp.x += sp.vx;
+                                    sp.y += sp.vy;
+                                    sp.vy += 0.05;
+                                    sp.life -= 0.02;
+
+                                    if (sp.life > 0) {
+                                        activeSparks++;
+                                        this.gameCtx.fillStyle = sp.color;
+                                        this.gameCtx.globalAlpha = sp.life;
+                                        this.gameCtx.beginPath();
+                                        this.gameCtx.arc(sp.x, sp.y, 3, 0, Math.PI*2);
+                                        this.gameCtx.fill();
+                                        this.gameCtx.globalAlpha = 1.0;
+                                    }
+                                });
+
+                                if (activeSparks === 0) {
+                                    this.champFireworks.splice(idx, 1);
+                                }
+                            }
+                        });
+                        break;
+                }
+
+                this.gameCtx.restore();
+            }
+        }
+
+        const anim = new AnimationEngine();
+        anim.start();
+
+        /*****************************************************************
+         * CORE APP & GAMESTATE MANAGEMENT SYSTEM
+         *****************************************************************/
+        class AppController {
+            constructor() {
+                this.currentScreen = 'home-screen';
+                this.selectedChapter = null;
+                this.studentName = "";
+                this.questionBank = [];
+                this.activeQuestions = [];
+                this.currentQuestionIndex = 0;
+                
+                // Live gameplay stats
+                this.score = 0;
+                this.coins = 0;
+                this.consecutiveCorrect = 0;
+                this.roundStartTime = 0;
+                this.questionStartTime = 0;
+                this.correctAnswersCount = 0;
+                this.isLocked = false;
+                
+                // Lifelines state
+                this.lifelinesUsed = { '5050': false, 'poll': false, 'expert': false, 'skip': false };
+                
+                // Session Leaderboard
+                this.leaderboard = JSON.parse(localStorage.getItem('kbc_leaderboard')) || [];
+
+                // Timer parameters
+                this.timerVal = 30;
+                this.timerInterval = null;
+
+                // Mini-Game Custom Ladder labels mapped to each theme
+                this.ladderTexts = {
+                    rocket: ["Q1: 100 pts", "Q2: 200 pts", "Q3: 300 pts", "Q4: 400 pts", "Q5: 500 pts"],
+                    treasure: ["Island 1", "Island 2", "Island 3", "Island 4", "Treasure Chest!"],
+                    hacker: ["Level: Guest", "Level: User", "Level: PowerUser", "Level: SysAdmin", "Level: ROOT Access"],
+                    memory: ["RAM: 128MB", "RAM: 256MB", "RAM: 512MB", "RAM: 1GB", "RAM: 2GB (Max)"],
+                    robot: ["Battle Rd 1", "Battle Rd 2", "Battle Rd 3", "Battle Rd 4", "Slain Boss!"],
+                    ai: ["IQ 100", "IQ 120", "IQ 140", "IQ 160", "IQ 180 (AI Master)"],
+                    racer: ["1st Gear", "2nd Gear", "3rd Gear", "4th Gear", "Overdrive (5th)"],
+                    defender: ["Shield 20%", "Shield 40%", "Shield 60%", "Shield 80%", "Shield 100%"],
+                    diamond: ["Ruby Gem", "Emerald Gem", "Sapphire Gem", "Pink Diamond", "Golden Jubilee"],
+                    code: ["Key 1 Cracked", "Key 2 Cracked", "Key 3 Cracked", "Key 4 Cracked", "Vault Open!"],
+                    champion: ["Bronze Rank", "Silver Rank", "Gold Rank", "Master Rank", "Grandmaster Legend"]
+                };
+
+                this.initHome();
+            }
+
+            changeScreen(screenId) {
+                sound.playHover();
+                document.getElementById(this.currentScreen).classList.remove('active');
+                document.getElementById(screenId).classList.add('active');
+                this.currentScreen = screenId;
+
+                if (screenId !== 'quiz-screen') {
+                    clearInterval(this.timerInterval);
+                } else {
+                    setTimeout(() => {
+                        anim.resize();
+                        if (anim.activeTheme) {
+                            anim.setTheme(anim.activeTheme);
+                        }
+                    }, 50);
+                }
+            }
+
+            initHome() {
+                const listContainer = document.getElementById('chapter-list');
+                listContainer.innerHTML = '';
+                
+                chapters.forEach((ch, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'glass-card chapter-card';
+                    card.style.setProperty('--theme-color', this.getThemeColor(ch.theme));
+                    card.style.setProperty('--theme-glow', this.getThemeGlow(ch.theme));
+                    
+                    card.innerHTML = `
+                        <div class="chapter-number">CHAPTER 0${idx + 1}</div>
+                        <h3 class="chapter-title">${ch.name}</h3>
+                        <div class="chapter-theme-label">${ch.themeTitle}</div>
+                    `;
+                    card.onclick = () => this.selectChapter(ch);
+                    listContainer.appendChild(card);
+                });
+
+                document.getElementById('chapters-count-lbl').textContent = chapters.length;
+                anim.setTheme('default');
+            }
+
+            getThemeColor(theme) {
+                switch(theme) {
+                    case 'rocket': return '#3b82f6';
+                    case 'treasure': return '#fbbf24';
+                    case 'hacker': return '#10b981';
+                    case 'memory': return '#22d3ee';
+                    case 'robot': return '#f43f5e';
+                    case 'ai': return '#8b5cf6';
+                    case 'racer': return '#ec4899';
+                    case 'defender': return '#6366f1';
+                    case 'diamond': return '#06b6d4';
+                    case 'code': return '#f59e0b';
+                    case 'champion': return '#eab308';
+                    default: return '#3b82f6';
+                }
+            }
+
+            getThemeGlow(theme) {
+                return this.getThemeColor(theme) + '40';
+            }
+
+            selectChapter(chapter) {
+                this.selectedChapter = chapter;
+                document.getElementById('register-title').textContent = chapter.name;
+                document.getElementById('register-theme-desc').textContent = `${chapter.themeTitle} theme loaded. Get ready!`;
+                this.changeScreen('register-screen');
+                
+                const color = this.getThemeColor(chapter.theme);
+                const glow = this.getThemeGlow(chapter.theme);
+                document.documentElement.style.setProperty('--theme-color', color);
+                document.documentElement.style.setProperty('--theme-glow', glow);
+                anim.setTheme(chapter.theme);
+            }
+
+            resetLifelineUI() {
+                ['5050', 'poll', 'expert', 'skip'].forEach(id => {
+                    const btn = document.getElementById(`lifeline-${id}`);
+                    if (btn) {
+                        btn.classList.remove('used');
+                    }
+                });
+            }
+
+            registerStudent() {
+                const nameInput = document.getElementById('student-name');
+                const name = nameInput.value.trim();
+                if (!name) {
+                    nameInput.style.borderColor = 'var(--danger)';
+                    nameInput.placeholder = "Name Required!";
+                    sound.playWrong();
+                    setTimeout(() => {
+                        nameInput.style.borderColor = 'var(--glass-border)';
+                        nameInput.placeholder = "Type name here...";
+                    }, 1500);
+                    return;
+                }
+                
+                this.studentName = name;
+                const chQuestions = [...this.selectedChapter.questions];
+                this.shuffleArray(chQuestions);
+                this.activeQuestions = chQuestions.slice(0, 5);
+
+                this.lifelinesUsed = { '5050': false, 'poll': false, 'expert': false, 'skip': false };
+                this.resetLifelineUI();
+
+                this.score = 0;
+                this.coins = 0;
+                this.consecutiveCorrect = 0;
+                this.correctAnswersCount = 0;
+                this.currentQuestionIndex = 0;
+                this.roundStartTime = Date.now();
+
+                // Style the active quiz screen dynamically for each theme
+                const quizScr = document.getElementById('quiz-screen');
+                quizScr.className = 'screen active theme-' + this.selectedChapter.theme;
+
+                document.getElementById('hud-name').textContent = this.studentName;
+                document.getElementById('hud-theme-badge').textContent = this.selectedChapter.themeTitle;
+                
+                this.changeScreen('quiz-screen');
+                this.loadQuestion();
+                sound.playWelcome();
+            }
+
+            loadQuestion() {
+                this.isLocked = false;
+                const qData = this.activeQuestions[this.currentQuestionIndex];
+                
+                const rawOptions = qData.options.map((opt, idx) => ({ text: opt, isCorrect: idx === qData.answer }));
+                this.shuffleArray(rawOptions);
+                this.currentQuestionOptions = rawOptions;
+
+                document.getElementById('question-text').textContent = qData.question;
+                
+                // Set Theme specific Prize/Ladder texts
+                const labels = this.ladderTexts[this.selectedChapter.theme] || this.ladderTexts.rocket;
+                for (let i = 1; i <= 5; i++) {
+                    const step = document.getElementById(`step-${i}`);
+                    step.classList.remove('active');
+                    
+                    // Inject labels dynamically
+                    step.querySelector('.ladder-step-label').textContent = labels[i - 1];
+
+                    if (i === this.currentQuestionIndex + 1) {
+                        step.classList.add('active');
+                    } else if (i <= this.currentQuestionIndex) {
+                        step.classList.add('completed');
+                    } else {
+                        step.classList.remove('completed');
+                    }
+                }
+
+                // Render Option Buttons with specific prefixes
+                for (let i = 0; i < 4; i++) {
+                    const optBtn = document.getElementById(`opt-${i}`);
+                    const prefixNode = document.getElementById(`prefix-${i}`);
+                    optBtn.className = 'option-btn';
+                    
+                    // Chapter 3 (Hacker) console option syntax bypass
+                    if (this.selectedChapter.theme === 'hacker') {
+                        prefixNode.textContent = `[${['A','B','C','D'][i]}]`;
+                    } else {
+                        prefixNode.textContent = ['A','B','C','D'][i];
+                    }
+                    optBtn.querySelector('.opt-text').textContent = rawOptions[i].text;
+                }
+
+                this.timerVal = 30;
+                this.questionStartTime = Date.now();
+                this.updateTimerUI();
+                
+                clearInterval(this.timerInterval);
+                this.timerInterval = setInterval(() => this.timerTick(), 1000);
+
+                sound.playQuestion();
+            }
+
+            timerTick() {
+                this.timerVal--;
+                this.updateTimerUI();
+
+                if (this.timerVal <= 5 && this.timerVal > 0) {
+                    sound.playWarningBeep();
+                }
+
+                if (this.timerVal <= 0) {
+                    clearInterval(this.timerInterval);
+                    this.handleTimeout();
+                }
+            }
+
+            updateTimerUI() {
+                const numElement = document.getElementById('timer-number');
+                const ringElement = document.getElementById('timer-ring');
+                
+                numElement.textContent = this.timerVal;
+                const dashOffset = 201.1 * (1 - this.timerVal / 30);
+                ringElement.style.strokeDashoffset = dashOffset;
+
+                if (this.timerVal <= 5) {
+                    ringElement.classList.add('timer-urgent');
+                    numElement.style.color = 'var(--danger)';
+                } else {
+                    ringElement.classList.remove('timer-urgent');
+                    numElement.style.color = 'var(--text-light)';
+                }
+            }
+
+            handleTimeout() {
+                this.isLocked = true;
+                sound.playWrong();
+
+                for (let i = 0; i < 4; i++) {
+                    const optBtn = document.getElementById(`opt-${i}`);
+                    optBtn.classList.add('disabled');
+                    if (this.currentQuestionOptions[i].isCorrect) {
+                        optBtn.classList.add('correct');
+                    }
+                }
+                
+                anim.triggerAction(false);
+                setTimeout(() => this.nextStep(), 2500);
+            }
+
+            selectOption(optionIdx) {
+                if (this.isLocked) return;
+                this.isLocked = true;
+                clearInterval(this.timerInterval);
+
+                const optBtn = document.getElementById(`opt-${optionIdx}`);
+                optBtn.classList.add('locked');
+                sound.playLock();
+
+                setTimeout(() => {
+                    optBtn.classList.remove('locked');
+                    const selectedCorrect = this.currentQuestionOptions[optionIdx].isCorrect;
+
+                    if (selectedCorrect) {
+                        optBtn.classList.add('correct');
+                        sound.playCorrect();
+
+                        const timeTaken = Math.floor((Date.now() - this.questionStartTime) / 1000);
+                        let earnedPoints = 100;
+                        let comboPoints = 0;
+                        let bonusPoints = 0;
+
+                        if (timeTaken <= 10) bonusPoints = 50;
+                        if (this.consecutiveCorrect > 0) comboPoints = this.consecutiveCorrect * 25;
+
+                        const questionScore = earnedPoints + bonusPoints + comboPoints;
+                        this.score += questionScore;
+                        this.coins += 10;
+                        this.consecutiveCorrect++;
+                        this.correctAnswersCount++;
+
+                        anim.triggerAction(true);
+                    } else {
+                        optBtn.classList.add('wrong');
+                        sound.playWrong();
+                        this.consecutiveCorrect = 0;
+
+                        for (let i = 0; i < 4; i++) {
+                            if (this.currentQuestionOptions[i].isCorrect) {
+                                document.getElementById(`opt-${i}`).classList.add('correct');
+                            }
+                        }
+
+                        anim.triggerAction(false);
+                    }
+
+                    document.getElementById('hud-score').textContent = this.score;
+                    document.getElementById('hud-coins').textContent = this.coins;
+
+                    for(let i=0; i<4; i++) {
+                        if (i !== optionIdx) {
+                            document.getElementById(`opt-${i}`).classList.add('disabled');
+                        }
+                    }
+
+                    setTimeout(() => this.nextStep(), 2500);
+                }, 1250);
+            }
+
+            nextStep() {
+                this.currentQuestionIndex++;
+                if (this.currentQuestionIndex < 5) {
+                    this.loadQuestion();
+                } else {
+                    this.completeRound();
+                }
+            }
+
+            completeRound() {
+                sound.playChapterComplete();
+                
+                const totalTime = Math.floor((Date.now() - this.roundStartTime) / 1000);
+                const accuracy = Math.round((this.correctAnswersCount / 5) * 100);
+
+                let stars = 0;
+                let grade = "F";
+                if (accuracy === 100) { stars = 3; grade = "Champion (A+)"; }
+                else if (accuracy >= 80) { stars = 3; grade = "Distinction (A)"; }
+                else if (accuracy >= 60) { stars = 2; grade = "Merit (B)"; }
+                else if (accuracy >= 40) { stars = 1; grade = "Pass (C)"; }
+                else { stars = 0; grade = "Needs Improvement (D)"; }
+
+                document.getElementById('comp-score').textContent = this.score;
+                document.getElementById('comp-coins').textContent = this.coins;
+                document.getElementById('comp-accuracy').textContent = accuracy + "%";
+                document.getElementById('comp-time').textContent = totalTime + "s";
+                document.getElementById('complete-grade').textContent = grade;
+                document.getElementById('complete-subtitle').textContent = `${this.studentName} has finished Chapter ${this.selectedChapter.id}!`;
+
+                const starsBox = document.getElementById('complete-stars-box');
+                starsBox.innerHTML = '';
+                for (let i = 0; i < 3; i++) {
+                    const star = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    star.setAttribute('class', 'star-svg' + (i < stars ? ' earned' : ''));
+                    star.setAttribute('viewBox', '0 0 24 24');
+                    star.innerHTML = `<path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z"/>`;
+                    starsBox.appendChild(star);
+                }
+
+                const badgeBox = document.getElementById('badge-graphic');
+                badgeBox.innerHTML = this.getBadgeSVG(stars);
+
+                if (stars === 3) {
+                    anim.winnerConfetti = true;
+                    sound.playWinner();
+                }
+
+                this.leaderboard.push({
+                    name: this.studentName,
+                    chapter: this.selectedChapter.name,
+                    score: this.score,
+                    coins: this.coins,
+                    accuracy: accuracy,
+                    time: totalTime
+                });
+                this.leaderboard.sort((a, b) => b.score - a.score || a.time - b.time);
+                localStorage.setItem('kbc_leaderboard', JSON.stringify(this.leaderboard));
+
+                this.changeScreen('completion-screen');
+            }
+
+            getBadgeSVG(stars) {
+                const color = stars === 3 ? '#fbbf24' : (stars === 2 ? '#cbd5e1' : '#b45309');
+                return `
+                    <defs>
+                        <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${color}"/>
+                            <stop offset="100%" stop-color="#1e293b"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="url(#badgeGrad)" stroke="${color}" stroke-width="4"/>
+                    <circle cx="50" cy="50" r="25" fill="#0f172a" stroke="${color}" stroke-width="2"/>
+                    <text x="50" y="55" font-size="14" font-weight="900" text-anchor="middle" fill="${color}">IT</text>
+                `;
+            }
+
+            replayChapter() {
+                this.registerStudent();
+            }
+
+            nextStudent() {
+                document.getElementById('student-name').value = '';
+                this.changeScreen('register-screen');
+                anim.winnerConfetti = false;
+            }
+
+            showHome() {
+                document.getElementById('student-name').value = '';
+                this.initHome();
+                this.changeScreen('home-screen');
+                anim.winnerConfetti = false;
+            }
+
+            showLeaderboard() {
+                const tbody = document.getElementById('leaderboard-body');
+                tbody.innerHTML = '';
+
+                if (this.leaderboard.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No records registered yet. Play a round!</td></tr>`;
+                } else {
+                    this.leaderboard.forEach((row, idx) => {
+                        const tr = document.createElement('tr');
+                        if (idx < 3) tr.className = 'top-rank';
+                        
+                        let rankText = `<span class="rank-badge rank-${idx+1}">${idx+1}</span>`;
+                        if (idx >= 3) rankText = idx + 1;
+
+                        tr.innerHTML = `
+                            <td>${rankText}</td>
+                            <td style="font-weight:700;">${row.name}</td>
+                            <td>${row.chapter}</td>
+                            <td style="color:#fbbf24; font-weight:800;">${row.score}</td>
+                            <td style="color:#fbbf24;">🪙 ${row.coins}</td>
+                            <td style="color:#10b981; font-weight:700;">${row.accuracy}%</td>
+                            <td>⏱️ ${row.time}s</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+
+                this.changeScreen('leaderboard-screen');
+            }
+
+            use5050() {
+                if (this.isLocked || this.lifelinesUsed['5050']) return;
+                this.lifelinesUsed['5050'] = true;
+                document.getElementById('lifeline-5050').classList.add('used');
+                sound.playLock();
+
+                const incorrectIndices = [];
+                this.currentQuestionOptions.forEach((opt, idx) => {
+                    if (!opt.isCorrect) incorrectIndices.push(idx);
+                });
+
+                this.shuffleArray(incorrectIndices);
+                const toRemove = incorrectIndices.slice(0, 2);
+
+                toRemove.forEach(idx => {
+                    const btn = document.getElementById(`opt-${idx}`);
+                    btn.classList.add('disabled');
+                    btn.querySelector('.opt-text').textContent = "";
+                });
+            }
+
+            useAudiencePoll() {
+                if (this.isLocked || this.lifelinesUsed['poll']) return;
+                this.lifelinesUsed['poll'] = true;
+                document.getElementById('lifeline-poll').classList.add('used');
+                sound.playLock();
+
+                const correctIdx = this.currentQuestionOptions.findIndex(o => o.isCorrect);
+                let pollVals = [0, 0, 0, 0];
+                
+                let remaining = 100;
+                pollVals[correctIdx] = 60 + Math.floor(Math.random() * 20); // 60% to 80%
+                remaining -= pollVals[correctIdx];
+
+                const incorrectIndices = [0, 1, 2, 3].filter(idx => idx !== correctIdx);
+                
+                const share1 = Math.floor(Math.random() * (remaining - 5));
+                pollVals[incorrectIndices[0]] = share1;
+                remaining -= share1;
+
+                const share2 = Math.floor(Math.random() * remaining);
+                pollVals[incorrectIndices[1]] = share2;
+                remaining -= share2;
+
+                pollVals[incorrectIndices[2]] = remaining;
+
+                document.getElementById('audience-poll-modal').classList.add('active');
+                
+                setTimeout(() => {
+                    ['A', 'B', 'C', 'D'].forEach((lbl, idx) => {
+                        const bar = document.getElementById(`poll-bar-${lbl}`);
+                        const valText = document.getElementById(`poll-val-${lbl}`);
+                        bar.style.height = pollVals[idx] + '%';
+                        valText.textContent = pollVals[idx] + '%';
+                    });
+                }, 100);
+            }
+
+            useExpertAdvice() {
+                if (this.isLocked || this.lifelinesUsed['expert']) return;
+                this.lifelinesUsed['expert'] = true;
+                document.getElementById('lifeline-expert').classList.add('used');
+                sound.playLock();
+
+                const correctOptionText = this.currentQuestionOptions.find(o => o.isCorrect).text;
+                const optionsPrefixes = ['A', 'B', 'C', 'D'];
+                const correctIdx = this.currentQuestionOptions.findIndex(o => o.isCorrect);
+                
+                const responseText = `"Based on standard computing syllabus, I am extremely confident that Option ${optionsPrefixes[correctIdx]}: '${correctOptionText}' is the correct statement."`;
+                document.getElementById('expert-message').textContent = responseText;
+                document.getElementById('expert-advice-modal').classList.add('active');
+            }
+
+            useSkip() {
+                if (this.isLocked || this.lifelinesUsed['skip']) return;
+                this.lifelinesUsed['skip'] = true;
+                document.getElementById('lifeline-skip').classList.add('used');
+                sound.playLock();
+
+                const chQuestions = this.selectedChapter.questions;
+                const currentQuestionText = this.activeQuestions[this.currentQuestionIndex].question;
+                
+                const unused = chQuestions.filter(q => !this.activeQuestions.some(aq => aq.question === q.question));
+                
+                if (unused.length > 0) {
+                    this.shuffleArray(unused);
+                    this.activeQuestions[this.currentQuestionIndex] = unused[0];
+                    this.loadQuestion();
+                } else {
+                    const filtered = chQuestions.filter(q => q.question !== currentQuestionText);
+                    this.shuffleArray(filtered);
+                    this.activeQuestions[this.currentQuestionIndex] = filtered[0];
+                    this.loadQuestion();
+                }
+            }
+
+            closeModal(modalId) {
+                document.getElementById(modalId).classList.remove('active');
+                sound.playHover();
+            }
+
+            shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+        }
+
+        const app = new AppController();
+    </script>
+</body>
+</html>
