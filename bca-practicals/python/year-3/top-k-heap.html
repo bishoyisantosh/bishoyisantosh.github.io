@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top K Heap | Santosh Bishoyi</title><link rel="stylesheet" href="../lab.css"></head><body><main><a href="./">← Python Year 3</a><header><p class="tag">SANTOSHBISHOYI · PYTHON · YEAR 3 · GAME 09</p><h1>Top K Heap</h1></header>
+<section><strong>How to play</strong><p>Read the function and the call. Predict the returned Python value, then check your answer. Try all three rounds.</p>
+<details><summary>ગુજરાતીમાં સમજણ</summary><p>કોડ અને આપેલા inputs વાંચો. Python કઈ value પરત કરશે તે પસંદ કરો અને જવાબ તપાસો.</p></details></section>
+<section><h2>Python code</h2><pre><code>def solve(values, k):
+    import heapq
+    return heapq.nlargest(k, values)</code></pre></section>
+<section><p class="tag" id="meter"></p><progress id="progress" max="3" value="0" aria-label="Completed rounds"></progress>
+<div id="exercise"><h2>Predict the return value</h2><pre id="call"></pre>
+<form id="form"><fieldset><legend>Choose the Python value</legend><div id="options"></div></fieldset><button class="primary" id="check" type="submit">Check answer</button></form>
+<div id="feedback" role="status" hidden></div><button class="primary" id="next" type="button" hidden>Next round</button></div>
+<div id="result" hidden><h2>Practice complete</h2><p id="score"></p></div><div class="actions"><button id="reset" type="button">↻ Restart</button></div></section><footer>Prepared by Santosh Bishoyi · Surat, Gujarat · Free browser practice</footer><script type="application/json" id="round-data">[{"call": "solve([4, 1, 8, 2], 2)", "options": ["[8, 4]", "[9]", "[5, 2]"], "note": "nlargest returns the largest k items in descending order."}, {"call": "solve([3, 9, 6], 1)", "options": ["[9]", "[8, 4]", "[5, 2]"], "note": "nlargest returns the largest k items in descending order."}, {"call": "solve([2, 5], 2)", "options": ["[5, 2]", "[8, 4]", "[9]"], "note": "nlargest returns the largest k items in descending order."}]</script><script defer src="../lab.js"></script></main></body></html>
