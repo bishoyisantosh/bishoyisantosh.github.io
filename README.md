@@ -2,7 +2,7 @@
 
 Educational HTML games and chapter quizzes shared by **Santoshkumar Bishoyi**, also known as **Santosh Bishoyi**, an educator and IT support professional in Surat, Gujarat, India.
 
-**Play online:** https://bishoyisantosh.github.io/
+**Play online:** https://bishoyisantosh.github.io/\n\n**TechDivit education and technology blog:** https://techdivit.blogspot.com/
 
 No login is needed to play. Open the website, select a class, search for a topic and choose **Play**. The public menu contains Play links only.
 
