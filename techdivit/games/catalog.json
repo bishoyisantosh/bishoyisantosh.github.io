@@ -798,5 +798,205 @@
     "description": "Test your aptitude across mixed concepts.",
     "path": "play/350_aptitude_350_artisan_finale.html",
     "players": "1–4 players"
+  },
+  {
+    "id": 351,
+    "title": "Fruit Orchard",
+    "collection": "BrainQuest Junior",
+    "topic": "Number Skills",
+    "symbol": "🍎",
+    "description": "Count fruit and explore numbers in the orchard.",
+    "path": "play/01-Fruit-Orchard.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 352,
+    "title": "Number Train",
+    "collection": "BrainQuest Junior",
+    "topic": "Number Patterns",
+    "symbol": "🚂",
+    "description": "Practise number sequences with a colourful train.",
+    "path": "play/02-Number-Train.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 353,
+    "title": "Rocket Number Launch",
+    "collection": "BrainQuest Junior",
+    "topic": "Number Patterns",
+    "symbol": "🚀",
+    "description": "Solve number challenges and launch a rocket.",
+    "path": "play/03-Rocket-Number-Launch.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 354,
+    "title": "Addition Picnic",
+    "collection": "BrainQuest Junior",
+    "topic": "Arithmetic",
+    "symbol": "🧺",
+    "description": "Practise addition with picnic-themed challenges.",
+    "path": "play/04-Addition-Picnic.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 355,
+    "title": "Balloon Pop Subtraction",
+    "collection": "BrainQuest Junior",
+    "topic": "Arithmetic",
+    "symbol": "🎈",
+    "description": "Practise subtraction with balloon challenges.",
+    "path": "play/05-Balloon-Pop-Subtraction.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 356,
+    "title": "Block Builders",
+    "collection": "BrainQuest Junior",
+    "topic": "Arithmetic",
+    "symbol": "🧱",
+    "description": "Build with blocks while practising number skills.",
+    "path": "play/06-Block-Builders.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 357,
+    "title": "Candy Sharing Shop",
+    "collection": "BrainQuest Junior",
+    "topic": "Arithmetic",
+    "symbol": "🍬",
+    "description": "Share candies and practise division.",
+    "path": "play/07-Candy-Sharing-Shop.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 358,
+    "title": "Odd & Even Garden",
+    "collection": "BrainQuest Junior",
+    "topic": "Number Skills",
+    "symbol": "🌱",
+    "description": "Sort odd and even numbers in the garden.",
+    "path": "play/08-Odd-Even-Garden.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 359,
+    "title": "Shape Safari",
+    "collection": "BrainQuest Junior",
+    "topic": "Geometry",
+    "symbol": "🔷",
+    "description": "Recognise shapes in a safari-themed challenge.",
+    "path": "play/09-Shape-Safari.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 360,
+    "title": "Pattern Parade",
+    "collection": "BrainQuest Junior",
+    "topic": "Number Patterns",
+    "symbol": "🎉",
+    "description": "Identify and complete patterns.",
+    "path": "play/10-Pattern-Parade.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 361,
+    "title": "Memory Match",
+    "collection": "BrainQuest Junior",
+    "topic": "Language & Memory",
+    "symbol": "🧠",
+    "description": "Test your memory with matching challenges.",
+    "path": "play/11-Memory-Match.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 362,
+    "title": "Dot Pair Detective",
+    "collection": "BrainQuest Junior",
+    "topic": "Reasoning",
+    "symbol": "🔎",
+    "description": "Spot matching dot pairs.",
+    "path": "play/12-Dot-Pair-Detective.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 363,
+    "title": "Number Balance",
+    "collection": "BrainQuest Junior",
+    "topic": "Arithmetic",
+    "symbol": "⚖️",
+    "description": "Balance numbers and practise equations.",
+    "path": "play/13-Number-Balance.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 364,
+    "title": "Ascending Staircase",
+    "collection": "BrainQuest Junior",
+    "topic": "Number Patterns",
+    "symbol": "🪜",
+    "description": "Arrange numbers in ascending order.",
+    "path": "play/14-Ascending-Staircase.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 365,
+    "title": "Make the Target",
+    "collection": "BrainQuest Junior",
+    "topic": "Arithmetic",
+    "symbol": "🎯",
+    "description": "Combine numbers to make the target.",
+    "path": "play/15-Make-the-Target.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 366,
+    "title": "Clock Detective",
+    "collection": "BrainQuest Junior",
+    "topic": "Time & Money",
+    "symbol": "🕒",
+    "description": "Practise telling time with clocks.",
+    "path": "play/16-Clock-Detective.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 367,
+    "title": "Little Coin Market",
+    "collection": "BrainQuest Junior",
+    "topic": "Time & Money",
+    "symbol": "🪙",
+    "description": "Practise counting coins and calculating money.",
+    "path": "play/17-Little-Coin-Market.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 368,
+    "title": "Adventure Maze",
+    "collection": "BrainQuest Junior",
+    "topic": "Reasoning",
+    "symbol": "🧭",
+    "description": "Find your way through an adventure maze.",
+    "path": "play/18-Adventure-Maze.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 369,
+    "title": "Ludo Math Race",
+    "collection": "BrainQuest Junior",
+    "topic": "Strategy & Board Games",
+    "symbol": "🎲",
+    "description": "Race around a board with maths challenges.",
+    "path": "play/19-Ludo-Math-Race.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 370,
+    "title": "Snake & Ladder Trail",
+    "collection": "BrainQuest Junior",
+    "topic": "Strategy & Board Games",
+    "symbol": "🐍",
+    "description": "Climb ladders and avoid snakes while practising maths.",
+    "path": "play/20-Snake-Ladder-Trail.html",
+    "players": "1–4 players"
   }
 ]
