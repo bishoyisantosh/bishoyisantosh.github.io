@@ -998,5 +998,2005 @@
     "description": "Climb ladders and avoid snakes while practising maths.",
     "path": "play/20-Snake-Ladder-Trail.html",
     "players": "1–4 players"
+  },
+  {
+    "id": 1001,
+    "title": "Place Value Planet",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/001-Place-Value-Planet.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1002,
+    "title": "Digit Builder",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/002-Digit-Builder.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1003,
+    "title": "Tiny Titan",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/003-Tiny-Titan.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1004,
+    "title": "Rounding Rocket",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/004-Rounding-Rocket.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1005,
+    "title": "Integer Elevator",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/005-Integer-Elevator.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1006,
+    "title": "Absolute Adventure",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/006-Absolute-Adventure.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1007,
+    "title": "Prime Patrol",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/007-Prime-Patrol.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1008,
+    "title": "Factor Forge",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/008-Factor-Forge.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1009,
+    "title": "Multiple Magnet",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/009-Multiple-Magnet.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1010,
+    "title": "Divisibility Door",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/010-Divisibility-Door.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1011,
+    "title": "GCD Workshop",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/011-GCD-Workshop.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1012,
+    "title": "LCM Launchpad",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/012-LCM-Launchpad.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1013,
+    "title": "Square Garden",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/013-Square-Garden.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1014,
+    "title": "Root Rescue",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/014-Root-Rescue.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1015,
+    "title": "Cube Workshop",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/015-Cube-Workshop.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1016,
+    "title": "Exponent Express",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/016-Exponent-Express.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1017,
+    "title": "Roman Relic",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/017-Roman-Relic.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1018,
+    "title": "Binary Beacon",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/018-Binary-Beacon.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1019,
+    "title": "Scientific Signal",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/019-Scientific-Signal.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1020,
+    "title": "Odd Even Orbit",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/020-Odd-Even-Orbit.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1021,
+    "title": "Sum Sprint",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/021-Sum-Sprint.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1022,
+    "title": "Difference Dash",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/022-Difference-Dash.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1023,
+    "title": "Missing Addend Chest",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/023-Missing-Addend-Chest.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1024,
+    "title": "Missing Minuend Vault",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/024-Missing-Minuend-Vault.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1025,
+    "title": "Missing Subtrahend Dock",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/025-Missing-Subtrahend-Dock.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1026,
+    "title": "Three Basket Total",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/026-Three-Basket-Total.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1027,
+    "title": "Signed Sum Summit",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/027-Signed-Sum-Summit.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1028,
+    "title": "Minus Minus Mine",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/028-Minus-Minus-Mine.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1029,
+    "title": "Temperature Trek",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/029-Temperature-Trek.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1030,
+    "title": "Bank Balance Trail",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/030-Bank-Balance-Trail.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1031,
+    "title": "Decimal Drop",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/031-Decimal-Drop.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1032,
+    "title": "Decimal Drain",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/032-Decimal-Drain.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1033,
+    "title": "Estimate Station",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/033-Estimate-Station.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1034,
+    "title": "Opposite Offset",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/034-Opposite-Offset.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1035,
+    "title": "Distance Between",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/035-Distance-Between.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1036,
+    "title": "Score Swing",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/036-Score-Swing.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1037,
+    "title": "Target Twenty",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/037-Target-Twenty.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1038,
+    "title": "Balance Steps",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/038-Balance-Steps.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1039,
+    "title": "Difference Detective",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/039-Difference-Detective.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1040,
+    "title": "Running Total Relay",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/040-Running-Total-Relay.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1041,
+    "title": "Times Table Galaxy",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/041-Times-Table-Galaxy.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1042,
+    "title": "Quotient Quarry",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/042-Quotient-Quarry.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1043,
+    "title": "Factor Finder",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/043-Factor-Finder.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1044,
+    "title": "Divisor Detector",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/044-Divisor-Detector.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1045,
+    "title": "Remainder River",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/045-Remainder-River.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1046,
+    "title": "Bus Seat Boss",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/046-Bus-Seat-Boss.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1047,
+    "title": "Equal Team Maker",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/047-Equal-Team-Maker.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1048,
+    "title": "Array Architect",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/048-Array-Architect.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1049,
+    "title": "Product Sign Portal",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/049-Product-Sign-Portal.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1050,
+    "title": "Double Trouble",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/050-Double-Trouble.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1051,
+    "title": "Halfway Harbor",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/051-Halfway-Harbor.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1052,
+    "title": "Distributive Bridge",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/052-Distributive-Bridge.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1053,
+    "title": "Operation Order",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/053-Operation-Order.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1054,
+    "title": "Bracket Blaster",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/054-Bracket-Blaster.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1055,
+    "title": "Decimal Product Lab",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/055-Decimal-Product-Lab.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1056,
+    "title": "Decimal Divide Dock",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/056-Decimal-Divide-Dock.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1057,
+    "title": "Tenfold Transformer",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/057-Tenfold-Transformer.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1058,
+    "title": "Scale Down Station",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/058-Scale-Down-Station.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1059,
+    "title": "Unit Rate Rider",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/059-Unit-Rate-Rider.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1060,
+    "title": "Product Sort Arena",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/060-Product-Sort-Arena.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1061,
+    "title": "Number Train",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/061-Number-Train.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1062,
+    "title": "Missing Carriage",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/062-Missing-Carriage.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1063,
+    "title": "Countdown Conveyor",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/063-Countdown-Conveyor.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1064,
+    "title": "Geometric Growth",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/064-Geometric-Growth.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1065,
+    "title": "Square Stepping Stones",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/065-Square-Stepping-Stones.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1066,
+    "title": "Cube Staircase",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/066-Cube-Staircase.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1067,
+    "title": "Triangular Tower",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/067-Triangular-Tower.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1068,
+    "title": "Fibonacci Forest",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/068-Fibonacci-Forest.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1069,
+    "title": "Alternating Tracks",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/069-Alternating-Tracks.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1070,
+    "title": "Increasing Jumps",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/070-Increasing-Jumps.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1071,
+    "title": "Letter Ladder",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/071-Letter-Ladder.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1072,
+    "title": "Colour Code",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/072-Colour-Code.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1073,
+    "title": "Shape Rhythm",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/073-Shape-Rhythm.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1074,
+    "title": "Two Track Interleave",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/074-Two-Track-Interleave.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1075,
+    "title": "Doubling Plus One",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/075-Doubling-Plus-One.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1076,
+    "title": "Halving Chain",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/076-Halving-Chain.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1077,
+    "title": "Pattern Imposter",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/077-Pattern-Imposter.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1078,
+    "title": "Rule Machine",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/078-Rule-Machine.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1079,
+    "title": "Calendar Cycle",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/079-Calendar-Cycle.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1080,
+    "title": "Term Locator",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/080-Term-Locator.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1081,
+    "title": "Logic Detective",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/081-Logic-Detective.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1082,
+    "title": "Age Investigator",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/082-Age-Investigator.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1083,
+    "title": "Direction Detective",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/083-Direction-Detective.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1084,
+    "title": "Grid Navigator",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/084-Grid-Navigator.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1085,
+    "title": "Secret Alphabet",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/085-Secret-Alphabet.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1086,
+    "title": "Caesar Cipher Camp",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/086-Caesar-Cipher-Camp.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1087,
+    "title": "Number Memory",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/087-Number-Memory.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1088,
+    "title": "Icon Memory",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/088-Icon-Memory.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1089,
+    "title": "Word Recall",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/089-Word-Recall.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1090,
+    "title": "Odd One Out",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/090-Odd-One-Out.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1091,
+    "title": "Venn Selector",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/091-Venn-Selector.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1092,
+    "title": "True Statement Trial",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/092-True-Statement-Trial.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1093,
+    "title": "Reverse Digits",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/093-Reverse-Digits.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1094,
+    "title": "Mirror Word",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/094-Mirror-Word.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1095,
+    "title": "Ranking Race",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/095-Ranking-Race.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1096,
+    "title": "Letter Count Lab",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/096-Letter-Count-Lab.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1097,
+    "title": "Truth Gate",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/097-Truth-Gate.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1098,
+    "title": "Coordinate Mirror",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/098-Coordinate-Mirror.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1099,
+    "title": "Code Breaker",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/099-Code-Breaker.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1100,
+    "title": "Classify the Set",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/100-Classify-the-Set.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1101,
+    "title": "Triangle Angle Quest",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/101-Triangle-Angle-Quest.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1102,
+    "title": "Straight Angle Street",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/102-Straight-Angle-Street.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1103,
+    "title": "Right Angle Rescue",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/103-Right-Angle-Rescue.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1104,
+    "title": "Around a Point",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/104-Around-a-Point.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1105,
+    "title": "Rectangle Ranch",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/105-Rectangle-Ranch.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1106,
+    "title": "Fence Builder",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/106-Fence-Builder.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1107,
+    "title": "Triangle Tile",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/107-Triangle-Tile.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1108,
+    "title": "Parallelogram Parade",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/108-Parallelogram-Parade.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1109,
+    "title": "Trapezoid Trek",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/109-Trapezoid-Trek.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1110,
+    "title": "Circle Circuit",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/110-Circle-Circuit.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1111,
+    "title": "Circular Garden",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/111-Circular-Garden.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1112,
+    "title": "Diameter Diver",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/112-Diameter-Diver.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1113,
+    "title": "Box Volume Builder",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/113-Box-Volume-Builder.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1114,
+    "title": "Cube Surface Studio",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/114-Cube-Surface-Studio.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1115,
+    "title": "Box Wrap Challenge",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/115-Box-Wrap-Challenge.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1116,
+    "title": "Polygon Interior",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/116-Polygon-Interior.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1117,
+    "title": "Regular Exterior",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/117-Regular-Exterior.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1118,
+    "title": "Diagonal Count",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/118-Diagonal-Count.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1119,
+    "title": "Pythagoras Path",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/119-Pythagoras-Path.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1120,
+    "title": "Scale Drawing Studio",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/120-Scale-Drawing-Studio.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1121,
+    "title": "Fraction Pizza",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/121-Fraction-Pizza.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1122,
+    "title": "Simplify Sail",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/122-Simplify-Sail.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1123,
+    "title": "Equivalent Fraction",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/123-Equivalent-Fraction.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1124,
+    "title": "Fraction Compare",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/124-Fraction-Compare.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1125,
+    "title": "Fraction Addition",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/125-Fraction-Addition.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1126,
+    "title": "Fraction Subtraction",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/126-Fraction-Subtraction.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1127,
+    "title": "Fraction Product",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/127-Fraction-Product.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1128,
+    "title": "Fraction Divide",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/128-Fraction-Divide.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1129,
+    "title": "Mixed Number Mixer",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/129-Mixed-Number-Mixer.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1130,
+    "title": "Improper to Mixed",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/130-Improper-to-Mixed.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1131,
+    "title": "Percent of Quantity",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/131-Percent-of-Quantity.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1132,
+    "title": "Discount Detective",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/132-Discount-Detective.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1133,
+    "title": "Markup Market",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/133-Markup-Market.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1134,
+    "title": "Percent Change",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/134-Percent-Change.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1135,
+    "title": "Ratio Recipe",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/135-Ratio-Recipe.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1136,
+    "title": "Ratio Split",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/136-Ratio-Split.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1137,
+    "title": "Ratio Reduce",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/137-Ratio-Reduce.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1138,
+    "title": "Proportion Portal",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/138-Proportion-Portal.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1139,
+    "title": "Decimal to Percent",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/139-Decimal-to-Percent.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1140,
+    "title": "Percent to Decimal",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/140-Percent-to-Decimal.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1141,
+    "title": "Clock Hands",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/141-Clock-Hands.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1142,
+    "title": "Minute Master",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/142-Minute-Master.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1143,
+    "title": "Seconds Sprint",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/143-Seconds-Sprint.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1144,
+    "title": "Elapsed Time Express",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/144-Elapsed-Time-Express.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1145,
+    "title": "Arrival Planner",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/145-Arrival-Planner.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1146,
+    "title": "Days to Weeks",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/146-Days-to-Weeks.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1147,
+    "title": "Metric Length Lift",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/147-Metric-Length-Lift.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1148,
+    "title": "Metric Millimetres",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/148-Metric-Millimetres.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1149,
+    "title": "Kilometre Courier",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/149-Kilometre-Courier.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1150,
+    "title": "Mass Market",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/150-Mass-Market.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1151,
+    "title": "Liquid Lab",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/151-Liquid-Lab.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1152,
+    "title": "Area Unit Escape",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/152-Area-Unit-Escape.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1153,
+    "title": "Volume Unit Vault",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/153-Volume-Unit-Vault.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1154,
+    "title": "Speedometer",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/154-Speedometer.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1155,
+    "title": "Distance Driver",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/155-Distance-Driver.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1156,
+    "title": "Travel Time Tracker",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/156-Travel-Time-Tracker.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1157,
+    "title": "Shopping Change",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/157-Shopping-Change.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1158,
+    "title": "Best Buy",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/158-Best-Buy.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1159,
+    "title": "Budget Builder",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/159-Budget-Builder.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1160,
+    "title": "Simple Interest Island",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/160-Simple-Interest-Island.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1161,
+    "title": "Equation Balance",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/161-Equation-Balance.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1162,
+    "title": "Multiply Mystery",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/162-Multiply-Mystery.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1163,
+    "title": "Two Step Solver",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/163-Two-Step-Solver.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1164,
+    "title": "Bracket Equation",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/164-Bracket-Equation.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1165,
+    "title": "Substitution Station",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/165-Substitution-Station.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1166,
+    "title": "Like Terms Lab",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/166-Like-Terms-Lab.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1167,
+    "title": "Expand the Bracket",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/167-Expand-the-Bracket.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1168,
+    "title": "Factor Out",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/168-Factor-Out.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1169,
+    "title": "Inequality Island",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/169-Inequality-Island.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1170,
+    "title": "Mean Machine",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/170-Mean-Machine.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1171,
+    "title": "Median Mountain",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/171-Median-Mountain.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1172,
+    "title": "Mode Meadow",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/172-Mode-Meadow.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1173,
+    "title": "Range Rover",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/173-Range-Rover.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1174,
+    "title": "Bar Chart Reader",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/174-Bar-Chart-Reader.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1175,
+    "title": "Chart Difference",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/175-Chart-Difference.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1176,
+    "title": "Probability Bag",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/176-Probability-Bag.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1177,
+    "title": "Dice Probability",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/177-Dice-Probability.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1178,
+    "title": "Frequency Finder",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/178-Frequency-Finder.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1179,
+    "title": "Chance Classifier",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/179-Chance-Classifier.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1180,
+    "title": "Data Totalizer",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/180-Data-Totalizer.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1181,
+    "title": "Math Ludo",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/181-Math-Ludo.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1182,
+    "title": "Snake Ladder Brain Trail",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/182-Snake-Ladder-Brain-Trail.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1183,
+    "title": "Rocket Fuel Race",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/183-Rocket-Fuel-Race.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1184,
+    "title": "Treasure Grid Hunt",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/184-Treasure-Grid-Hunt.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1185,
+    "title": "Maze Gate Runner",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/185-Maze-Gate-Runner.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1186,
+    "title": "Planet Landing",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/186-Planet-Landing.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1187,
+    "title": "Fishing Fractions",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/187-Fishing-Fractions.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1188,
+    "title": "Basketball Buckets",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/188-Basketball-Buckets.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1189,
+    "title": "Robot Battery",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/189-Robot-Battery.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1190,
+    "title": "Tile Target",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/190-Tile-Target.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1191,
+    "title": "Sudoku Mini",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/191-Sudoku-Mini.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1192,
+    "title": "Matchstick Count",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/192-Matchstick-Count.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1193,
+    "title": "Magic Square Key",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/193-Magic-Square-Key.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1194,
+    "title": "Factory Sorter",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/194-Factory-Sorter.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1195,
+    "title": "Stack Builder",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/195-Stack-Builder.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1196,
+    "title": "Island Bridge",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/196-Island-Bridge.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1197,
+    "title": "Alien Decoder",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/197-Alien-Decoder.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1198,
+    "title": "Wave Surfer",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/198-Wave-Surfer.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1199,
+    "title": "Race Fuel Economy",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/199-Race-Fuel-Economy.html",
+    "players": "Play in browser"
+  },
+  {
+    "id": 1200,
+    "title": "Final Boss Target",
+    "collection": "200 Learning Games",
+    "topic": "Learning Games",
+    "symbol": "🎮",
+    "description": "Explore this educational game.",
+    "path": "play/200-Final-Boss-Target.html",
+    "players": "Play in browser"
   }
 ]
