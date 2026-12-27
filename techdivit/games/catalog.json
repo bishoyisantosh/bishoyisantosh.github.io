@@ -1,8 +1,408 @@
 [
   {
+    "id": 1,
+    "title": "Missing Number Express",
+    "collection": "Junior Brain Adventures",
+    "topic": "Number Patterns",
+    "symbol": "🚂",
+    "description": "Find the missing number in a train of patterns.",
+    "path": "play/01_missing_number_express.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 2,
+    "title": "Next Number Rocket",
+    "collection": "Junior Brain Adventures",
+    "topic": "Number Patterns",
+    "symbol": "🚀",
+    "description": "Launch a rocket by completing number sequences.",
+    "path": "play/02_next_number_rocket.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 3,
+    "title": "Plus & Minus Pirates",
+    "collection": "Junior Brain Adventures",
+    "topic": "Arithmetic",
+    "symbol": "🏴‍☠️",
+    "description": "Explore addition and subtraction challenges.",
+    "path": "play/03_plus_minus_pirates.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 4,
+    "title": "Multiply Meteor Dash",
+    "collection": "Junior Brain Adventures",
+    "topic": "Arithmetic",
+    "symbol": "☄️",
+    "description": "Blast through multiplication questions.",
+    "path": "play/04_multiply_meteor_dash.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 5,
+    "title": "Division Donut Shop",
+    "collection": "Junior Brain Adventures",
+    "topic": "Arithmetic",
+    "symbol": "🍩",
+    "description": "Share donuts and practise division.",
+    "path": "play/05_division_donut_shop.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 6,
+    "title": "Reasoning Riddle Arena",
+    "collection": "Junior Brain Adventures",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Think carefully and solve clever riddles.",
+    "path": "play/06_reasoning_riddle_arena.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 7,
+    "title": "Pattern Puzzle Palace",
+    "collection": "Junior Brain Adventures",
+    "topic": "Number Patterns",
+    "symbol": "🏰",
+    "description": "Spot and complete fun visual patterns.",
+    "path": "play/07_pattern_puzzle_palace.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 8,
+    "title": "Ludo Quiz Champions",
+    "collection": "Junior Brain Adventures",
+    "topic": "Strategy & Board Games",
+    "symbol": "🎲",
+    "description": "Roll the dice, answer quizzes and race to the finish.",
+    "path": "play/08_ludo_quiz_champions.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 9,
+    "title": "Snakes & Ladders Adventure",
+    "collection": "Junior Brain Adventures",
+    "topic": "Strategy & Board Games",
+    "symbol": "🐍",
+    "description": "Solve quizzes to climb ladders and escape snakes.",
+    "path": "play/09_snake_ladder_adventure.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 10,
+    "title": "Clock & Time Master",
+    "collection": "Junior Brain Adventures",
+    "topic": "Time & Money",
+    "symbol": "🕒",
+    "description": "Read clocks and learn time skills.",
+    "path": "play/10_clock_time_master.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 11,
+    "title": "Fraction Pizza Party",
+    "collection": "Junior Brain Adventures",
+    "topic": "Fractions",
+    "symbol": "🍕",
+    "description": "Explore fractions with delicious pizza slices.",
+    "path": "play/11_fraction_pizza_party.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 12,
+    "title": "Shape & Geometry Builder",
+    "collection": "Junior Brain Adventures",
+    "topic": "Geometry",
+    "symbol": "🔷",
+    "description": "Recognise shapes and explore geometry.",
+    "path": "play/12_shape_geometry_builder.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 13,
+    "title": "Number Balance Scale",
+    "collection": "Junior Brain Adventures",
+    "topic": "Arithmetic",
+    "symbol": "⚖️",
+    "description": "Balance numbers and equations.",
+    "path": "play/13_number_balance_scale.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 14,
+    "title": "Memory Match Quest",
+    "collection": "Junior Brain Adventures",
+    "topic": "Language & Memory",
+    "symbol": "🧠",
+    "description": "Flip cards and match pairs.",
+    "path": "play/14_memory_match_quest.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 15,
+    "title": "Word Scramble Safari",
+    "collection": "Junior Brain Adventures",
+    "topic": "Language & Memory",
+    "symbol": "🦁",
+    "description": "Unscramble words on a language adventure.",
+    "path": "play/15_word_scramble_safari.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 16,
+    "title": "Odd One Out Detective",
+    "collection": "Junior Brain Adventures",
+    "topic": "Reasoning",
+    "symbol": "🔍",
+    "description": "Find the item that does not belong.",
+    "path": "play/16_odd_one_out_detective.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 17,
+    "title": "Compare Croc Pond",
+    "collection": "Junior Brain Adventures",
+    "topic": "Arithmetic",
+    "symbol": "🐊",
+    "description": "Compare numbers using greater than and less than.",
+    "path": "play/17_compare_croc_pond.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 18,
+    "title": "Direction Maze Runner",
+    "collection": "Junior Brain Adventures",
+    "topic": "Reasoning",
+    "symbol": "🧭",
+    "description": "Follow directions and navigate a maze.",
+    "path": "play/18_direction_maze_runner.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 19,
+    "title": "Money & Market Heroes",
+    "collection": "Junior Brain Adventures",
+    "topic": "Time & Money",
+    "symbol": "🛒",
+    "description": "Practise money calculations in a market.",
+    "path": "play/19_money_market_heroes.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 20,
+    "title": "Brain Sprint Mega Mix",
+    "collection": "Junior Brain Adventures",
+    "topic": "Mixed Practice",
+    "symbol": "⚡",
+    "description": "Challenge yourself with a mix of brain games.",
+    "path": "play/20_brain_sprint_mega_mix.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 271,
+    "title": "Circle Circumference Race",
+    "collection": "Maths Mastery Lab",
+    "topic": "Geometry",
+    "symbol": "◯",
+    "description": "Use π and radius to find circumference.",
+    "path": "play/271_circle_circumference_pi.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 272,
+    "title": "Circle Area Explorer",
+    "collection": "Maths Mastery Lab",
+    "topic": "Geometry",
+    "symbol": "◉",
+    "description": "Calculate the area of circles.",
+    "path": "play/272_circle_area_pi.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 273,
+    "title": "Cylinder Volume Lab",
+    "collection": "Maths Mastery Lab",
+    "topic": "Geometry",
+    "symbol": "▩",
+    "description": "Find cylinder volume using its dimensions.",
+    "path": "play/273_cylinder_volume_pi.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 274,
+    "title": "Cone Volume Challenge",
+    "collection": "Maths Mastery Lab",
+    "topic": "Geometry",
+    "symbol": "△",
+    "description": "Practise finding the volume of a cone.",
+    "path": "play/274_cone_volume_pi.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 275,
+    "title": "Coordinate Distance Quest",
+    "collection": "Maths Mastery Lab",
+    "topic": "Geometry",
+    "symbol": "📍",
+    "description": "Find the distance between two points.",
+    "path": "play/275_distance_two_points.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 276,
+    "title": "Solve for X: Equation Quest",
+    "collection": "Maths Mastery Lab",
+    "topic": "Algebra",
+    "symbol": "𝑥",
+    "description": "Solve linear equations for the unknown.",
+    "path": "play/276_linear_eq_solve_x.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 277,
+    "title": "Quadratic Roots: Sum Sprint",
+    "collection": "Maths Mastery Lab",
+    "topic": "Algebra",
+    "symbol": "Σ",
+    "description": "Find the sum of a quadratic’s roots.",
+    "path": "play/277_quadratic_sum_roots.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 278,
+    "title": "Quadratic Roots: Product Sprint",
+    "collection": "Maths Mastery Lab",
+    "topic": "Algebra",
+    "symbol": "×",
+    "description": "Find the product of a quadratic’s roots.",
+    "path": "play/278_quadratic_prod_roots.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 279,
+    "title": "Geometric Progression Quest",
+    "collection": "Maths Mastery Lab",
+    "topic": "Sequences & Series",
+    "symbol": "↗",
+    "description": "Find a term in a geometric progression.",
+    "path": "play/279_gp_nth_term.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 280,
+    "title": "Arithmetic Progression Power",
+    "collection": "Maths Mastery Lab",
+    "topic": "Sequences & Series",
+    "symbol": "∑",
+    "description": "Find the sum of an arithmetic progression.",
+    "path": "play/280_ap_sum_formula.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 281,
+    "title": "Missing Mean Mystery",
+    "collection": "Maths Mastery Lab",
+    "topic": "Statistics",
+    "symbol": "?",
+    "description": "Find a missing number using its mean.",
+    "path": "play/281_mean_missing_value.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 282,
+    "title": "Ratio Share Challenge",
+    "collection": "Maths Mastery Lab",
+    "topic": "Ratio & Proportion",
+    "symbol": "⚖",
+    "description": "Divide money into three proportional shares.",
+    "path": "play/282_ratio_3part_share.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 283,
+    "title": "Profit Price Detective",
+    "collection": "Maths Mastery Lab",
+    "topic": "Commercial Maths",
+    "symbol": "📈",
+    "description": "Work backward from selling price and profit.",
+    "path": "play/283_cost_price_from_profit.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 284,
+    "title": "Loss Price Detective",
+    "collection": "Maths Mastery Lab",
+    "topic": "Commercial Maths",
+    "symbol": "📉",
+    "description": "Find the cost price using selling price and loss.",
+    "path": "play/284_cost_price_from_loss.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 285,
+    "title": "Fraction Division Blitz",
+    "collection": "Maths Mastery Lab",
+    "topic": "Fractions",
+    "symbol": "÷",
+    "description": "Divide fractions in rapid challenges.",
+    "path": "play/285_fraction_divide_blitz.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 286,
+    "title": "Fraction Subtraction Sprint",
+    "collection": "Maths Mastery Lab",
+    "topic": "Fractions",
+    "symbol": "−",
+    "description": "Subtract fractions with common denominators.",
+    "path": "play/286_fraction_subtract_like.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 287,
+    "title": "Double Percentage Challenge",
+    "collection": "Maths Mastery Lab",
+    "topic": "Percentages",
+    "symbol": "%",
+    "description": "Calculate a percentage of another percentage.",
+    "path": "play/287_percent_of_percent.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 288,
+    "title": "Logarithm Lightning",
+    "collection": "Maths Mastery Lab",
+    "topic": "Powers & Exponents",
+    "symbol": "log",
+    "description": "Evaluate powers and logarithms.",
+    "path": "play/288_log_base10_sprint.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 289,
+    "title": "Last Digit Power Quest",
+    "collection": "Maths Mastery Lab",
+    "topic": "Powers & Exponents",
+    "symbol": "9",
+    "description": "Find the units digit of powers.",
+    "path": "play/289_unit_digit_power.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 290,
+    "title": "Maths Mastery Grand Finale",
+    "collection": "Maths Mastery Lab",
+    "topic": "Mixed Practice",
+    "symbol": "🏆",
+    "description": "Challenge your skills across several maths topics.",
+    "path": "play/290_aptitude_290_supreme.html",
+    "players": "1–4 players"
+  },
+  {
     "id": 311,
     "title": "Sum of the First N Squares",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Number Skills",
     "symbol": "∑",
     "description": "Find the sum of consecutive square numbers.",
@@ -12,7 +412,7 @@
   {
     "id": 312,
     "title": "Square Diagonal",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Geometry",
     "symbol": "◩",
     "description": "Calculate a square’s diagonal from its side.",
@@ -22,7 +422,7 @@
   {
     "id": 313,
     "title": "Cube Space Diagonal",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Geometry",
     "symbol": "▣",
     "description": "Find the space diagonal of a cube.",
@@ -32,7 +432,7 @@
   {
     "id": 314,
     "title": "Sector Area Lab",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Geometry",
     "symbol": "◔",
     "description": "Calculate the area of circular sectors.",
@@ -42,7 +442,7 @@
   {
     "id": 315,
     "title": "Polygon Diagonals",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Geometry",
     "symbol": "⬡",
     "description": "Count the diagonals in different polygons.",
@@ -52,7 +452,7 @@
   {
     "id": 316,
     "title": "Regular Polygon Interior Angle",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Geometry",
     "symbol": "∠",
     "description": "Calculate one interior angle of a regular polygon.",
@@ -62,7 +462,7 @@
   {
     "id": 317,
     "title": "Card Number Probability",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Probability",
     "symbol": "♠",
     "description": "Predict the probability of picking a card number.",
@@ -72,7 +472,7 @@
   {
     "id": 318,
     "title": "Expected Value: Coin Toss",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Probability",
     "symbol": "◉",
     "description": "Find expected values with a fair coin.",
@@ -82,7 +482,7 @@
   {
     "id": 319,
     "title": "Mean Proportional",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Ratio & Proportion",
     "symbol": "√",
     "description": "Calculate the geometric mean of two numbers.",
@@ -92,7 +492,7 @@
   {
     "id": 320,
     "title": "Third Proportional",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Ratio & Proportion",
     "symbol": "∶",
     "description": "Find the third term in a proportion.",
@@ -102,7 +502,7 @@
   {
     "id": 321,
     "title": "Selling Price from Profit",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Commercial Maths",
     "symbol": "₹",
     "description": "Calculate selling price using profit percentage.",
@@ -112,7 +512,7 @@
   {
     "id": 322,
     "title": "Selling Price from Loss",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Commercial Maths",
     "symbol": "↘",
     "description": "Calculate selling price using loss percentage.",
@@ -122,7 +522,7 @@
   {
     "id": 323,
     "title": "Simple Interest: Total Amount",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Commercial Maths",
     "symbol": "₹",
     "description": "Find final amount using simple interest.",
@@ -132,7 +532,7 @@
   {
     "id": 324,
     "title": "Mixture Dilution",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Ratio & Proportion",
     "symbol": "◉",
     "description": "Calculate the new milk-to-water ratio.",
@@ -142,7 +542,7 @@
   {
     "id": 325,
     "title": "Percentage to Decimal",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Percentages",
     "symbol": "%",
     "description": "Convert percentages into decimals.",
@@ -152,7 +552,7 @@
   {
     "id": 326,
     "title": "Decimal to Percentage",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Percentages",
     "symbol": "%",
     "description": "Convert decimals into percentages.",
@@ -162,7 +562,7 @@
   {
     "id": 327,
     "title": "Negative Exponents",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Powers & Exponents",
     "symbol": "xⁿ",
     "description": "Evaluate powers with negative exponents.",
@@ -172,7 +572,7 @@
   {
     "id": 328,
     "title": "Powers of Ten",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Powers & Exponents",
     "symbol": "10ⁿ",
     "description": "Find the exponent in powers of ten.",
@@ -182,7 +582,7 @@
   {
     "id": 329,
     "title": "Remainder Divided by 9",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Number Skills",
     "symbol": "÷",
     "description": "Practice the remainder rule for division by nine.",
@@ -192,11 +592,211 @@
   {
     "id": 330,
     "title": "Aptitude Signature Challenge",
-    "collection": "Aptitude",
+    "collection": "Aptitude Challenge Arena",
     "topic": "Mixed Practice",
     "symbol": "★",
     "description": "Review exponents, proportions, geometry and percentages.",
     "path": "play/330_aptitude_330_signature_mix.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 331,
+    "title": "Algebra Identity: Sum of Squares",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Algebra",
+    "symbol": "x²",
+    "description": "Use reciprocal identities to find the sum of squares.",
+    "path": "play/331_algebra_x_plus_invx.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 332,
+    "title": "Algebra Identity: Difference Challenge",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Algebra",
+    "symbol": "x²",
+    "description": "Use reciprocal identities to solve a squared expression.",
+    "path": "play/332_algebra_x_minus_invx.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 333,
+    "title": "Perfect Cube Root Rush",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Powers & Exponents",
+    "symbol": "∛",
+    "description": "Identify cube roots of perfect cubes.",
+    "path": "play/333_cube_root_perfect_est.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 334,
+    "title": "Remainder Race: Divide by 4",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Number Skills",
+    "symbol": "÷4",
+    "description": "Find remainders when dividing by four.",
+    "path": "play/334_remainder_div_4_trick.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 335,
+    "title": "Remainder Race: Divide by 8",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Number Skills",
+    "symbol": "÷8",
+    "description": "Find remainders when dividing by eight.",
+    "path": "play/335_remainder_div_8_trick.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 336,
+    "title": "Coprime Pair Detective",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Number Skills",
+    "symbol": "🔍",
+    "description": "Spot pairs with no common factor except one.",
+    "path": "play/336_coprime_pair_spotter.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 337,
+    "title": "Perfect Number Hunter",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Number Skills",
+    "symbol": "★",
+    "description": "Recognise perfect numbers by their factors.",
+    "path": "play/337_perfect_number_check.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 338,
+    "title": "Fraction LCM Quest",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Fractions",
+    "symbol": "LCM",
+    "description": "Calculate the least common multiple of fractions.",
+    "path": "play/338_lcm_of_fractions.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 339,
+    "title": "Fraction HCF Quest",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Fractions",
+    "symbol": "HCF",
+    "description": "Calculate the highest common factor of fractions.",
+    "path": "play/339_hcf_of_fractions.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 340,
+    "title": "AP Term Count Quest",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Sequences & Series",
+    "symbol": "∑",
+    "description": "Find how many terms appear in an arithmetic progression.",
+    "path": "play/340_sum_ap_first_last.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 341,
+    "title": "Duplicate Ratio Challenge",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Ratio & Proportion",
+    "symbol": "²",
+    "description": "Square the terms of a ratio.",
+    "path": "play/341_ratio_duplicate_sq.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 342,
+    "title": "Triplicate Ratio Challenge",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Ratio & Proportion",
+    "symbol": "³",
+    "description": "Cube the terms of a ratio.",
+    "path": "play/342_ratio_triplicate_cb.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 343,
+    "title": "Subduplicate Ratio Challenge",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Ratio & Proportion",
+    "symbol": "√",
+    "description": "Find the square-root ratio.",
+    "path": "play/343_ratio_subduplicate.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 344,
+    "title": "Work Efficiency Race",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Speed & Work",
+    "symbol": "⚙",
+    "description": "Compare work rates and efficiency.",
+    "path": "play/344_work_efficiency_ratio.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 345,
+    "title": "Relative Speed: Opposite Directions",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Speed & Work",
+    "symbol": "↔",
+    "description": "Calculate relative speed in opposite directions.",
+    "path": "play/345_relative_speed_opp.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 346,
+    "title": "Relative Speed: Same Direction",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Speed & Work",
+    "symbol": "→",
+    "description": "Calculate relative speed in the same direction.",
+    "path": "play/346_relative_speed_same.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 347,
+    "title": "Percentage Multiplier Mission",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Percentages",
+    "symbol": "%",
+    "description": "Find values with percentage multipliers.",
+    "path": "play/347_percentage_multiplier.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 348,
+    "title": "Equilateral Triangle Area Lab",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Geometry",
+    "symbol": "△",
+    "description": "Calculate an equilateral triangle’s area.",
+    "path": "play/348_area_equilateral_tri.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 349,
+    "title": "Right Triangle Circumradius",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Geometry",
+    "symbol": "◬",
+    "description": "Find the circumradius of a right triangle.",
+    "path": "play/349_circumradius_right_tri.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 350,
+    "title": "Aptitude Champion Grand Finale",
+    "collection": "Aptitude Challenge Arena",
+    "topic": "Mixed Practice",
+    "symbol": "🏆",
+    "description": "Test your aptitude across mixed concepts.",
+    "path": "play/350_aptitude_350_artisan_finale.html",
     "players": "1–4 players"
   }
 ]
