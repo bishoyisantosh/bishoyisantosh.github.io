@@ -3328,6 +3328,2865 @@
     "path": "play/90_aptitude_grand_champion.html",
     "players": "1–4 players",
     "accent": "#dc2626"
+  },
+  {
+    "id": 1231,
+    "title": "XNOR Logic Gate",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise xnor logic gate with interactive questions and challenges.",
+    "path": "play/211_xnor_logic_gate.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1232,
+    "title": "Binary to Octal",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise binary to octal with interactive questions and challenges.",
+    "path": "play/212_binary_to_octal_lab.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1233,
+    "title": "Odd Month Out",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise odd month out with interactive questions and challenges.",
+    "path": "play/213_odd_month_30_31.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1234,
+    "title": "Proportion Solver",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise proportion solver with interactive questions and challenges.",
+    "path": "play/214_ratio_missing_term.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1235,
+    "title": "Square Area Trick",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise square area trick with interactive questions and challenges.",
+    "path": "play/215_square_perimeter_area.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1236,
+    "title": "Circle Radius & Diameter",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise circle radius & diameter with interactive questions and challenges.",
+    "path": "play/216_circle_diameter_radius.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1237,
+    "title": "Sum of Cubes",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise sum of cubes with interactive questions and challenges.",
+    "path": "play/217_cubes_sum_formula.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1238,
+    "title": "Powers of 2 Sum",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Sequences & Series",
+    "symbol": "🔢",
+    "description": "Practise powers of 2 sum with interactive questions and challenges.",
+    "path": "play/218_geometric_sum_powers2.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1239,
+    "title": "Century Leap Rule",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise century leap rule with interactive questions and challenges.",
+    "path": "play/219_leap_century_rule.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1240,
+    "title": "Nth Odd Number",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Sequences & Series",
+    "symbol": "🔢",
+    "description": "Practise nth odd number with interactive questions and challenges.",
+    "path": "play/220_nth_odd_number.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1241,
+    "title": "Nth Even Number",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Sequences & Series",
+    "symbol": "🔢",
+    "description": "Practise nth even number with interactive questions and challenges.",
+    "path": "play/221_nth_even_number.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1242,
+    "title": "Full Turn 360°",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise full turn 360° with interactive questions and challenges.",
+    "path": "play/222_angle_around_point.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1243,
+    "title": "Quad Missing Angle",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise quad missing angle with interactive questions and challenges.",
+    "path": "play/223_quadrilateral_missing_ang.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1244,
+    "title": "Exterior Angle 360/n",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise exterior angle 360/n with interactive questions and challenges.",
+    "path": "play/224_exterior_regular_poly.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1245,
+    "title": "Sum of First N Odds",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Sequences & Series",
+    "symbol": "🔢",
+    "description": "Practise sum of first n odds with interactive questions and challenges.",
+    "path": "play/225_sum_first_n_odds.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1246,
+    "title": "Sum of First N Evens",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Sequences & Series",
+    "symbol": "🔢",
+    "description": "Practise sum of first n evens with interactive questions and challenges.",
+    "path": "play/226_sum_first_n_evens.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1247,
+    "title": "Roman Subtraction",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise roman subtraction with interactive questions and challenges.",
+    "path": "play/227_roman_subtraction_logic.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1248,
+    "title": "Celsius to Fahrenheit",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise celsius to fahrenheit with interactive questions and challenges.",
+    "path": "play/228_celsius_to_fahrenheit.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1249,
+    "title": "m/s to km/h Shortcut",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise m/s to km/h shortcut with interactive questions and challenges.",
+    "path": "play/229_ms_to_kmh_shortcut.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1250,
+    "title": "230 Ultra Deep Finale",
+    "collection": "Reasoning Lab Vol. 8",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise 230 ultra deep finale with interactive questions and challenges.",
+    "path": "play/230_reasoning_230_ultra_mix.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1251,
+    "title": "Percent Power",
+    "collection": "Math & Logic Adventures",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise percent power with interactive questions and challenges.",
+    "path": "play/41-percent-power.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1252,
+    "title": "Shop Profit",
+    "collection": "Math & Logic Adventures",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise shop profit with interactive questions and challenges.",
+    "path": "play/42-shop-profit.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1253,
+    "title": "Sale Day",
+    "collection": "Math & Logic Adventures",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise sale day with interactive questions and challenges.",
+    "path": "play/43-sale-day.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1254,
+    "title": "Piggy Interest",
+    "collection": "Math & Logic Adventures",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise piggy interest with interactive questions and challenges.",
+    "path": "play/44-piggy-interest.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1255,
+    "title": "Average Ace",
+    "collection": "Math & Logic Adventures",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise average ace with interactive questions and challenges.",
+    "path": "play/45-average-ace.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1256,
+    "title": "Sweet Share",
+    "collection": "Math & Logic Adventures",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise sweet share with interactive questions and challenges.",
+    "path": "play/46-sweet-share.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1257,
+    "title": "Fraction Feast",
+    "collection": "Math & Logic Adventures",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise fraction feast with interactive questions and challenges.",
+    "path": "play/47-fraction-feast.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1258,
+    "title": "Speed Street",
+    "collection": "Math & Logic Adventures",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise speed street with interactive questions and challenges.",
+    "path": "play/48-speed-street.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1259,
+    "title": "Team Work",
+    "collection": "Math & Logic Adventures",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise team work with interactive questions and challenges.",
+    "path": "play/49-team-work.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1260,
+    "title": "Tank Filler",
+    "collection": "Math & Logic Adventures",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise tank filler with interactive questions and challenges.",
+    "path": "play/50-tank-filler.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1261,
+    "title": "Age Detective",
+    "collection": "Math & Logic Adventures",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise age detective with interactive questions and challenges.",
+    "path": "play/51-age-detective.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1262,
+    "title": "Bell Timing",
+    "collection": "Math & Logic Adventures",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise bell timing with interactive questions and challenges.",
+    "path": "play/52-bell-timing.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1263,
+    "title": "Basket Packer",
+    "collection": "Math & Logic Adventures",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise basket packer with interactive questions and challenges.",
+    "path": "play/53-basket-packer.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1264,
+    "title": "Area Artist",
+    "collection": "Math & Logic Adventures",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise area artist with interactive questions and challenges.",
+    "path": "play/54-area-artist.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1265,
+    "title": "Fence Builder",
+    "collection": "Math & Logic Adventures",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise fence builder with interactive questions and challenges.",
+    "path": "play/55-fence-builder.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1266,
+    "title": "Angle Ninja",
+    "collection": "Math & Logic Adventures",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise angle ninja with interactive questions and challenges.",
+    "path": "play/56-angle-ninja.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1267,
+    "title": "Lucky Pick",
+    "collection": "Math & Logic Adventures",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise lucky pick with interactive questions and challenges.",
+    "path": "play/57-lucky-pick.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1268,
+    "title": "Secret Code",
+    "collection": "Math & Logic Adventures",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise secret code with interactive questions and challenges.",
+    "path": "play/58-secret-code.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1269,
+    "title": "Letter Leap",
+    "collection": "Math & Logic Adventures",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise letter leap with interactive questions and challenges.",
+    "path": "play/59-letter-leap.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1270,
+    "title": "Compass Quest",
+    "collection": "Math & Logic Adventures",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise compass quest with interactive questions and challenges.",
+    "path": "play/60-compass-quest.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1271,
+    "title": "Family Tree",
+    "collection": "Math & Logic Adventures",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise family tree with interactive questions and challenges.",
+    "path": "play/61-family-tree.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1272,
+    "title": "Line Leader",
+    "collection": "Math & Logic Adventures",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise line leader with interactive questions and challenges.",
+    "path": "play/62-line-leader.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1273,
+    "title": "Train Timer",
+    "collection": "Math & Logic Adventures",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise train timer with interactive questions and challenges.",
+    "path": "play/63-train-timer.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1274,
+    "title": "River Boat",
+    "collection": "Math & Logic Adventures",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise river boat with interactive questions and challenges.",
+    "path": "play/64-river-boat.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1275,
+    "title": "Unit Changer",
+    "collection": "Math & Logic Adventures",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise unit changer with interactive questions and challenges.",
+    "path": "play/65-unit-changer.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1276,
+    "title": "Roman Riddle",
+    "collection": "Math & Logic Adventures",
+    "topic": "Reasoning",
+    "symbol": "🧩",
+    "description": "Practise roman riddle with interactive questions and challenges.",
+    "path": "play/66-roman-riddle.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1277,
+    "title": "Bar Graph",
+    "collection": "Math & Logic Adventures",
+    "topic": "Data Interpretation",
+    "symbol": "📊",
+    "description": "Practise bar graph with interactive questions and challenges.",
+    "path": "play/67-bar-graph.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1278,
+    "title": "Pie Chart",
+    "collection": "Math & Logic Adventures",
+    "topic": "Data Interpretation",
+    "symbol": "📊",
+    "description": "Practise pie chart with interactive questions and challenges.",
+    "path": "play/68-pie-chart.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1279,
+    "title": "Venn Circles",
+    "collection": "Math & Logic Adventures",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise venn circles with interactive questions and challenges.",
+    "path": "play/69-venn-circles.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1280,
+    "title": "Square Stars",
+    "collection": "Math & Logic Adventures",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise square stars with interactive questions and challenges.",
+    "path": "play/70-square-stars.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1281,
+    "title": "Compound Interest 2Y",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise compound interest 2y with interactive questions and challenges.",
+    "path": "play/231_compound_interest_2yr.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1282,
+    "title": "Successive Discount",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise successive discount with interactive questions and challenges.",
+    "path": "play/232_successive_discount_lab.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1283,
+    "title": "Boats & Streams",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise boats & streams with interactive questions and challenges.",
+    "path": "play/233_upstream_downstream_boat.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1284,
+    "title": "Train & Pole Timer",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise train & pole timer with interactive questions and challenges.",
+    "path": "play/234_train_crossing_pole.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1285,
+    "title": "Mixture Price Lab",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise mixture price lab with interactive questions and challenges.",
+    "path": "play/235_alligation_mixture_price.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1286,
+    "title": "Partnership Profit",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise partnership profit with interactive questions and challenges.",
+    "path": "play/236_partnership_profit_split.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1287,
+    "title": "Fraction → Percent",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise fraction → percent with interactive questions and challenges.",
+    "path": "play/237_fraction_to_percent.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1288,
+    "title": "Percent → Fraction",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise percent → fraction with interactive questions and challenges.",
+    "path": "play/238_percent_to_fraction.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1289,
+    "title": "Percent Change %",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise percent change % with interactive questions and challenges.",
+    "path": "play/239_percent_change_calc.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1290,
+    "title": "Reverse MRP Finder",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise reverse mrp finder with interactive questions and challenges.",
+    "path": "play/240_marked_price_from_sp.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1291,
+    "title": "HCF × LCM Rule",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise hcf × lcm rule with interactive questions and challenges.",
+    "path": "play/241_lcm_hcf_product_rule.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1292,
+    "title": "Men × Days Chain",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise men × days chain with interactive questions and challenges.",
+    "path": "play/242_work_men_days_chain.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1293,
+    "title": "Round-Trip Avg Speed",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Time & Money",
+    "symbol": "⏱️",
+    "description": "Practise round-trip avg speed with interactive questions and challenges.",
+    "path": "play/243_average_speed_roundtrip.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1294,
+    "title": "Ratio → Percent",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise ratio → percent with interactive questions and challenges.",
+    "path": "play/244_ratio_to_percent_share.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1295,
+    "title": "Unit Price Finder",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Percentages & Finance",
+    "symbol": "🪙",
+    "description": "Practise unit price finder with interactive questions and challenges.",
+    "path": "play/245_unit_price_best_buy.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1296,
+    "title": "Decimal Shift ×10/100",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise decimal shift ×10/100 with interactive questions and challenges.",
+    "path": "play/246_decimal_multiply_10s.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1297,
+    "title": "Identity (a + b)²",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise identity (a + b)² with interactive questions and challenges.",
+    "path": "play/247_algebra_a_plus_b_sq.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1298,
+    "title": "Identity a² − b²",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise identity a² − b² with interactive questions and challenges.",
+    "path": "play/248_algebra_diff_of_squares.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1299,
+    "title": "Cube Volume & Area",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Geometry",
+    "symbol": "📐",
+    "description": "Practise cube volume & area with interactive questions and challenges.",
+    "path": "play/249_cube_volume_surface.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1300,
+    "title": "250 Grand Finale",
+    "collection": "Aptitude Lab Vol. 9",
+    "topic": "Arithmetic",
+    "symbol": "➗",
+    "description": "Practise 250 grand finale with interactive questions and challenges.",
+    "path": "play/250_aptitude_250_grand_finale.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1301,
+    "title": "01 Circuit Architect",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/01_Circuit_Architect.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1302,
+    "title": "01 Computer Lab Rescue",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/01_Computer_Lab_Rescue.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1303,
+    "title": "01 Introduction to Computer",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/01_Introduction_to_Computer.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1304,
+    "title": "01 Neon Computer City",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/01_Neon_Computer_City.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1305,
+    "title": "02 Binary Code Breaker",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/02_Binary_Code_Breaker.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1306,
+    "title": "02 Binary Galaxy",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/02_Binary_Galaxy.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1307,
+    "title": "02 Radix Reactor",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/02_Radix_Reactor.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1308,
+    "title": "02 Types of Computers and Data Representations",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/02_Types_of_Computers_and_Data_Representations.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1309,
+    "title": "03 CPU Dispatch Rail",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/03_CPU_Dispatch_Rail.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1310,
+    "title": "03 Introduction to Operating System",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/03_Introduction_to_Operating_System.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1311,
+    "title": "03 Kernel Command",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/03_Kernel_Command.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1312,
+    "title": "03 Operating System Control Room",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/03_Operating_System_Control_Room.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1313,
+    "title": "04 Access Key Vault",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/04_Access_Key_Vault.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1314,
+    "title": "04 Introduction to Ubuntu",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/04_Introduction_to_Ubuntu.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1315,
+    "title": "04 Ubuntu Directory Explorer",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/04_Ubuntu_Directory_Explorer.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1316,
+    "title": "04 Ubuntu Orbital Station",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/04_Ubuntu_Orbital_Station.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1317,
+    "title": "05 File Cargo Terminal",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/05_File_Cargo_Terminal.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1318,
+    "title": "05 Ubuntu Utilities",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/05_Ubuntu_Utilities.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1319,
+    "title": "05 Ubuntu Utility Workshop",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/05_Ubuntu_Utility_Workshop.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1320,
+    "title": "05 Utility Workshop",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/05_Utility_Workshop.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1321,
+    "title": "06 Fundamentals of Word Processing",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/06_Fundamentals_of_Word_Processing.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1322,
+    "title": "06 Version Time Machine",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/06_Version_Time_Machine.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1323,
+    "title": "06 Writer Design Studio",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/06_Writer_Design_Studio.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1324,
+    "title": "06 Writer Holographic Studio",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/06_Writer_Holographic_Studio.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1325,
+    "title": "07 Keyboard Shortcut Ninja",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/07_Keyboard_Shortcut_Ninja.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1326,
+    "title": "07 Shortcut Hyperdrive",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/07_Shortcut_Hyperdrive.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1327,
+    "title": "07 Text Surgery",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/07_Text_Surgery.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1328,
+    "title": "07 Working with a Document",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/07_Working_with_a_Document.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1329,
+    "title": "08 Data Matrix Factory",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/08_Data_Matrix_Factory.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1330,
+    "title": "08 Merge Mosaic",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/08_Merge_Mosaic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1331,
+    "title": "08 Table and Mail Merge Factory",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/08_Table_and_Mail_Merge_Factory.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1332,
+    "title": "08 Working with Tables Pictures and Mail Merge",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/08_Working_with_Tables_Pictures_and_Mail_Merge.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1333,
+    "title": "09 Impress Theatre",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/09_Impress_Theatre.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1334,
+    "title": "09 Introduction to Presentation Software",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/09_Introduction_to_Presentation_Software.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1335,
+    "title": "09 Presentation Builder Lab",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/09_Presentation_Builder_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1336,
+    "title": "09 Storyboard Rail",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/09_Storyboard_Rail.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1337,
+    "title": "10 Animation and Transition Director",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/10_Animation_and_Transition_Director.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1338,
+    "title": "10 Enhancing Presentation",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/10_Enhancing_Presentation.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1339,
+    "title": "10 Motion Cue Composer",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/10_Motion_Cue_Composer.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1340,
+    "title": "10 Motion Picture Lab",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/10_Motion_Picture_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1341,
+    "title": "11 Cyber Defender Mission",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/11_Cyber_Defender_Mission.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1342,
+    "title": "11 Cyber Shield Nexus",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/11_Cyber_Shield_Nexus.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1343,
+    "title": "11 Digital Incident Lab",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/11_Digital_Incident_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1344,
+    "title": "11 Introduction to Computer Security",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/11_Introduction_to_Computer_Security.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1345,
+    "title": "START HERE",
+    "collection": "Class 9 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-9/games/START_HERE.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1346,
+    "title": "CH 01 Introduction to HTML",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_01_Introduction_to_HTML.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1347,
+    "title": "CH 01 Introduction to HTML Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_01_Introduction_to_HTML_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1348,
+    "title": "CH 01 Introduction to HTML Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_01_Introduction_to_HTML_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1349,
+    "title": "CH 01 Introduction to HTML",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_01_Introduction_to_HTML_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1350,
+    "title": "CH 02 Head and Body Sections",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_02_Head_and_Body_Sections.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1351,
+    "title": "CH 02 Head and Body Sections Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_02_Head_and_Body_Sections_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1352,
+    "title": "CH 02 Head and Body Sections Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_02_Head_and_Body_Sections_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1353,
+    "title": "CH 02 Head and Body Sections",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_02_Head_and_Body_Sections_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1354,
+    "title": "CH 03 Handling Images in HTML",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_03_Handling_Images_in_HTML.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1355,
+    "title": "CH 03 Handling Images in HTML Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_03_Handling_Images_in_HTML_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1356,
+    "title": "CH 03 Handling Images in HTML Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_03_Handling_Images_in_HTML_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1357,
+    "title": "CH 03 Handling Images in HTML",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_03_Handling_Images_in_HTML_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1358,
+    "title": "CH 04 List and Table Handling in HTML",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_04_List_and_Table_Handling_in_HTML.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1359,
+    "title": "CH 04 List and Table Handling in HTML Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_04_List_and_Table_Handling_in_HTML_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1360,
+    "title": "CH 04 List and Table Handling in HTML Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_04_List_and_Table_Handling_in_HTML_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1361,
+    "title": "CH 04 List and Table Handling in HTML",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_04_List_and_Table_Handling_in_HTML_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1362,
+    "title": "CH 05 Introduction to Calc",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_05_Introduction_to_Calc.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1363,
+    "title": "CH 05 Introduction to Calc Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_05_Introduction_to_Calc_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1364,
+    "title": "CH 05 Introduction to Calc Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_05_Introduction_to_Calc_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1365,
+    "title": "CH 05 Introduction to Calc",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_05_Introduction_to_Calc_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1366,
+    "title": "CH 06 Data Editing and Formatting in Calc",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_06_Data_Editing_and_Formatting_in_Calc.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1367,
+    "title": "CH 06 Data Editing and Formatting in Calc Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_06_Data_Editing_and_Formatting_in_Calc_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1368,
+    "title": "CH 06 Data Editing and Formatting in Calc Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_06_Data_Editing_and_Formatting_in_Calc_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1369,
+    "title": "CH 06 Data Editing and Formatting in Calc",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_06_Data_Editing_and_Formatting_in_Calc_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1370,
+    "title": "CH 07 Functions in Calc",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_07_Functions_in_Calc.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1371,
+    "title": "CH 07 Functions in Calc Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_07_Functions_in_Calc_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1372,
+    "title": "CH 07 Functions in Calc Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_07_Functions_in_Calc_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1373,
+    "title": "CH 07 Functions in Calc",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_07_Functions_in_Calc_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1374,
+    "title": "CH 08 Charts in Calc",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_08_Charts_in_Calc.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1375,
+    "title": "CH 08 Charts in Calc Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_08_Charts_in_Calc_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1376,
+    "title": "CH 08 Charts in Calc Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_08_Charts_in_Calc_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1377,
+    "title": "CH 08 Charts in Calc",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_08_Charts_in_Calc_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1378,
+    "title": "CH 09 Problem and Problem Solving",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_09_Problem_and_Problem_Solving.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1379,
+    "title": "CH 09 Problem and Problem Solving Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_09_Problem_and_Problem_Solving_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1380,
+    "title": "CH 09 Problem and Problem Solving Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_09_Problem_and_Problem_Solving_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1381,
+    "title": "CH 09 Problem and Problem Solving",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_09_Problem_and_Problem_Solving_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1382,
+    "title": "CH 10 Introduction to C Language",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_10_Introduction_to_C_Language.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1383,
+    "title": "CH 10 Introduction to C Language Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_10_Introduction_to_C_Language_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1384,
+    "title": "CH 10 Introduction to C Language Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_10_Introduction_to_C_Language_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1385,
+    "title": "CH 10 Introduction to C Language",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_10_Introduction_to_C_Language_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1386,
+    "title": "CH 11 Data Types Operators and Expression in C Language",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_11_Data_Types_Operators_and_Expression_in_C_Language.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1387,
+    "title": "CH 11 Data Types Operators and Expression in C Language Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_11_Data_Types_Operators_and_Expression_in_C_Language_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1388,
+    "title": "CH 11 Data Types Operators and Expression in C Language Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_11_Data_Types_Operators_and_Expression_in_C_Language_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1389,
+    "title": "CH 11 Data Types Operators and Expression in C Language",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_11_Data_Types_Operators_and_Expression_in_C_Language_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1390,
+    "title": "CH 12 Using I O Operations",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_12_Using_I_O_Operations.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1391,
+    "title": "CH 12 Using I O Operations Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_12_Using_I_O_Operations_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1392,
+    "title": "CH 12 Using I O Operations Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_12_Using_I_O_Operations_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1393,
+    "title": "CH 12 Using I O Operations",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_12_Using_I_O_Operations_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1394,
+    "title": "CH 13 Decision Structures",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_13_Decision_Structures.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1395,
+    "title": "CH 13 Decision Structures Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_13_Decision_Structures_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1396,
+    "title": "CH 13 Decision Structures Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_13_Decision_Structures_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1397,
+    "title": "CH 13 Decision Structures",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_13_Decision_Structures_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1398,
+    "title": "CH 14 Loop Control Structures",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_14_Loop_Control_Structures.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1399,
+    "title": "CH 14 Loop Control Structures Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_14_Loop_Control_Structures_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1400,
+    "title": "CH 14 Loop Control Structures Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_14_Loop_Control_Structures_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1401,
+    "title": "CH 14 Loop Control Structures",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_14_Loop_Control_Structures_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1402,
+    "title": "CH 15 Arrays",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_15_Arrays.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1403,
+    "title": "CH 15 Arrays Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_15_Arrays_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1404,
+    "title": "CH 15 Arrays Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_15_Arrays_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1405,
+    "title": "CH 15 Arrays",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_15_Arrays_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1406,
+    "title": "CH 16 Function",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_16_Function.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1407,
+    "title": "CH 16 Function Arcade",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_16_Function_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1408,
+    "title": "CH 16 Function Cinematic V3",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_16_Function_Cinematic_V3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1409,
+    "title": "CH 16 Function",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/games/CH_16_Function_Immersive_V4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1410,
+    "title": "Class10 Computer SmartBoard Quiz",
+    "collection": "Class 10 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-10/chapter-games/Class10_Computer_SmartBoard_Quiz.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1411,
+    "title": "CH 01 Introduction to Database Management System",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_01_Introduction_to_Database_Management_System.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1412,
+    "title": "CH 01 Introduction to Database Management System Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_01_Introduction_to_Database_Management_System_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1413,
+    "title": "CH 01 Introduction to Database Management System Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_01_Introduction_to_Database_Management_System_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1414,
+    "title": "CH 01 Introduction to Database Management System Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_01_Introduction_to_Database_Management_System_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1415,
+    "title": "CH 02 Introduction to LibreOffice Base",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_02_Introduction_to_LibreOffice_Base.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1416,
+    "title": "CH 02 Introduction to LibreOffice Base Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_02_Introduction_to_LibreOffice_Base_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1417,
+    "title": "CH 02 Introduction to LibreOffice Base Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_02_Introduction_to_LibreOffice_Base_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1418,
+    "title": "CH 02 Introduction to LibreOffice Base Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_02_Introduction_to_LibreOffice_Base_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1419,
+    "title": "CH 03 Data Retrieval using Queries",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_03_Data_Retrieval_using_Queries.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1420,
+    "title": "CH 03 Data Retrieval using Queries Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_03_Data_Retrieval_using_Queries_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1421,
+    "title": "CH 03 Data Retrieval using Queries Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_03_Data_Retrieval_using_Queries_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1422,
+    "title": "CH 03 Data Retrieval using Queries Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_03_Data_Retrieval_using_Queries_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1423,
+    "title": "CH 04 Working with Forms and Reports",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_04_Working_with_Forms_and_Reports.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1424,
+    "title": "CH 04 Working with Forms and Reports Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_04_Working_with_Forms_and_Reports_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1425,
+    "title": "CH 04 Working with Forms and Reports Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_04_Working_with_Forms_and_Reports_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1426,
+    "title": "CH 04 Working with Forms and Reports Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_04_Working_with_Forms_and_Reports_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1427,
+    "title": "CH 05 Problem Solving Flowchart and Algorithm",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_05_Problem_Solving_Flowchart_and_Algorithm.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1428,
+    "title": "CH 05 Problem Solving Flowchart and Algorithm Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_05_Problem_Solving_Flowchart_and_Algorithm_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1429,
+    "title": "CH 05 Problem Solving Flowchart and Algorithm Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_05_Problem_Solving_Flowchart_and_Algorithm_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1430,
+    "title": "CH 05 Problem Solving Flowchart and Algorithm Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_05_Problem_Solving_Flowchart_and_Algorithm_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1431,
+    "title": "CH 06 Introduction to C Programming",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_06_Introduction_to_C_Programming.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1432,
+    "title": "CH 06 Introduction to C Programming Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_06_Introduction_to_C_Programming_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1433,
+    "title": "CH 06 Introduction to C Programming Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_06_Introduction_to_C_Programming_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1434,
+    "title": "CH 06 Introduction to C Programming Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_06_Introduction_to_C_Programming_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1435,
+    "title": "CH 07 Data Types in C Language",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_07_Data_Types_in_C_Language.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1436,
+    "title": "CH 07 Data Types in C Language Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_07_Data_Types_in_C_Language_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1437,
+    "title": "CH 07 Data Types in C Language Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_07_Data_Types_in_C_Language_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1438,
+    "title": "CH 07 Data Types in C Language Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_07_Data_Types_in_C_Language_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1439,
+    "title": "CH 08 Operators and Expressions",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_08_Operators_and_Expressions.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1440,
+    "title": "CH 08 Operators and Expressions Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_08_Operators_and_Expressions_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1441,
+    "title": "CH 08 Operators and Expressions Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_08_Operators_and_Expressions_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1442,
+    "title": "CH 08 Operators and Expressions Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_08_Operators_and_Expressions_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1443,
+    "title": "CH 09 Using Input Output Operations",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_09_Using_Input_Output_Operations.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1444,
+    "title": "CH 09 Using Input Output Operations Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_09_Using_Input_Output_Operations_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1445,
+    "title": "CH 09 Using Input Output Operations Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_09_Using_Input_Output_Operations_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1446,
+    "title": "CH 09 Using Input Output Operations Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_09_Using_Input_Output_Operations_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1447,
+    "title": "CH 10 Decision Making Control Structures",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_10_Decision_Making_Control_Structures.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1448,
+    "title": "CH 10 Decision Making Control Structures Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_10_Decision_Making_Control_Structures_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1449,
+    "title": "CH 10 Decision Making Control Structures Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_10_Decision_Making_Control_Structures_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1450,
+    "title": "CH 10 Decision Making Control Structures Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_10_Decision_Making_Control_Structures_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1451,
+    "title": "CH 11 Object Oriented Concepts and Programming",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_11_Object_Oriented_Concepts_and_Programming.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1452,
+    "title": "CH 11 Object Oriented Concepts and Programming Arcade",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_11_Object_Oriented_Concepts_and_Programming_Arcade.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1453,
+    "title": "CH 11 Object Oriented Concepts and Programming Cinematic",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_11_Object_Oriented_Concepts_and_Programming_Cinematic.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1454,
+    "title": "CH 11 Object Oriented Concepts and Programming Lab",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/CH_11_Object_Oriented_Concepts_and_Programming_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1455,
+    "title": "START HERE(1)",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/START_HERE%281%29.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1456,
+    "title": "START HERE(2)",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/START_HERE%282%29.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1457,
+    "title": "START HERE",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/games/START_HERE.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1458,
+    "title": "Class11 Computer SmartBoard Quiz",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/chapter-games/Class11_Computer_SmartBoard_Quiz.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1459,
+    "title": "QUESTION & ANSWER",
+    "collection": "Class 11 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-11/chapter-games/QUESTION%20%26%20ANSWER.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1460,
+    "title": "CH01 Creating HTML forms using KompoZer",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH01_Creating_HTML_forms_using_KompoZer.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1461,
+    "title": "CH01 Form Builder Studio",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH01_Form_Builder_Studio.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1462,
+    "title": "CH01 Form Forge",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH01_Form_Forge.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1463,
+    "title": "CH01 Packet Express",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH01_Packet_Express.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1464,
+    "title": "CH02 Bug Hunter Hq",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH02_Bug_Hunter_Hq.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1465,
+    "title": "CH02 Cascading Style Sheets and JavaScript",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH02_Cascading_Style_Sheets_and_JavaScript.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1466,
+    "title": "CH02 CSS Makeover Lab",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH02_CSS_Makeover_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1467,
+    "title": "CH02 Neon Style Lab",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH02_Neon_Style_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1468,
+    "title": "CH03 Designing simple website using KompoZer",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH03_Designing_simple_website_using_KompoZer.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1469,
+    "title": "CH03 Hyperlink Metro",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH03_Hyperlink_Metro.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1470,
+    "title": "CH03 Web City Architect",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH03_Web_City_Architect.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1471,
+    "title": "CH03 Website Architect",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH03_Website_Architect.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1472,
+    "title": "CH04 Auction After Dark",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH04_Auction_After_Dark.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1473,
+    "title": "CH04 Commerce Galaxy",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH04_Commerce_Galaxy.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1474,
+    "title": "CH04 Introduction to E Commerce",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH04_Introduction_to_E_Commerce.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1475,
+    "title": "CH04 Virtual Shopping Mall",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH04_Virtual_Shopping_Mall.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1476,
+    "title": "CH05 Introduction to M Commerce",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH05_Introduction_to_M_Commerce.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1477,
+    "title": "CH05 Mobile Mission Control",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH05_Mobile_Mission_Control.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1478,
+    "title": "CH05 Mobile Orbit",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH05_Mobile_Orbit.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1479,
+    "title": "CH05 Pocket Express Terminal",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH05_Pocket_Express_Terminal.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1480,
+    "title": "CH06 Object Oriented concepts",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH06_Object_Oriented_concepts.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1481,
+    "title": "CH06 Object Universe",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH06_Object_Universe.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1482,
+    "title": "CH06 OOP Sorting Factory",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH06_OOP_Sorting_Factory.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1483,
+    "title": "CH06 Private Vault",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH06_Private_Vault.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1484,
+    "title": "CH07 Java Basics",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH07_Java_Basics.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1485,
+    "title": "CH07 Java Code Reactor",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH07_Java_Code_Reactor.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1486,
+    "title": "CH07 Java Console Detective",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH07_Java_Console_Detective.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1487,
+    "title": "CH07 Register Reactor",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH07_Register_Reactor.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1488,
+    "title": "CH08 Classes and objects in Java",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH08_Classes_and_objects_in_Java.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1489,
+    "title": "CH08 Object Assembly Workshop",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH08_Object_Assembly_Workshop.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1490,
+    "title": "CH08 Object Engineering Bay",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH08_Object_Engineering_Bay.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1491,
+    "title": "CH08 Room Dimension Control",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH08_Room_Dimension_Control.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1492,
+    "title": "CH09 Array Crystal Vault",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH09_Array_Crystal_Vault.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1493,
+    "title": "CH09 Array Switchyard",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH09_Array_Switchyard.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1494,
+    "title": "CH09 Array Treasure Hunt",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH09_Array_Treasure_Hunt.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1495,
+    "title": "CH09 Working with Array and String",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH09_Working_with_Array_and_String.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1496,
+    "title": "CH10 Control Flow Blackbox",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH10_Control_Flow_Blackbox.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1497,
+    "title": "CH10 Exception Defence Grid",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH10_Exception_Defence_Grid.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1498,
+    "title": "CH10 Exception handling in Java",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH10_Exception_handling_in_Java.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1499,
+    "title": "CH10 Exception Rescue Centre",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH10_Exception_Rescue_Centre.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1500,
+    "title": "CH11 File Explorer Quest",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH11_File_Explorer_Quest.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1501,
+    "title": "CH11 File handling",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH11_File_handling.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1502,
+    "title": "CH11 File System Explorer",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH11_File_System_Explorer.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1503,
+    "title": "CH11 Stream Transfer Station",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH11_Stream_Transfer_Station.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1504,
+    "title": "CH12 Latex Holographic Press",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH12_Latex_Holographic_Press.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1505,
+    "title": "CH12 LaTeX Publishing Studio",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH12_LaTeX_Publishing_Studio.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1506,
+    "title": "CH12 Publishing documents using LaTeX",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH12_Publishing_documents_using_LaTeX.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1507,
+    "title": "CH12 Typeset Restoration Lab",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH12_Typeset_Restoration_Lab.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1508,
+    "title": "CH13 Compression Foundry",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH13_Compression_Foundry.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1509,
+    "title": "CH13 Digital Tool Galaxy",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH13_Digital_Tool_Galaxy.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1510,
+    "title": "CH13 Digital Tools Escape Room",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH13_Digital_Tools_Escape_Room.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1511,
+    "title": "CH13 Other useful free tools and services",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/games/CH13_Other_useful_free_tools_and_services.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1512,
+    "title": "Class12 QUESTION BANK 1",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/chapter-games/Class12_%20QUESTION%20BANK_1.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1513,
+    "title": "Class12 QUESTION BANK 2",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/chapter-games/Class12_%20QUESTION%20BANK_2.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1514,
+    "title": "Class12 QUESTION BANK 3",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/chapter-games/Class12_%20QUESTION%20BANK_3.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1515,
+    "title": "Class12 QUESTION BANK 4",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/chapter-games/Class12_%20QUESTION%20BANK_4.html",
+    "players": "Learning activity"
+  },
+  {
+    "id": 1516,
+    "title": "Class12 QUESTION BANK 5",
+    "collection": "Class 12 Computer Games",
+    "topic": "Computer Education",
+    "symbol": "💻",
+    "description": "Interactive computer learning activity from BISNEX.",
+    "path": "/games/class-12/chapter-games/Class12_%20QUESTION%20BANK_5.html",
+    "players": "Learning activity"
   }
 ]
-
