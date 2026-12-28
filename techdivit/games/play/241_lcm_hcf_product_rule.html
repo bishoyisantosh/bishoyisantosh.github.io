@@ -1249,7 +1249,7 @@ const GameCore = {
       if (k === 'm') { this.toggleMute(); return; }
       if (document.getElementById('screen-game').classList.contains('active')) {
         if (['1','2','3','4'].includes(k)) {
-          const btns = document.querySelectorAll('#choices .choice-btn');
+          const btns = document.querySelectorAll('#choices-grid .choice-btn');
           const idx = parseInt(k, 10) - 1;
           if (btns[idx] && !btns[idx].disabled) btns[idx].click();
         }
@@ -1361,7 +1361,7 @@ const GameCore = {
   },
 
   renderChoices(options, correctIndex, onPick, colsClass = '') {
-    const grid = document.getElementById('choices');
+    const grid = document.getElementById('choices-grid');
     grid.className = 'choices-grid' + (colsClass ? ' ' + colsClass : '');
     grid.innerHTML = '';
     this.currentOpts = options;
@@ -1385,7 +1385,7 @@ const GameCore = {
     this.stopTimer();
     const p = this.players[this.turnIdx];
     p.total++;
-    const allBtns = Array.from(document.querySelectorAll('#choices .choice-btn'));
+    const allBtns = Array.from(document.querySelectorAll('#choices-grid .choice-btn'));
     allBtns.forEach(b => b.disabled = true);
 
     const isRight = chosenIdx === this.correctIdx;
@@ -1471,26 +1471,11 @@ window.GAME_NEXT_QUESTION = () => {
   curNote = q.note || ('Answer: ' + curAns);
   document.getElementById('q-prompt').innerHTML = q.prompt;
   document.getElementById('q-visual').innerHTML = q.visual || '';
-  const opts = GameCore.shuffle(q.options.map(String));
-  GameCore.renderChoices(opts, pickChoice);
-  GameCore.startTimer(() => pickChoice('__TIMEOUT__', null));
+  const choices = [...new Set([curAns, ...q.options.map(String)])];
+  const opts = GameCore.shuffle(choices.slice(0,4));
+  GameCore.renderChoices(opts, opts.indexOf(curAns), (i, btn) => GameCore.finishStandardAnswer(i, btn));
+  GameCore.startTimer(() => GameCore.finishStandardAnswer(-1, null));
 };
-function pickChoice(val, btn) {
-  if (locked) return; locked = true; GameCore.stopTimer();
-  const p = GameCore.players[GameCore.turnIdx]; p.total++;
-  const btns = Array.from(document.querySelectorAll('#choices-grid .choice-btn'));
-  btns.forEach(b => { b.disabled = true; if (b.dataset.val === curAns) b.classList.add('correct'); });
-  if (val === curAns) {
-    SFX.good(); p.correct++;
-    const bonus = GameCore.timeLeft > Math.ceil(GameCore.timerDur * 0.5) ? 12 : 10;
-    p.score += bonus; FX.burst(); FX.floatPts('+' + bonus + ' ⭐');
-    GameCore.toast('🎉 Correct! +' + bonus, 'good', 1000);
-  } else {
-    SFX.bad(); if (btn) btn.classList.add('wrong');
-    GameCore.toast(val === '__TIMEOUT__' ? '⏰ ' + curNote : '❌ ' + curNote, 'bad', 1350);
-  }
-  GameCore.renderHUD(); setTimeout(() => GameCore.nextTurn(), 1300);
-}
 function uNums(ans, count, spread) {
   const s = new Set([ans]); let t = 0;
   while (s.size < count && t < 300) {
