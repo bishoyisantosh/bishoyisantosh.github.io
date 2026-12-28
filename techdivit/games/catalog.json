@@ -6388,5 +6388,105 @@
     "description": "Put your focus, memory and reasoning skills to the test.",
     "path": "play/40_mega_focus_championship.html",
     "players": "1–4 players"
+  },
+  {
+    "id": 1537,
+    "title": "Number Gap Garden",
+    "collection": "Quick Brain Arcade",
+    "topic": "Number Patterns",
+    "symbol": "🌱",
+    "description": "Fill the missing number in a growing pattern.",
+    "path": "quick-brain/number-gap-garden.html",
+    "players": "1 player"
+  },
+  {
+    "id": 1538,
+    "title": "Sum Spark",
+    "collection": "Quick Brain Arcade",
+    "topic": "Addition",
+    "symbol": "⚡",
+    "description": "Find the missing addend.",
+    "path": "quick-brain/sum-spark.html",
+    "players": "1 player"
+  },
+  {
+    "id": 1539,
+    "title": "Odd One Orbit",
+    "collection": "Quick Brain Arcade",
+    "topic": "Number Skills",
+    "symbol": "🪐",
+    "description": "Spot the number that does not belong.",
+    "path": "quick-brain/odd-one-orbit.html",
+    "players": "1 player"
+  },
+  {
+    "id": 1540,
+    "title": "Number Neighbors",
+    "collection": "Quick Brain Arcade",
+    "topic": "Number Skills",
+    "symbol": "🏡",
+    "description": "Choose the nearest number to the target.",
+    "path": "quick-brain/number-neighbors.html",
+    "players": "1 player"
+  },
+  {
+    "id": 1541,
+    "title": "Shape Trail",
+    "collection": "Quick Brain Arcade",
+    "topic": "Patterns",
+    "symbol": "🔷",
+    "description": "Continue the repeating shape pattern.",
+    "path": "quick-brain/shape-trail.html",
+    "players": "1 player"
+  },
+  {
+    "id": 1542,
+    "title": "Place Value Vault",
+    "collection": "Quick Brain Arcade",
+    "topic": "Place Value",
+    "symbol": "🔑",
+    "description": "Find the value of the highlighted digit.",
+    "path": "quick-brain/place-value-vault.html",
+    "players": "1 player"
+  },
+  {
+    "id": 1543,
+    "title": "Fraction Friends",
+    "collection": "Quick Brain Arcade",
+    "topic": "Fractions",
+    "symbol": "🍊",
+    "description": "Match a fraction to a filled picture.",
+    "path": "quick-brain/fraction-friends.html",
+    "players": "1 player"
+  },
+  {
+    "id": 1544,
+    "title": "Balance Bridge",
+    "collection": "Quick Brain Arcade",
+    "topic": "Equations",
+    "symbol": "⚖️",
+    "description": "Make both sides of the bridge equal.",
+    "path": "quick-brain/balance-bridge.html",
+    "players": "1 player"
+  },
+  {
+    "id": 1545,
+    "title": "Order Patrol",
+    "collection": "Quick Brain Arcade",
+    "topic": "Number Skills",
+    "symbol": "🧭",
+    "description": "Find the middle number when sorted.",
+    "path": "quick-brain/order-patrol.html",
+    "players": "1 player"
+  },
+  {
+    "id": 1546,
+    "title": "Memory Mosaic",
+    "collection": "Quick Brain Arcade",
+    "topic": "Memory",
+    "symbol": "🧩",
+    "description": "Remember the missing position in a number mosaic.",
+    "path": "quick-brain/memory-mosaic.html",
+    "players": "1 player"
   }
 ]
