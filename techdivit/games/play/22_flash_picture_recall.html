@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Flash Picture Recall</title>
+<style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:root {
+  --bg1: #1e1b4b;
+  --bg2: #4c1d95;
+  --bg3: #0ea5e9;
+  --accent: #fde047;
+  --accent-dark: #ca8a04;
+  --accent2: #38bdf8;
+  --accent2-dark: #0284c7;
+  --panel: rgba(255, 255, 255, 0.14);
+  --panel-strong: rgba(15, 23, 42, 0.42);
+  --panel-border: rgba(255, 255, 255, 0.36);
+  --text: #ffffff;
+  --good: #22c55e;
+  --good-dark: #15803d;
+  --bad: #ef4444;
+  --bad-dark: #b91c1c;
+  --font: 'Trebuchet MS', 'Rounded Mplus 1c', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--text);
+  background: radial-gradient(circle at 20% 15%, var(--bg3) 0%, var(--bg2) 45%, var(--bg1) 100%);
+}
+
+/* 60fps Animated Studio Backdrop Canvas */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Confetti / Sparks FX Canvas */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 95;
+}
+
+/* Main App Frame - strictly zero scroll */
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(6px, 1.4vmin, 16px);
+  overflow: hidden;
+}
+.screen.active { display: flex; }
+
+/* Glossy 3D Glass Card */
+.glass {
+  background: linear-gradient(165deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.09) 100%);
+  border: 2.5px solid var(--panel-border);
+  border-radius: clamp(16px, 2.5vmin, 28px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.36),
+    inset 0 2px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.16);
+}
+
+/* Top Utility Buttons */
+.top-utility {
+  position: absolute;
+  top: clamp(8px, 1.4vmin, 16px);
+  right: clamp(8px, 1.4vmin, 16px);
+  display: flex;
+  gap: 8px;
+  z-index: 40;
+}
+
+.icon-btn {
+  border: 2.5px solid rgba(255,255,255,0.55);
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(15,23,42,0.42));
+  color: #fff;
+  font-size: clamp(14px, 2.4vmin, 20px);
+  font-weight: 900;
+  border-radius: 14px;
+  min-width: clamp(38px, 5.4vmin, 48px);
+  height: clamp(38px, 5.4vmin, 48px);
+  padding: 0 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(15,23,42,0.45), inset 0 2px 0 rgba(255,255,255,0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.icon-btn:hover { filter: brightness(1.12); transform: translateY(-2px); box-shadow: 0 6px 0 rgba(15,23,42,0.45), inset 0 2px 0 rgba(255,255,255,0.5); }
+.icon-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(15,23,42,0.45); }
+
+/* ================= SETUP SCREEN (Arcade Lobby) ================= */
+#screen-setup { justify-content: center; }
+
+.setup-card {
+  width: min(980px, 96vw);
+  max-height: calc(100dvh - 18px);
+  padding: clamp(12px, 2.4vmin, 26px) clamp(14px, 3vmin, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5vmin, 15px);
+  overflow: hidden;
+  position: relative;
+}
+
+.game-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.2vmin, 22px);
+  text-align: left;
+}
+@media (orientation: portrait) and (max-width: 560px) {
+  .game-hero { flex-direction: column; text-align: center; gap: 4px; }
+}
+
+.hero-badge {
+  width: clamp(64px, 11.5vmin, 108px);
+  height: clamp(64px, 11.5vmin, 108px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff 0%, var(--accent) 42%, var(--accent-dark) 100%);
+  border: 4px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(32px, 6.4vmin, 58px);
+  box-shadow: 0 8px 0 rgba(0,0,0,0.28), 0 0 36px var(--accent);
+  animation: heroFloat 2.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+.hero-text { display: flex; flex-direction: column; gap: 3px; }
+.hero-kicker {
+  display: inline-flex;
+  align-self: flex-start;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-size: clamp(9px, 1.4vmin, 12px);
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 99px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+@media (orientation: portrait) and (max-width: 560px) {
+  .hero-kicker { align-self: center; }
+}
+.hero-title {
+  font-size: clamp(21px, 4.3vmin, 42px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 4px 0 rgba(15, 23, 42, 0.65), 0 8px 20px rgba(0,0,0,0.35);
+  letter-spacing: 0.4px;
+}
+.hero-sub {
+  font-size: clamp(11px, 1.9vmin, 16px);
+  font-weight: 700;
+  color: rgba(255,255,255,0.92);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(8px, 1.5vmin, 14px);
+}
+@media (orientation: portrait) and (max-width: 680px) {
+  .setup-grid { grid-template-columns: 1fr; }
+}
+
+.setup-group {
+  background: rgba(15, 23, 42, 0.28);
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  padding: clamp(7px, 1.3vmin, 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.setup-label {
+  font-size: clamp(10px, 1.55vmin, 13px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+.seg-row { display: flex; gap: 6px; flex-wrap: nowrap; }
+.seg-btn {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(7px, 1.2vmin, 11px) 4px;
+  font-size: clamp(11px, 1.85vmin, 15px);
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(15,23,42,0.42));
+  border: 2px solid rgba(255,255,255,0.32);
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(15,23,42,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+  white-space: nowrap;
+}
+.seg-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.seg-btn.active {
+  background: linear-gradient(180deg, #fef08a 0%, var(--accent) 55%, #f59e0b 100%);
+  color: #0f172a;
+  border-color: #fff;
+  box-shadow: 0 4px 0 var(--accent-dark), 0 0 16px rgba(250, 204, 21, 0.55), inset 0 2px 0 #fff;
+}
+.seg-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(15,23,42,0.45); }
+
+.players-inputs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+@media (orientation: portrait) and (max-width: 640px) {
+  .players-inputs { grid-template-columns: repeat(2, 1fr); }
+}
+.p-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(15, 23, 42, 0.48);
+  border: 2.5px solid var(--pc, #fff);
+  border-radius: 14px;
+  padding: 5px 8px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.32), 0 0 10px rgba(255,255,255,0.12);
+}
+.p-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pc, #fff);
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.6);
+}
+.p-input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: clamp(12px, 1.85vmin, 15px);
+  font-weight: 900;
+}
+
+.start-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 2px; }
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 55%, #16a34a 100%);
+  color: #fff;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  padding: clamp(10px, 1.9vmin, 16px) clamp(30px, 6vmin, 56px);
+  font-size: clamp(17px, 3vmin, 28px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 0 #14532d;
+  cursor: pointer;
+  box-shadow: 0 7px 0 #14532d, 0 14px 30px rgba(34, 197, 94, 0.5), inset 0 3px 0 rgba(255,255,255,0.55);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  transform: skewX(-25deg);
+  animation: btnShine 2.8s infinite;
+}
+@keyframes btnShine {
+  0%, 60% { left: -60%; }
+  100% { left: 140%; }
+}
+.btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 0 #14532d, 0 18px 34px rgba(34, 197, 94, 0.65), inset 0 3px 0 rgba(255,255,255,0.65); }
+.btn-primary:active { transform: translateY(5px); box-shadow: 0 2px 0 #14532d; }
+
+.btn-secondary {
+  background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(15,23,42,0.45));
+  color: #fff;
+  border: 2.5px solid rgba(255,255,255,0.55);
+  border-radius: 999px;
+  padding: clamp(9px, 1.5vmin, 13px) clamp(18px, 3vmin, 30px);
+  font-size: clamp(13px, 2.1vmin, 18px);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(15,23,42,0.45), inset 0 2px 0 rgba(255,255,255,0.4);
+  transition: transform 0.12s ease;
+}
+.btn-secondary:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn-secondary:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(15,23,42,0.45); }
+
+.credit-line {
+  text-align: center;
+  font-size: clamp(10px, 1.35vmin, 12px);
+  opacity: 0.8;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ================= GAMEPLAY HUD ================= */
+#screen-game { gap: clamp(6px, 1.1vmin, 11px); justify-content: space-between; }
+
+.hud-bar {
+  width: min(1420px, 99%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(6px, 1.2vmin, 12px);
+  padding: clamp(5px, 0.9vmin, 10px) clamp(8px, 1.4vmin, 16px);
+  flex-shrink: 0;
+  position: relative;
+}
+.hud-players {
+  display: flex;
+  gap: clamp(5px, 1vmin, 10px);
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow: visible;
+}
+.hud-pcard {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 0.8vmin, 9px);
+  background: linear-gradient(180deg, rgba(15,23,42,0.52), rgba(15,23,42,0.72));
+  border: 2.5px solid rgba(255,255,255,0.28);
+  border-radius: 16px;
+  padding: clamp(4px, 0.7vmin, 7px) clamp(7px, 1.1vmin, 12px);
+  min-width: 0;
+  flex: 0 1 186px;
+  position: relative;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.35);
+  transition: transform 0.2s cubic-bezier(0.2, 1.3, 0.4, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.hud-pcard.active-turn {
+  border-color: var(--pc, #fde047);
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(15,23,42,0.52));
+  box-shadow: 0 4px 0 rgba(0,0,0,0.35), 0 0 22px var(--pc, #fde047);
+  transform: translateY(-2px) scale(1.04);
+}
+.hud-avatar {
+  width: clamp(26px, 4vmin, 38px);
+  height: clamp(26px, 4vmin, 38px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff, var(--pc, #fde047) 55%);
+  color: #0f172a;
+  font-weight: 900;
+  font-size: clamp(13px, 2.2vmin, 19px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+.hud-pinfo { min-width: 0; flex: 1; }
+.hud-pname {
+  font-size: clamp(10px, 1.55vmin, 13px);
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.1;
+}
+.hud-pscore {
+  font-size: clamp(14px, 2.5vmin, 22px);
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 2px 0 rgba(0,0,0,0.45);
+  line-height: 1.05;
+}
+.turn-pill {
+  display: none;
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  background: var(--pc, #fde047);
+  color: #0f172a;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1.5px solid #fff;
+  letter-spacing: 0.4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.hud-pcard.active-turn .turn-pill { display: block; animation: pillBounce 0.9s ease-in-out infinite alternate; }
+@keyframes pillBounce { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+
+.hud-center { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.round-badge {
+  background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(15,23,42,0.55));
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 14px;
+  padding: 5px 12px;
+  font-size: clamp(11px, 1.85vmin, 15px);
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.35);
+}
+
+/* Circular SVG Timer Ring */
+.timer-ring-wrap {
+  position: relative;
+  width: clamp(46px, 6.8vmin, 60px);
+  height: clamp(46px, 6.8vmin, 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.timer-ring-wrap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.timer-ring-bg { fill: rgba(15,23,42,0.68); stroke: rgba(255,255,255,0.22); stroke-width: 7; }
+.timer-ring-fg { fill: none; stroke: #4ade80; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.35s linear, stroke 0.2s ease; }
+.timer-box {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(15px, 2.5vmin, 22px);
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.timer-ring-wrap.warn { animation: pulseWarn 0.55s ease-in-out infinite; }
+.timer-ring-wrap.warn .timer-ring-fg { stroke: #ef4444; }
+.timer-ring-wrap.warn .timer-box { color: #fecaca; }
+@keyframes pulseWarn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+.hud-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+@media (orientation: portrait) and (max-width: 720px) {
+  .hud-bar { flex-wrap: wrap; justify-content: space-between; }
+  .hud-players { order: 2; width: 100%; justify-content: center; }
+  .hud-center { order: 1; }
+  .hud-actions { order: 1; }
+  .hud-pcard { flex: 1 1 22%; padding: 4px 5px; }
+  .hud-avatar { width: 24px; height: 24px; font-size: 12px; }
+}
+
+/* Shrinking Top Timer Bar inside Stage */
+.timer-strip {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: rgba(15,23,42,0.35);
+  overflow: hidden;
+  border-radius: 99px 99px 0 0;
+}
+.timer-strip-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #4ade80, #fde047, #fb7185);
+  transition: width 0.35s linear;
+}
+
+/* ================= GAME STAGE ================= */
+.stage-wrap {
+  width: min(1420px, 99%);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(10px, 2vmin, 22px) clamp(10px, 2.2vmin, 26px);
+  gap: clamp(8px, 1.5vmin, 14px);
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.turn-banner-top {
+  font-size: clamp(13px, 2.3vmin, 21px);
+  font-weight: 900;
+  background: linear-gradient(180deg, rgba(15,23,42,0.65), rgba(15,23,42,0.82));
+  border: 2.5px solid var(--accent);
+  padding: 5px 20px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.streak-badge {
+  display: none;
+  background: linear-gradient(135deg, #f97316, #facc15);
+  color: #0f172a;
+  font-size: clamp(11px, 1.9vmin, 16px);
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 16px rgba(249,115,22,0.65);
+  animation: pillBounce 0.6s ease-in-out infinite alternate;
+}
+.streak-badge.show { display: inline-flex; }
+
+.visual-area {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.6vmin, 16px);
+  overflow: hidden;
+  position: relative;
+}
+
+.question-prompt {
+  font-size: clamp(18px, 3.5vmin, 34px);
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(15,23,42,0.6), 0 6px 16px rgba(0,0,0,0.35);
+  max-width: 98%;
+}
+
+/* Chunky 3D Arcade Choice Buttons */
+.choices-grid {
+  width: min(1020px, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(10px, 1.8vmin, 18px);
+  flex-shrink: 0;
+}
+.choices-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+.choice-btn {
+  --c-top: #38bdf8;
+  --c-bot: #0284c7;
+  --c-lip: #075985;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(10px, 1.5vmin, 16px);
+  padding: clamp(10px, 2vmin, 20px) clamp(14px, 2.2vmin, 24px);
+  background: linear-gradient(180deg, var(--c-top) 0%, var(--c-bot) 100%);
+  border: 3px solid rgba(255,255,255,0.85);
+  border-radius: clamp(14px, 2.2vmin, 22px);
+  color: #fff;
+  font-size: clamp(17px, 3.1vmin, 30px);
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.32);
+  cursor: pointer;
+  min-height: clamp(50px, 8.6vmin, 82px);
+  text-align: left;
+  line-height: 1.1;
+  box-shadow: 0 6px 0 var(--c-lip), 0 12px 22px rgba(0,0,0,0.3), inset 0 3px 0 rgba(255,255,255,0.45);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+}
+/* Vibrant distinct Kahoot-style colors for choices 1..4 */
+.choice-btn:nth-child(1) { --c-top: #f43f5e; --c-bot: #e11d48; --c-lip: #881337; }
+.choice-btn:nth-child(2) { --c-top: #38bdf8; --c-bot: #0284c7; --c-lip: #0c4a6e; }
+.choice-btn:nth-child(3) { --c-top: #fbbf24; --c-bot: #d97706; --c-lip: #78350f; }
+.choice-btn:nth-child(4) { --c-top: #a78bfa; --c-bot: #7c3aed; --c-lip: #4c1d95; }
+
+.choice-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 var(--c-lip), 0 16px 26px rgba(0,0,0,0.35), inset 0 3px 0 rgba(255,255,255,0.55);
+}
+.choice-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--c-lip), inset 0 2px 0 rgba(255,255,255,0.35);
+}
+.choice-btn:disabled { cursor: default; opacity: 0.9; }
+
+.choice-key {
+  width: clamp(30px, 4.8vmin, 44px);
+  height: clamp(30px, 4.8vmin, 44px);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.92);
+  color: #0f172a;
+  font-size: clamp(14px, 2.2vmin, 20px);
+  font-weight: 900;
+  text-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.22);
+}
+
+.choice-btn.correct {
+  background: linear-gradient(180deg, #4ade80, #16a34a) !important;
+  box-shadow: 0 6px 0 #14532d, 0 0 32px rgba(74, 222, 128, 0.95) !important;
+  border-color: #fff !important;
+  animation: popGood 0.35s ease;
+}
+.choice-btn.wrong {
+  background: linear-gradient(180deg, #64748b, #334155) !important;
+  box-shadow: 0 4px 0 #0f172a !important;
+  opacity: 0.72 !important;
+  animation: shakeBad 0.35s ease;
+}
+@keyframes popGood {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+@keyframes shakeBad {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* Floating +Points Score Pop */
+.float-pts {
+  position: fixed;
+  left: 50%; top: 44%;
+  transform: translate(-50%, 0);
+  font-size: clamp(28px, 6vmin, 56px);
+  font-weight: 900;
+  color: #fde047;
+  text-shadow: 0 4px 0 #713f12, 0 10px 24px rgba(0,0,0,0.5);
+  pointer-events: none;
+  z-index: 98;
+  animation: floatPts 0.95s ease-out forwards;
+}
+@keyframes floatPts {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+  25% { transform: translate(-50%, -26px) scale(1.18); }
+  100% { opacity: 0; transform: translate(-50%, -110px) scale(1); }
+}
+
+/* Feedback Toast Overlay */
+#feedback-toast {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.45);
+  z-index: 88;
+  padding: clamp(12px, 2.2vmin, 22px) clamp(24px, 5vmin, 50px);
+  border-radius: 999px;
+  font-size: clamp(18px, 3.8vmin, 38px);
+  font-weight: 900;
+  text-align: center;
+  border: 4px solid #fff;
+  box-shadow: 0 8px 0 rgba(0,0,0,0.28), 0 22px 52px rgba(0,0,0,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  white-space: nowrap;
+  max-width: 94vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#feedback-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+#feedback-toast.good { background: linear-gradient(180deg, #4ade80, #16a34a); color: #fff; }
+#feedback-toast.bad { background: linear-gradient(180deg, #fb7185, #dc2626); color: #fff; }
+#feedback-toast.info { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff; }
+#feedback-toast.gold { background: linear-gradient(180deg, #fef08a, #f59e0b); color: #0f172a; }
+
+/* ================= WINNER PODIUM SCREEN ================= */
+#screen-end { justify-content: center; }
+.end-card {
+  width: min(880px, 95vw);
+  max-height: calc(100dvh - 22px);
+  padding: clamp(16px, 3vmin, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vmin, 18px);
+  text-align: center;
+}
+.trophy-emoji {
+  font-size: clamp(58px, 12vmin, 112px);
+  line-height: 1;
+  filter: drop-shadow(0 12px 24px rgba(250, 204, 21, 0.65));
+  animation: trophyPulse 1.3s ease-in-out infinite alternate;
+}
+@keyframes trophyPulse {
+  from { transform: scale(1) rotate(-5deg); }
+  to { transform: scale(1.12) rotate(5deg); }
+}
+.winner-title {
+  font-size: clamp(24px, 5vmin, 46px);
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 4px 0 rgba(15,23,42,0.6), 0 8px 20px rgba(0,0,0,0.4);
+}
+.rank-list { width: 100%; display: flex; flex-direction: column; gap: 9px; }
+.rank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(9px, 1.5vmin, 14px) clamp(14px, 2.2vmin, 22px);
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 2.5px solid var(--pc, rgba(255,255,255,0.28));
+  font-size: clamp(14px, 2.4vmin, 21px);
+  font-weight: 900;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+}
+.rank-row.first {
+  background: linear-gradient(90deg, rgba(250,204,21,0.32), rgba(249,115,22,0.28));
+  border-color: #fde047;
+  font-size: clamp(16px, 2.9vmin, 26px);
+  box-shadow: 0 4px 0 #a16207, 0 0 22px rgba(250,204,21,0.4);
+}
+.end-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+/* Short landscape mobile fine-tune */
+@media (max-height: 460px) and (orientation: landscape) {
+  .setup-card { gap: 6px; padding: 10px 16px; }
+  .hero-badge { width: 54px; height: 54px; font-size: 28px; }
+  .hero-title { font-size: 20px; }
+  .hud-bar { padding: 4px 10px; }
+  .stage-wrap { padding: 6px 12px; gap: 6px; }
+  .choice-btn { min-height: 44px; padding: 8px 12px; font-size: 16px; }
+}
+
+:root {
+  --bg1: #312e81;
+  --bg2: #701a75;
+  --bg3: #0ea5e9;
+  --accent: #fde047;
+  --accent2: #f472b6;
+}
+
+.mem-cards { display: grid; gap: clamp(8px, 1.5vmin, 14px); justify-content: center; }
+.mc {
+  width: clamp(62px, 12vmin, 108px); height: clamp(62px, 12vmin, 108px);
+  border-radius: 18px; border: 3px solid #fff;
+  background: linear-gradient(180deg, #ffffff, #e2e8f0);
+  color: #0f172a; font-size: clamp(30px, 6.2vmin, 56px);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 6px 0 rgba(15,23,42,0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.mc.hidden { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fde047; font-size: clamp(24px, 5vmin, 42px); font-weight: 900; }
+.mc.hit { background: #22c55e !important; color: #fff !important; transform: scale(1.06); }
+.mc.wrong { background: #ef4444 !important; color: #fff !important; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+#screen-setup { background: linear-gradient(180deg, rgba(15,23,42,0.22), rgba(15,23,42,0.48)), url("focus-vol2-assets/setup.png") center/cover no-repeat !important; }
+#screen-game { background: linear-gradient(180deg, rgba(15,23,42,0.22), rgba(15,23,42,0.38)), url("focus-vol2-assets/game.png") center/cover no-repeat !important; }
+#screen-end { background: linear-gradient(180deg, rgba(49,46,129,0.45), rgba(15,23,42,0.72)), url("focus-vol2-assets/end.png") center/cover no-repeat !important; }
+#bg-canvas { opacity: 0.45; }
+.setup-card, .stage-wrap, .end-card { background: linear-gradient(165deg, rgba(15,23,42,0.76), rgba(15,23,42,0.62)) !important; border: 3px solid rgba(255,255,255,0.62) !important; }
+.hud-bar { background: linear-gradient(180deg, rgba(15,23,42,0.8), rgba(15,23,42,0.68)) !important; border: 2.5px solid rgba(255,255,255,0.55) !important; }
+
+</style>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+<div id="feedback-toast" role="status" aria-live="polite"></div>
+
+<div id="app">
+  <!-- SETUP SCREEN -->
+  <section id="screen-setup" class="screen active">
+    <div class="top-utility">
+      <button type="button" class="icon-btn js-mute" title="Sound On/Off" aria-label="Toggle Sound">🔊</button>
+      <button type="button" class="icon-btn js-fs" title="Full Screen" aria-label="Toggle Full Screen">⛶</button>
+    </div>
+
+    <div class="setup-card glass">
+      <div class="game-hero">
+        <div class="hero-badge">🙈</div>
+        <div class="hero-text">
+          <span class="hero-kicker">✨ Kids Brain Arcade</span>
+          <h1 class="hero-title">Flash Picture Recall</h1>
+          <p class="hero-sub">Memorize the hidden pictures before they flip!</p>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-group">
+          <div class="setup-label">Players</div>
+          <div class="seg-row" data-setting="players">
+            <button type="button" class="seg-btn" data-val="1">1P</button>
+            <button type="button" class="seg-btn active" data-val="2">2P</button>
+            <button type="button" class="seg-btn" data-val="3">3P</button>
+            <button type="button" class="seg-btn" data-val="4">4P</button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <div class="setup-label">Timer Per Turn</div>
+          <div class="seg-row" data-setting="timer">
+            <button type="button" class="seg-btn" data-val="10">10s</button>
+            <button type="button" class="seg-btn active" data-val="15">15s</button>
+            <button type="button" class="seg-btn" data-val="20">20s</button>
+            <button type="button" class="seg-btn" data-val="30">30s</button>
+            <button type="button" class="seg-btn" data-val="0">Off</button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <div class="setup-label">Difficulty</div>
+          <div class="seg-row" data-setting="diff">
+            <button type="button" class="seg-btn active" data-val="easy">Easy</button>
+            <button type="button" class="seg-btn" data-val="medium">Medium</button>
+            <button type="button" class="seg-btn" data-val="hard">Hard</button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <div class="setup-label">Rounds</div>
+          <div class="seg-row" data-setting="rounds">
+            <button type="button" class="seg-btn" data-val="3">3</button>
+<button type="button" class="seg-btn active" data-val="5">5</button>
+<button type="button" class="seg-btn" data-val="8">8</button>
+<button type="button" class="seg-btn" data-val="10">10</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <div class="setup-label">Player Names (Tap to Edit)</div>
+        <div id="player-inputs" class="players-inputs"></div>
+      </div>
+
+      <div class="start-row">
+        <button type="button" id="btn-start" class="btn-primary">▶ PLAY NOW</button>
+      </div>
+      <div class="credit-line">Offline Ready • Desktop, Smart Board &amp; Mobile • Santoshkumar Bishoyi</div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="screen-game" class="screen">
+    <div class="hud-bar glass">
+      <div id="hud-players" class="hud-players"></div>
+      <div class="hud-center">
+        <div id="round-badge" class="round-badge">Round 1/5</div>
+        <div id="timer-ring-wrap" class="timer-ring-wrap">
+          <svg viewBox="0 0 68 68">
+            <circle class="timer-ring-bg" cx="34" cy="34" r="28"></circle>
+            <circle id="timer-ring-fg" class="timer-ring-fg" cx="34" cy="34" r="28" stroke-dasharray="176" stroke-dashoffset="0"></circle>
+          </svg>
+          <div id="timer-box" class="timer-box">15</div>
+        </div>
+      </div>
+      <div class="hud-actions">
+        <button type="button" class="icon-btn js-mute" title="Sound" aria-label="Toggle Sound">🔊</button>
+        <button type="button" class="icon-btn js-fs" title="Full Screen" aria-label="Toggle Full Screen">⛶</button>
+        <button type="button" class="icon-btn js-home" title="Menu" aria-label="Back to Menu">🏠</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap glass">
+      <div class="timer-strip"><div id="timer-strip-fill" class="timer-strip-fill"></div></div>
+      <div class="stage-top-row">
+        <div id="turn-banner" class="turn-banner-top">Player 1's Turn!</div>
+        <div id="streak-badge" class="streak-badge">🔥 x2</div>
+      </div>
+      
+<div class="visual-area">
+  <div id="q-prompt" class="question-prompt">Memorize where every picture is!</div>
+  <div id="mem-cards" class="mem-cards"></div>
+</div>
+
+    </div>
+  </section>
+
+  <!-- WINNER SCREEN -->
+  <section id="screen-end" class="screen">
+    <div class="end-card glass">
+      <div class="trophy-emoji">🏆</div>
+      <h2 id="winner-title" class="winner-title">Winner!</h2>
+      <div id="rank-list" class="rank-list"></div>
+      <div class="end-btns">
+        <button type="button" id="btn-replay" class="btn-primary">🔄 PLAY AGAIN</button>
+        <button type="button" id="btn-setup" class="btn-secondary">⚙️ SETTINGS</button>
+        <button type="button" class="btn-secondary js-fs">⛶ FULL SCREEN</button>
+      </div>
+      <div class="credit-line">Awesome Job, Champions! • Santoshkumar Bishoyi</div>
+    </div>
+  </section>
+</div>
+
+<script>
+
+/* 60fps Studio Canvas Backdrop: Rotating Sunburst Rays + Glowing Bokeh + Twinkling Stars */
+const BG = {
+  c: null, ctx: null, orbs: [], stars: [], angle: 0,
+  init() {
+    this.c = document.getElementById('bg-canvas');
+    if (!this.c) return;
+    this.ctx = this.c.getContext('2d');
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    for (let i = 0; i < 16; i++) {
+      this.orbs.push({
+        x: Math.random(), y: Math.random(),
+        r: 24 + Math.random() * 68,
+        vx: (Math.random() - 0.5) * 0.00025,
+        vy: -0.00018 - Math.random() * 0.00022,
+        a: 0.05 + Math.random() * 0.09
+      });
+    }
+    for (let i = 0; i < 38; i++) {
+      this.stars.push({
+        x: Math.random(), y: Math.random(),
+        r: 1.5 + Math.random() * 3.2,
+        p: Math.random() * Math.PI * 2,
+        sp: 0.025 + Math.random() * 0.04
+      });
+    }
+    this.loop();
+  },
+  resize() {
+    if (!this.c) return;
+    this.c.width = window.innerWidth;
+    this.c.height = window.innerHeight;
+  },
+  loop() {
+    const { ctx, c } = this;
+    if (!ctx || !c) return;
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Rotating subtle sunburst rays
+    this.angle += 0.0018;
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(this.angle);
+    const rays = 14, rad = Math.hypot(w, h) * 0.72;
+    for (let i = 0; i < rays; i++) {
+      ctx.rotate((Math.PI * 2) / rays);
+      ctx.fillStyle = 'rgba(255,255,255,0.035)';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-rad * 0.14, -rad);
+      ctx.lineTo(rad * 0.14, -rad);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Floating bokeh orbs
+    for (const o of this.orbs) {
+      o.x += o.vx; o.y += o.vy;
+      if (o.y < -0.15) { o.y = 1.15; o.x = Math.random(); }
+      if (o.x < -0.15) o.x = 1.15;
+      if (o.x > 1.15) o.x = -0.15;
+      ctx.fillStyle = `rgba(255,255,255,${o.a})`;
+      ctx.beginPath();
+      ctx.arc(o.x * w, o.y * h, o.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Twinkling 4-point sparkles
+    for (const s of this.stars) {
+      s.p += s.sp;
+      const al = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.p));
+      ctx.save();
+      ctx.translate(s.x * w, s.y * h);
+      ctx.fillStyle = `rgba(254, 240, 138, ${al})`;
+      const r = s.r * (0.8 + 0.4 * Math.sin(s.p));
+      ctx.beginPath();
+      for (let k = 0; k < 4; k++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.moveTo(0, -r * 2.2);
+        ctx.quadraticCurveTo(r * 0.45, -r * 0.45, r * 2.2, 0);
+        ctx.quadraticCurveTo(r * 0.45, r * 0.45, 0, 0);
+      }
+      ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(() => this.loop());
+  }
+};
+
+/* Offline Web Audio cheerful sound engine */
+const SFX = {
+  ctx: null, muted: false,
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+  },
+  tone(freq, dur = 0.14, type = 'sine', vol = 0.22, delay = 0) {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime + delay;
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  },
+  click() { this.tone(580, 0.06, 'triangle', 0.16); },
+  good() {
+    this.tone(523.25, 0.11, 'triangle', 0.22, 0);
+    this.tone(659.25, 0.11, 'triangle', 0.22, 0.08);
+    this.tone(783.99, 0.14, 'triangle', 0.24, 0.16);
+    this.tone(1046.5, 0.22, 'triangle', 0.24, 0.24);
+  },
+  bad() {
+    this.tone(260, 0.16, 'sawtooth', 0.15, 0);
+    this.tone(190, 0.24, 'sawtooth', 0.15, 0.11);
+  },
+  tick() { this.tone(920, 0.05, 'sine', 0.09); },
+  dice() { for (let i = 0; i < 6; i++) this.tone(320 + Math.random() * 440, 0.05, 'square', 0.08, i * 0.055); },
+  win() {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this.tone(f, 0.26, 'triangle', 0.24, i * 0.1));
+  }
+};
+
+/* Confetti & Fireworks FX Engine */
+const FX = {
+  canvas: null, ctx: null, parts: [],
+  init() {
+    this.canvas = document.getElementById('fx-canvas');
+    this.ctx = this.canvas.getContext('2d');
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    this.loop();
+  },
+  resize() {
+    if (!this.canvas) return;
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  },
+  burst(x = window.innerWidth / 2, y = window.innerHeight / 2, count = 48) {
+    const cols = ['#fde047', '#4ade80', '#38bdf8', '#fb7185', '#c084fc', '#ffffff'];
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 3.5 + Math.random() * 10;
+      this.parts.push({
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2.5,
+        size: 6 + Math.random() * 7, life: 1, decay: 0.015 + Math.random() * 0.014,
+        color: cols[i % cols.length], rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.26
+      });
+    }
+  },
+  confetti(count = 140) {
+    const cols = ['#fde047', '#4ade80', '#38bdf8', '#fb7185', '#c084fc', '#fb923c'];
+    for (let i = 0; i < count; i++) {
+      this.parts.push({
+        x: Math.random() * window.innerWidth, y: -20 - Math.random() * 160,
+        vx: (Math.random() - 0.5) * 4, vy: 2.8 + Math.random() * 4.5,
+        size: 7 + Math.random() * 8, life: 1, decay: 0.004 + Math.random() * 0.004,
+        color: cols[i % cols.length], rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.22
+      });
+    }
+  },
+  floatPts(text) {
+    const el = document.createElement('div');
+    el.className = 'float-pts';
+    el.textContent = text;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 980);
+  },
+  loop() {
+    if (this.ctx && this.canvas) {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      for (let i = this.parts.length - 1; i >= 0; i--) {
+        const p = this.parts[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.1; p.rot += p.vr; p.life -= p.decay;
+        if (p.life <= 0 || p.y > this.canvas.height + 40) { this.parts.splice(i, 1); continue; }
+        this.ctx.save();
+        this.ctx.globalAlpha = Math.max(0, p.life);
+        this.ctx.translate(p.x, p.y);
+        this.ctx.rotate(p.rot);
+        this.ctx.fillStyle = p.color;
+        this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        this.ctx.restore();
+      }
+    }
+    requestAnimationFrame(() => this.loop());
+  }
+};
+
+const PLAYER_COLORS = ['#fde047', '#38bdf8', '#fb7185', '#4ade80'];
+const PLAYER_EMOJIS = ['🦁', '🐬', '🦊', '🐼'];
+const DEFAULT_NAMES = ['Player 1', 'Player 2', 'Player 3', 'Player 4'];
+
+const GameCore = {
+  numPlayers: 2,
+  timerSetting: 15,
+  roundsSetting: 5,
+  diff: 'easy',
+  players: [],
+  turnIdx: 0,
+  roundNum: 1,
+  timeLeft: 15,
+  timerId: null,
+  locked: false,
+  toastId: null,
+  currentOpts: [],
+  correctIdx: 0,
+
+  showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+  },
+
+  toggleFS() {
+    SFX.click();
+    const doc = document;
+    if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
+      const req = doc.documentElement.requestFullscreen || doc.documentElement.webkitRequestFullscreen;
+      if (req) req.call(doc.documentElement).catch(() => {});
+    } else {
+      const ex = doc.exitFullscreen || doc.webkitExitFullscreen;
+      if (ex) ex.call(doc).catch(() => {});
+    }
+  },
+
+  toggleMute() {
+    SFX.muted = !SFX.muted;
+    document.querySelectorAll('.js-mute').forEach(b => b.textContent = SFX.muted ? '🔇' : '🔊');
+    if (!SFX.muted) SFX.click();
+  },
+
+  toast(msg, kind = 'good', ms = 1080) {
+    const el = document.getElementById('feedback-toast');
+    if (!el) return;
+    clearTimeout(this.toastId);
+    el.textContent = msg;
+    el.className = 'show ' + kind;
+    this.toastId = setTimeout(() => { el.className = ''; }, ms);
+  },
+
+  rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; },
+  shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  },
+
+  renderPlayerInputs() {
+    const box = document.getElementById('player-inputs');
+    if (!box) return;
+    const prev = Array.from(box.querySelectorAll('input')).map(i => i.value);
+    box.innerHTML = '';
+    for (let i = 0; i < this.numPlayers; i++) {
+      const w = document.createElement('div');
+      w.className = 'p-input-wrap';
+      w.style.setProperty('--pc', PLAYER_COLORS[i]);
+      const val = (prev[i] || DEFAULT_NAMES[i]).replace(/"/g, '&quot;');
+      w.innerHTML = `<span class="p-dot">${PLAYER_EMOJIS[i]}</span><input class="p-input" maxlength="12" value="${val}" aria-label="Player ${i + 1} name">`;
+      box.appendChild(w);
+    }
+  },
+
+  initSetup() {
+    BG.init();
+    FX.init();
+    document.querySelectorAll('.seg-row[data-setting]').forEach(row => {
+      row.addEventListener('click', e => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        SFX.click();
+        row.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const key = row.dataset.setting;
+        const val = btn.dataset.val;
+        if (key === 'players') { this.numPlayers = parseInt(val, 10); this.renderPlayerInputs(); }
+        if (key === 'timer') this.timerSetting = parseInt(val, 10);
+        if (key === 'rounds') this.roundsSetting = parseInt(val, 10);
+        if (key === 'diff') this.diff = val;
+      });
+    });
+
+    document.querySelectorAll('.js-fs').forEach(b => b.addEventListener('click', () => this.toggleFS()));
+    document.querySelectorAll('.js-mute').forEach(b => b.addEventListener('click', () => this.toggleMute()));
+    document.querySelectorAll('.js-home').forEach(b => b.addEventListener('click', () => {
+      SFX.click(); this.stopTimer(); this.showScreen('screen-setup');
+    }));
+    document.getElementById('btn-start').addEventListener('click', () => { SFX.click(); this.startGame(); });
+    document.getElementById('btn-replay').addEventListener('click', () => { SFX.click(); this.startGame(); });
+    document.getElementById('btn-setup').addEventListener('click', () => {
+      SFX.click(); this.stopTimer(); this.showScreen('screen-setup');
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.target && e.target.tagName === 'INPUT') return;
+      const k = e.key.toLowerCase();
+      if (k === 'f') { this.toggleFS(); return; }
+      if (k === 'm') { this.toggleMute(); return; }
+      if (document.getElementById('screen-game').classList.contains('active')) {
+        if (['1','2','3','4'].includes(k)) {
+          const btns = document.querySelectorAll('#choices .choice-btn');
+          const idx = parseInt(k, 10) - 1;
+          if (btns[idx] && !btns[idx].disabled) btns[idx].click();
+        }
+        if ((k === ' ' || k === 'enter') && typeof window.GAME_SPACE_ACTION === 'function') {
+          e.preventDefault();
+          window.GAME_SPACE_ACTION();
+        }
+      }
+    });
+
+    this.renderPlayerInputs();
+  },
+
+  startGame() {
+    this.stopTimer();
+    const inputs = Array.from(document.querySelectorAll('#player-inputs input'));
+    this.players = [];
+    for (let i = 0; i < this.numPlayers; i++) {
+      this.players.push({
+        id: i,
+        name: (inputs[i]?.value || '').trim() || DEFAULT_NAMES[i],
+        emoji: PLAYER_EMOJIS[i],
+        color: PLAYER_COLORS[i],
+        score: 0, correct: 0, total: 0, streak: 0, pos: 0
+      });
+    }
+    this.turnIdx = 0;
+    this.roundNum = 1;
+    this.locked = false;
+    this.showScreen('screen-game');
+    this.renderHUD();
+    if (typeof window.GAME_START === 'function') window.GAME_START();
+  },
+
+  renderHUD(customLabel) {
+    const row = document.getElementById('hud-players');
+    if (row) {
+      row.innerHTML = '';
+      this.players.forEach((p, i) => {
+        const div = document.createElement('div');
+        div.className = 'hud-pcard' + (i === this.turnIdx ? ' active-turn' : '');
+        div.style.setProperty('--pc', p.color);
+        div.innerHTML = `
+          <span class="turn-pill">TURN</span>
+          <div class="hud-avatar">${p.emoji}</div>
+          <div class="hud-pinfo">
+            <div class="hud-pname">${p.name}</div>
+            <div class="hud-pscore">${p.score}</div>
+          </div>`;
+        row.appendChild(div);
+      });
+    }
+    const rb = document.getElementById('round-badge');
+    if (rb) rb.textContent = customLabel || `Round ${this.roundNum}/${this.roundsSetting}`;
+    const tb = document.getElementById('turn-banner');
+    if (tb && this.players[this.turnIdx]) {
+      const p = this.players[this.turnIdx];
+      tb.innerHTML = `<span>${p.emoji}</span> <span>${p.name}'s Turn!</span>`;
+      tb.style.borderColor = p.color;
+    }
+    const sb = document.getElementById('streak-badge');
+    if (sb && this.players[this.turnIdx]) {
+      const st = this.players[this.turnIdx].streak || 0;
+      if (st >= 2) { sb.textContent = `🔥 x${st}`; sb.classList.add('show'); }
+      else sb.classList.remove('show');
+    }
+  },
+
+  updateTimerVisual(rem, total) {
+    const box = document.getElementById('timer-box');
+    const wrap = document.getElementById('timer-ring-wrap');
+    const fg = document.getElementById('timer-ring-fg');
+    const strip = document.getElementById('timer-strip-fill');
+    if (total <= 0) {
+      if (box) box.textContent = '∞';
+      if (wrap) wrap.classList.remove('warn');
+      if (fg) fg.style.strokeDashoffset = '0';
+      if (strip) strip.style.width = '100%';
+      return;
+    }
+    const frac = Math.max(0, Math.min(1, rem / total));
+    if (box) box.textContent = Math.max(0, rem);
+    if (fg) fg.style.strokeDashoffset = String(176 * (1 - frac));
+    if (strip) strip.style.width = `${frac * 100}%`;
+    if (wrap) {
+      if (rem <= 5 && rem > 0) wrap.classList.add('warn');
+      else wrap.classList.remove('warn');
+    }
+  },
+
+  startTimer(onTimeout) {
+    this.stopTimer();
+    if (this.timerSetting <= 0) { this.updateTimerVisual(1, 0); return; }
+    this.timeLeft = this.timerSetting;
+    this.updateTimerVisual(this.timeLeft, this.timerSetting);
+    this.timerId = setInterval(() => {
+      this.timeLeft--;
+      this.updateTimerVisual(this.timeLeft, this.timerSetting);
+      if (this.timeLeft <= 5 && this.timeLeft > 0) SFX.tick();
+      if (this.timeLeft <= 0) {
+        this.stopTimer();
+        if (onTimeout) onTimeout();
+      }
+    }, 1000);
+  },
+
+  stopTimer() {
+    if (this.timerId) { clearInterval(this.timerId); this.timerId = null; }
+  },
+
+  renderChoices(options, correctIndex, onPick, colsClass = '') {
+    const grid = document.getElementById('choices');
+    grid.className = 'choices-grid' + (colsClass ? ' ' + colsClass : '');
+    grid.innerHTML = '';
+    this.currentOpts = options;
+    this.correctIdx = correctIndex;
+    const labels = ['A', 'B', 'C', 'D'];
+    options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.type = 'button';
+      btn.innerHTML = `<span class="choice-key">${labels[i] || i + 1}</span><span class="choice-val">${opt}</span>`;
+      btn.addEventListener('click', () => {
+        if (this.locked) return;
+        onPick(i, btn);
+      });
+      grid.appendChild(btn);
+    });
+  },
+
+  finishStandardAnswer(chosenIdx, btn, bonus = 10, onAfter = null) {
+    this.locked = true;
+    this.stopTimer();
+    const p = this.players[this.turnIdx];
+    p.total++;
+    const allBtns = Array.from(document.querySelectorAll('#choices .choice-btn'));
+    allBtns.forEach(b => b.disabled = true);
+
+    const isRight = chosenIdx === this.correctIdx;
+    if (isRight) {
+      SFX.good();
+      if (btn) btn.classList.add('correct');
+      p.correct++;
+      p.streak = (p.streak || 0) + 1;
+      const speedBonus = this.timerSetting > 0 ? Math.min(5, Math.floor(this.timeLeft / 3)) : 0;
+      const streakBonus = p.streak >= 3 ? 3 : 0;
+      const pts = bonus + speedBonus + streakBonus;
+      p.score += pts;
+      FX.burst(window.innerWidth / 2, window.innerHeight * 0.46, 52);
+      FX.floatPts(`+${pts} ⭐`);
+      this.toast(p.streak >= 3 ? `🔥 Streak! +${pts} pts` : `🎉 Awesome! +${pts} pts`, 'good', 1000);
+    } else {
+      SFX.bad();
+      p.streak = 0;
+      if (btn) btn.classList.add('wrong');
+      if (allBtns[this.correctIdx]) allBtns[this.correctIdx].classList.add('correct');
+      const rightTxt = String(this.currentOpts[this.correctIdx]).replace(/<[^>]*>/g, '').trim();
+      this.toast(chosenIdx === -1 ? `⏰ Time's Up! Ans: ${rightTxt}` : `Oops! Ans: ${rightTxt}`, 'bad', 1350);
+    }
+    this.renderHUD();
+
+    setTimeout(() => {
+      this.locked = false;
+      if (onAfter) onAfter(isRight);
+      else this.nextTurn();
+    }, isRight ? 1120 : 1420);
+  },
+
+  nextTurn() {
+    this.turnIdx++;
+    if (this.turnIdx >= this.numPlayers) {
+      this.turnIdx = 0;
+      this.roundNum++;
+    }
+    if (this.roundNum > this.roundsSetting) {
+      this.endGame();
+      return;
+    }
+    this.renderHUD();
+    const nextP = this.players[this.turnIdx];
+    if (this.numPlayers > 1) this.toast(`${nextP.emoji} ${nextP.name}'s Turn!`, 'info', 700);
+    setTimeout(() => {
+      if (typeof window.GAME_NEXT_QUESTION === 'function') window.GAME_NEXT_QUESTION();
+    }, this.numPlayers > 1 ? 520 : 120);
+  },
+
+  endGame(customWinnerMsg = null) {
+    this.stopTimer();
+    SFX.win();
+    FX.confetti(160);
+    const sorted = this.players.slice().sort((a, b) => b.score - a.score || b.correct - a.correct);
+    const winner = sorted[0];
+    const tied = sorted.length > 1 && sorted[0].score === sorted[1].score;
+    document.getElementById('winner-title').textContent = customWinnerMsg || (tied ? `It's a Tie! 🎉` : `${winner.emoji} ${winner.name} Wins! 🎉`);
+    const list = document.getElementById('rank-list');
+    list.innerHTML = '';
+    const medals = ['🥇', '🥈', '🥉', '🏅'];
+    sorted.forEach((p, idx) => {
+      const acc = p.total > 0 ? Math.round((p.correct / p.total) * 100) : 100;
+      const row = document.createElement('div');
+      row.className = 'rank-row' + (idx === 0 ? ' first' : '');
+      row.style.setProperty('--pc', p.color);
+      row.innerHTML = `<span>${medals[idx] || (idx + 1)} ${p.emoji} ${p.name}</span><span>${p.score} pts • ${acc}%</span>`;
+      list.appendChild(row);
+    });
+    this.showScreen('screen-end');
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => GameCore.initSetup());
+
+
+const PICS = ['🦁','🚀','🍕','🐼','⭐','🎸','🐬','🍎','⚽','🦋','🚗','🌈'];
+let targetPos = 0, targetPic = '', phase = 'show';
+window.GAME_START = () => window.GAME_NEXT_QUESTION();
+window.GAME_NEXT_QUESTION = () => {
+  GameCore.stopTimer();
+  phase = 'show';
+  const cols = GameCore.diff === 'easy' ? 3 : 4;
+  const count = GameCore.diff === 'easy' ? 6 : 8;
+  const items = GameCore.shuffle(PICS).slice(0, count);
+  targetPos = GameCore.rand(0, count - 1);
+  targetPic = items[targetPos];
+  const grid = document.getElementById('mem-cards');
+  grid.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+  grid.innerHTML = '';
+  items.forEach((pic, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mc'; b.textContent = pic; b.dataset.pic = pic;
+    b.addEventListener('click', () => guessCard(i, b));
+    grid.appendChild(b);
+  });
+  const peekMs = GameCore.diff === 'easy' ? 3000 : GameCore.diff === 'medium' ? 2400 : 1800;
+  document.getElementById('q-prompt').textContent = `👀 Look closely! Hiding soon...`;
+  setTimeout(() => {
+    if (!document.getElementById('screen-game').classList.contains('active')) return;
+    document.querySelectorAll('#mem-cards .mc').forEach(c => { c.classList.add('hidden'); c.textContent = '?'; });
+    phase = 'ask';
+    document.getElementById('q-prompt').innerHTML = `Where was <span style="font-size:1.3em">${targetPic}</span> hiding?`;
+    GameCore.startTimer(() => guessCard(-1, null));
+  }, peekMs);
+};
+function guessCard(i, btn) {
+  if (phase !== 'ask') return;
+  phase = 'done'; GameCore.stopTimer();
+  const p = GameCore.players[GameCore.turnIdx]; p.total++;
+  const cards = Array.from(document.querySelectorAll('#mem-cards .mc'));
+  cards.forEach(c => { c.classList.remove('hidden'); c.textContent = c.dataset.pic; c.disabled = true; });
+  if (i === targetPos) {
+    SFX.good(); btn.classList.add('hit'); p.correct++;
+    const pts = 15 + (GameCore.timerSetting > 0 ? Math.min(5, Math.floor(GameCore.timeLeft / 3)) : 0);
+    p.score += pts; FX.burst(); FX.floatPts(`+${pts} ⭐`);
+    GameCore.toast(`🎯 Super Memory! +${pts} pts`, 'good', 1050);
+  } else {
+    SFX.bad(); if (btn) btn.classList.add('wrong');
+    if (cards[targetPos]) cards[targetPos].classList.add('hit');
+    GameCore.toast(i === -1 ? `⏰ Time's up!` : `It was right here!`, 'bad', 1250);
+  }
+  GameCore.renderHUD();
+  setTimeout(() => GameCore.nextTurn(), 1450);
+}
+
+
+const STUDIO_WAV = { click:"focus-vol2-assets/click.wav", good:"focus-vol2-assets/good.wav", bad:"focus-vol2-assets/bad.wav", tick:"focus-vol2-assets/tick.wav", turn:"focus-vol2-assets/turn.wav", win:"focus-vol2-assets/win.wav" };
+const STUDIO_AUDIO = {};
+Object.keys(STUDIO_WAV).forEach(k => { const a = new Audio(STUDIO_WAV[k]); a.preload = 'auto'; STUDIO_AUDIO[k] = a; });
+function playStudioWav(name) {
+  if (typeof SFX !== 'undefined' && SFX.muted) return;
+  const a = STUDIO_AUDIO[name]; if (!a) return;
+  try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+}
+if (typeof SFX !== 'undefined') {
+  SFX.click = () => playStudioWav('click');
+  SFX.tick = () => playStudioWav('tick');
+  SFX.good = () => playStudioWav('good');
+  SFX.bad = () => playStudioWav('bad');
+  SFX.win = () => playStudioWav('win');
+}
+
+</script>
+</body>
+</html>

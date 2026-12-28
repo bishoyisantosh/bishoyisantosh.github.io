@@ -6188,5 +6188,205 @@
     "description": "Interactive computer learning activity from BISNEX.",
     "path": "/games/class-12/chapter-games/Class12_%20QUESTION%20BANK_5.html",
     "players": "Learning activity"
+  },
+  {
+    "id": 1517,
+    "title": "Find 9 Among 8s",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Focus",
+    "symbol": "🔢",
+    "description": "Spot the hidden 9 among rows of 8s.",
+    "path": "play/21_find_9_among_8s.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1518,
+    "title": "Flash Picture Recall",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Memory",
+    "symbol": "🙈",
+    "description": "Remember pictures and identify the correct one.",
+    "path": "play/22_flash_picture_recall.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1519,
+    "title": "Simon Color Echo",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Memory",
+    "symbol": "🎵",
+    "description": "Repeat a sequence of colours and sounds.",
+    "path": "play/23_simon_color_echo.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1520,
+    "title": "Stroop Color Trap",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Focus",
+    "symbol": "🎨",
+    "description": "Choose the ink colour rather than the word.",
+    "path": "play/24_stroop_color_trap.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1521,
+    "title": "Number Order Sprint",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Number Skills",
+    "symbol": "⚡",
+    "description": "Tap numbers in the correct order.",
+    "path": "play/25_number_order_sprint.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1522,
+    "title": "Shadow Match Detective",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Visual Reasoning",
+    "symbol": "👤",
+    "description": "Match an object to its silhouette.",
+    "path": "play/26_shadow_match_detective.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1523,
+    "title": "What Disappeared?",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Memory",
+    "symbol": "🎩",
+    "description": "Remember objects and identify the missing one.",
+    "path": "play/27_missing_object_flash.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1524,
+    "title": "Flash Star Counter",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Number Skills",
+    "symbol": "✨",
+    "description": "Count stars after a brief flash.",
+    "path": "play/28_count_the_stars_flash.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1525,
+    "title": "Mirror Flip Spotter",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Visual Reasoning",
+    "symbol": "🪞",
+    "description": "Spot the mirrored or flipped shape.",
+    "path": "play/29_mirror_flip_spotter.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1526,
+    "title": "Emoji Secret Code",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Reasoning",
+    "symbol": "🔐",
+    "description": "Decode a secret emoji pattern.",
+    "path": "play/30_emoji_secret_code.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1527,
+    "title": "Emoji Imposter Hunt",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Focus",
+    "symbol": "😄",
+    "description": "Identify the emoji that differs from the others.",
+    "path": "play/31_spot_the_imposter_emoji.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1528,
+    "title": "Alphabet Position Dash",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Language",
+    "symbol": "🔤",
+    "description": "Work out letters using their alphabet positions.",
+    "path": "play/32_word_color_chain.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1529,
+    "title": "Green Light Reflex",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Reflex",
+    "symbol": "🚦",
+    "description": "React when the signal turns green.",
+    "path": "play/33_reaction_rocket_tap.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1530,
+    "title": "Magic Cup Shuffle",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Memory",
+    "symbol": "🥤",
+    "description": "Track the hidden object as the cups shuffle.",
+    "path": "play/34_cup_shuffle_shell.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1531,
+    "title": "Number Pyramid Climb",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Arithmetic",
+    "symbol": "🔺",
+    "description": "Complete a pyramid by adding numbers.",
+    "path": "play/35_number_pyramid_climb.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1532,
+    "title": "True or False Turbo",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Arithmetic",
+    "symbol": "✅",
+    "description": "Decide whether each quick maths statement is true or false.",
+    "path": "play/36_true_false_turbo.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1533,
+    "title": "Frog Hopscotch",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Number Patterns",
+    "symbol": "🐸",
+    "description": "Practise skip counting and multiples.",
+    "path": "play/37_skip_count_hopscotch.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1534,
+    "title": "Treasure Path Memory",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Memory",
+    "symbol": "🗺️",
+    "description": "Remember a path across a grid.",
+    "path": "play/38_grid_memory_path.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1535,
+    "title": "Letter Rocket Sorter",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Language",
+    "symbol": "🅰️",
+    "description": "Sort letters into vowels and consonants.",
+    "path": "play/39_vowel_consonant_sort.html",
+    "players": "1–4 players"
+  },
+  {
+    "id": 1536,
+    "title": "Mega Focus Championship",
+    "collection": "Focus, Memory & Visual Games",
+    "topic": "Mixed Practice",
+    "symbol": "🏅",
+    "description": "Put your focus, memory and reasoning skills to the test.",
+    "path": "play/40_mega_focus_championship.html",
+    "players": "1–4 players"
   }
 ]
