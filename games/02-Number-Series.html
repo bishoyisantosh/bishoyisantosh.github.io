@@ -1,0 +1,74 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Number Series • Maths Orbit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e29;color:white;font:bold min(2vw,3.55vh) system-ui;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden}
+main{width:min(100vw,177.777dvh);height:min(56.25vw,100dvh);background:radial-gradient(#ffffff42 1px,transparent 1.5px) 0 0/3em 3em,radial-gradient(ellipse at 80% 40%,#473189,transparent 60%),linear-gradient(145deg,#112657,#101337);display:grid;grid-template-rows:12% 81% 7%;padding:0 4%;position:relative}
+header,footer,nav,aside{display:flex;align-items:center;gap:.6em}header b{margin-right:auto;letter-spacing:.12em;color:#66f4e2}button{font:inherit;border:none;cursor:pointer;color:inherit;padding:.55em .95em;border-radius:.8em;background:#324178;transition:transform .15s;touch-action:manipulation}button:focus-visible{outline:3px solid gold}button:enabled:hover{transform:translateY(-3px)}button:enabled:active{transform:scale(.95)}header button,header b,aside{font-size:.79em}
+footer{justify-content:center;color:#b6bfed;font-size:.62em;font-weight:500}
+section{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;min-height:0;animation:pop .35s}
+h1,h2,p{margin:0}h1{font-size:3.25em;letter-spacing:-.05em;text-shadow:0 .07em #6444cd}small{color:#ffdf75;letter-spacing:.18em;font-size:.74em}p{color:#d6dcff;font-weight:500}nav{width:100%;justify-content:center}nav button{background:var(--c);color:#10173a;padding:1em .1em;width:19%;box-shadow:inset 0 -.24em #11194b28}nav span{display:block;font-size:.78em;margin-top:.4em}svg{height:26%;animation:float 3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-.4em) rotate(4deg)}}@keyframes pop{from{opacity:0;transform:scale(.94)}}
+aside{justify-content:space-between;width:100%}article{background:#fffaf1;color:#17224e;width:96%;height:42%;border-radius:1.2em;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;box-shadow:0 .25em #a696ff}article strong{white-space:nowrap;font-size:2.45em}article div{font-size:1em;color:#493aa4}i{display:inline-block;width:.85em;height:.85em;border-radius:50%;background:#ff8357;margin:.09em}i.blue{background:#358ce8}i.cross{background:#ddd;text-decoration:line-through;color:#a33538;line-height:.75em}summary{display:grid;width:96%;gap:.65em;grid-template-columns:repeat(4,1fr)}summary button{font-size:1.45em;background:#e1e8ff;color:#202650;box-shadow:0 .13em #9999cc}.go,.yes{background:#60f1cf;color:#102e41}.no{background:#ff958c}address{height:14%;font-style:normal;display:flex;align-items:center;justify-content:center;gap:1em;font-size:.9em}progress{width:96%;accent-color:#59efd1;height:.45em}
+@media(max-aspect-ratio: 5/4){body{font-size:min(4.55vw,2.65dvh)}main{width:100%;height:100dvh;grid-template-rows:10% 84% 6%}h1{font-size:2.5em}nav{display:grid;grid-template-columns:1fr 1fr}nav button{width:100%;padding:.7em .1em}nav button:last-child{grid-column:span 2}svg{height:19%}summary{grid-template-columns:1fr 1fr}article{height:34%;padding:.5em}article strong{font-size:1.95em}address{flex-direction:column;gap:.3em}header b{font-size:.69em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+header button{padding:.6em .72em}nav button{padding:.68em .1em}nav em{display:block;font:700 .68em system-ui;margin-top:.4em;opacity:.8}
+@media(max-aspect-ratio:5/4){nav button{padding:.48em .1em}nav span,nav em{margin-top:.15em}header{gap:.3em}aside{font-size:.7em}article div{font-size:.89em}}
+main{background:radial-gradient(circle,#ffffff25 1px,transparent 1.6px) 0 0/1.3em 1.3em,linear-gradient(130deg,#063f49,#102044 54%,#473572)}.trail{height:23%;display:flex;align-items:center;gap:.55em}.trail b{display:grid;place-items:center;font-size:1.7em;background:#76f4d7;color:#082f46;border-radius:32%;width:1.65em;height:1.65em;animation:float 2s infinite ease-in-out}.trail b:nth-child(even){animation-delay:-1s;background:#ffcf72}.trail b:last-child{background:#ff99bb}article strong{max-width:none;flex-shrink:0}article{overflow:hidden}article div{padding:0 .4em}address{font-size:.82em}body{height:100dvh}@media(prefers-reduced-motion:reduce){.trail b{animation:none}}</style>
+<main><header><b>✦ MATHS ORBIT</b><button onclick="home()">Home</button><button id=sound onclick="onSound=!onSound;this.textContent=onSound?'Sound on':'Muted';ping(650)">Sound on</button><button onclick="full(this)">⛶ Full</button></header><section id=screenBox></section><footer>Santoshkumar Bishoyi</footer></main>
+<script>
+const box=document.querySelector('section'),grades=['Class 1–2','Class 3–4','Class 5–6','Class 11–12','Competitive exams'],colors=['#64efd0','#ffda72','#ffa580','#c4afff','#81d6ff']
+let onSound=true,ctx,L,n,score,locked,state
+function ping(f){try{if(!onSound)return;ctx??=new AudioContext();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.24);o.start();o.stop(ctx.currentTime+.25)}catch{}}
+async function full(b){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{b.textContent='Use browser full screen';setTimeout(()=>b.textContent='⛶ Full',2200)}}
+document.onfullscreenchange=()=>document.querySelector('header button:last-child').textContent=document.fullscreenElement?'Exit':'⛶ Full'
+function show(s){box.innerHTML=s;box.getAnimations().forEach(a=>{a.currentTime=0})}
+const planet='<div class="trail"><b>2</b> · <b>4</b> · <b>6</b> · <b>?</b></div>'
+const cache=[],key=i=>'maths.series.v2.'+i
+function load(i){
+ try{let data=JSON.parse(localStorage.getItem(key(i)));if(data&&data.deck.length===50)cache[i]=data}catch{}
+ return cache[i]
+}
+function save(){
+ cache[L]=state
+ try{localStorage.setItem(key(L),JSON.stringify(state))}catch{document.querySelector('footer').textContent='Progress saved for this tab only'}
+}
+function home(){show('<small>CHAPTER 02</small><h1>Number Series</h1>'+planet+'<p>5 rounds per level • 10 questions each</p><nav>'+grades.map((g,i)=>'<button style="--c:'+colors[i]+'" onclick="start('+i+')">Level '+(i+1)+'<span>'+g+'</span><em>'+(load(i)?.done||0)+' / 50</em></button>').join('')+'</nav>')}
+function fresh(){
+ let deck=[],offset=r(10),step=[1,3,7,9][r(4)-1]
+ for(n=0;n<50;n++){
+  deck.push(make(1+(offset+step*Math.floor(n/5)+n%5)%10))
+ }
+ state={deck,done:0,total:0,points:0};save()
+}
+function start(i){
+ ping(540);L=i;state=load(i)
+ if(!state)fresh()
+ if(state.done===50){score=state.points;finish();return}
+ n=state.done%10;score=n?state.points:0;ask()
+}
+const r=m=>1+Math.floor(Math.random()*m)
+function make(a){
+ const k=n%5,b=r(4)+1,c=r(3),u=a+10*(r(3)-1),d=r(9)+2
+ let seq=(f,rule,len=6)=>[Array.from({length:len},(_,i)=>f(i)),rule]
+ let [nums,rule]=[
+ ()=>[seq(i=>a+i,'Add 1',5),seq(i=>a+5-i,'Take away 1',5),seq(i=>a+2*i,'Add 2',5),seq(i=>a+5*i,'Add 5',5),seq(i=>a+10*i,'Add 10',5)],
+ ()=>[seq(i=>u+7*i,'Add 7'),seq(i=>u+6*(5-i),'Subtract 6'),seq(i=>u+9*i,'Add 9'),seq(i=>a*2**i,'Double each term'),seq(i=>u+4*i,'Add 4')],
+ ()=>[seq(i=>u+i*(i+1)/2,'Add 1, 2, 3, 4, 5'),seq(i=>u+i*i,'Add 1, 3, 5, 7, 9'),seq(i=>u+Math.floor(i/2)*8+i%2*3,'Alternate +3 and +5'),seq(i=>u+12*i,'Add 12'),seq(i=>a*2**(5-i),'Halve each term')],
+ ()=>[seq(i=>a*(-2)**i,'Multiply by −2'),seq(i=>u+b*i*i,'Add odd multiples of '+b),seq(i=>(a+c)*2**i-c,'Double then add '+c),seq(i=>u+(-1)**i*(i+1),'Offset '+u+' by +1, −2, +3, …'),seq(i=>a*3**i,'Multiply by 3')],
+ ()=>[seq(i=>u+i**3,'Add cubes 0³, 1³, … to '+u),seq(i=>u+[0,2,5,10,17,28][i],'Add primes 2, 3, 5, 7, 11'),seq(i=>i%2?u+40-3*Math.floor(i/2):u+4*i/2,'Odd slots +4, even slots −3'),seq(i=>u+[0,1,5,14,30,55][i],'Add 1², 2², 3², 4², 5²'),seq(i=>[a,d,a+d,a+2*d,2*a+3*d,3*a+5*d][i],'Add the previous two terms')]
+ ][L]()[k]
+ let pos=(n%10<5||L>2)?nums.length-1:2
+ let v=nums[pos];nums[pos]='?'
+ return [nums.join('  ·  '),v,pos===nums.length-1?'What comes next?':'Find the missing number',rule]
+}
+function ask(){locked=false;let q=state.deck[state.done];let [expr,v,h,s]=q,opts=[v];while(opts.length<4){let x=v+(r(2)==1?-1:1)*r(L<2?4:12);if(!opts.includes(x)&&(L>1||x>=0))opts.push(x)}
+for(let i=3;i;i--){let j=r(i+1)-1;[opts[i],opts[j]]=[opts[j],opts[i]]}
+show('<aside><span>Level '+(L+1)+' · Round '+(1+Math.floor(state.done/10))+'/5'+'</span><span>'+(n+1)+' / 10</span><span>★ '+score+'</span></aside><progress max=10 value='+n+'></progress><article><strong>'+expr+'</strong><div>'+h+'</div></article><summary>'+opts.map(x=>'<button>'+x+'</button>').join('')+'</summary><address aria-live=polite>Choose the correct answer</address>')
+fit();window.onresize=fit;function fit(){let e=box.querySelector("strong");if(!e)return;e.style.fontSize="";while(parseFloat(getComputedStyle(e).fontSize)>8 && (e.offsetWidth>box.querySelector('article').clientWidth*.93||e.offsetHeight>box.querySelector('article').clientHeight*.48))e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)-1+'px'
+}let buttons=box.querySelectorAll('summary button');buttons.forEach((btn,i)=>btn.onclick=()=>{if(locked)return;locked=true;let ok=opts[i]===v;score+=+ok;state.points=score;state.total+=+ok;state.done++;save();ping(ok?880:210);btn.className='no';buttons[opts.indexOf(v)].className='yes';buttons.forEach(b=>b.disabled=true);box.querySelector('aside span:last-child').textContent='★ '+score;box.querySelector('progress').value=++n;box.querySelector('address').innerHTML='<b>'+(ok?'✓ Correct! ':'Answer '+v+' • ')+s+'</b><button class=go onclick="n===10?finish():ask()">'+(n===10?'Results':'Next →')+'</button>';box.querySelector('.go').focus()})}
+function finish(){
+ let end=state.done===50
+ ping(990);show('<small>'+(end?'LEVEL '+(L+1):'ROUND '+state.done/10)+' COMPLETE</small>'+planet+'<h1>'+score+' / 10</h1><p>'+state.done+' / 50 answered • '+state.total+' correct</p><div><button onclick="home()">Home</button> <button class=go onclick="'+(end?'fresh();':'')+'start(L)">'+(end?'New set of 50':'Next round →')+'</button></div>')
+}
+document.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();let bs=[...document.querySelectorAll('button:enabled')],i=bs.indexOf(document.activeElement);bs[(i+bs.length+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))%bs.length].focus()}}
+home()
+</script></html>
